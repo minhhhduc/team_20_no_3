@@ -29,14 +29,14 @@
 - `customer_type`: `1 = lead`, `2 = customer`.
 - `email`, `phone` and `facebook_url` are nullable, but at least one contact value is required on create/import.
 - `email` and normalized phone are unique within one user.
-- `converted_at` records the first defined Lead-to-Customer conversion event, not an arbitrary later edit.
+- `converted_at` follows the assignment's create, import and Lead-to-Customer update rules.
 - `next_contact_at` is a cache of the latest activity's next-contact value and must be recalculated after deletion of the latest activity.
 
 ### `customer_activities`
 
 - `user_id` and `customer_id` are mandatory.
 - `activity_type` has a fixed documented enum mapping.
-- `activity_at` cannot be later than `next_contact_at` when a next contact is supplied.
+- `next_contact_at` must be strictly later than `activity_at` when a next contact is supplied.
 - Reads, inserts and deletes must verify both the customer ID and the current user ID.
 
 ### `orders`
@@ -82,10 +82,8 @@ The source specification describes logical uniqueness but does not provide execu
 - Duplicate-looking codes, emails and phone numbers across different users to prove that user-scoped uniqueness works.
 - At least one inactive user old enough for the batch process.
 
-## 6. Data-model decisions required before implementation
+## 6. Database design
 
-1. Whether cancellation is an order lifecycle state separate from payment state.
-2. Whether a customer created directly as `customer` receives `converted_at`, or only a Lead-to-Customer transition receives it.
-3. Whether foreign keys use `RESTRICT`, `CASCADE` or application-managed deletion.
-4. Whether customer email and phone uniqueness is enforced by database indexes, application logic, or both.
-5. Exact numeric precision and maximum allowed value for order totals.
+See [Database Design](../architectures/database-design.md) for every original field, its data type, relationships, keys and indexes. It preserves all five assignment tables and fields, including the combined payment/cancellation field and the assignment conversion rules.
+
+Foreign-key actions and database uniqueness are specified there. Monetary columns retain the assignment's decimal precision; the server applies the assignment's total limit of 999,999,999,999 VND.

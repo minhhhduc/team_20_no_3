@@ -1,6 +1,6 @@
 # UI Architecture
 
-This folder documents the No03 demo page by page. The current UI remains the assignment HTML reference; Vue implementation is a later phase.
+This folder maps the CRM functions to the demo pages for reference. The assignment UI is illustrative only: layout, styling, navigation and message wording may be adapted. Page descriptions define business responsibilities and authorization, not a mandatory visual design.
 
 | Page | File | Owner |
 |---|---|---|

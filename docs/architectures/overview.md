@@ -4,7 +4,7 @@
 
 - **Status:** target architecture for the No03 CRM implementation.
 - **Source:** `cuoi ky/No3_quan_ly_khach_hang_crm.md`.
-- **Current UI:** remains the assignment UI/HTML reference. This document does not implement or redesign Vue screens.
+- **UI reference:** The assignment HTML is illustrative only. Its layout, styling, navigation and message wording are not mandatory implementation requirements.
 - **Current code baseline:** `cuoi ky/final-api` contains shared PHP API helpers and an announcement example only. Authentication, CRM controllers/models, schema, Vue source and batch code are not implemented yet.
 
 ## 2. Target system boundary
@@ -29,7 +29,7 @@ The browser must not connect directly to MySQL. The API is the only boundary all
 
 ### 3.1 Vue frontend
 
-- Renders the screens and flows defined by the No03 specification.
+- Implements the CRM business functions and authorization rules. The team may adapt screen organization and presentation independently of the HTML demo.
 - Calls JSON endpoints through one shared API client.
 - Uses `credentials: 'include'` for session cookies when frontend and API run on different local origins.
 - Uses `multipart/form-data` only for avatar/CSV upload endpoints; JSON endpoints continue to use `application/json`.
@@ -62,6 +62,7 @@ The browser must not connect directly to MySQL. The API is the only boundary all
 - Models do not read `$_GET`, `$_POST`, session state or output JSON.
 - Customer, activity and order writes that change more than one table use one database transaction.
 - The database enforces ownership-related uniqueness and foreign-key behavior defined in `docs/requirements/data-model.md`.
+- The complete field types, relationships, keys and indexes are defined in [Database Design](database-design.md). All assignment fields are retained.
 
 ### 3.4 Mail adapter
 
@@ -104,7 +105,7 @@ The exact route map is intentionally not invented here because those endpoints d
 
 ### Customer create/update
 
-Validate normalized contact values, resolve the owner from the session, enforce user-scoped uniqueness and update `converted_at` according to the final conversion decision.
+Validate normalized contact values, resolve the owner from the session, enforce user-scoped uniqueness and update `converted_at` according to the assignment rules.
 
 ### Activity create/delete
 
@@ -129,13 +130,12 @@ Upload and preview without database writes, show row-level errors, then write al
 
 ## 8. UI decision for the current milestone
 
-The UI remains as the assignment currently describes it. This PR documents the boundaries needed for later Vue work; it does not replace the HTML reference, add routes, or create Vue components. The next UI phase must consume the API contracts after the unresolved issues in `docs/requirements/issues.md` are closed.
+The assignment HTML is a visual reference, not a fixed UI contract. The team may change layout, colors, component choices, navigation and message wording. Preserve the required business functions, input validation and data isolation. Page documents describe functional responsibilities; they do not require copying the demo pixel for pixel.
 
 ## 9. Decisions required before implementation
 
-- [ ] Finalize separate payment and order lifecycle states, or explicitly keep the combined field.
-- [ ] Finalize the `converted_at` lifecycle and conversion-rate formula.
+- Keep the assignment's payment states, conversion fields and formulas; the database design does not change business rules.
 - [ ] Finalize API routes, multipart upload flow and Vue/API navigation boundary.
 - [ ] Decide CSRF handling for credentialed session requests.
-- [ ] Finalize database DDL, indexes, foreign-key actions and delete policy.
+- Database types, keys, indexes and foreign-key actions are specified in [Database Design](database-design.md); executable DDL is a later implementation task.
 - [ ] Finalize mail failure handling and environment configuration.

@@ -2,7 +2,7 @@
 
 - **Source section:** `No10.[User] Khách hàng > Import CSV`
 - **Owner:** B
-- **UI status:** Reference only; keep the assignment layout until Vue implementation.
+- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
 
 ## Page boundary
 

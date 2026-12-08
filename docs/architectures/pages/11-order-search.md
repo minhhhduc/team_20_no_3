@@ -2,7 +2,7 @@
 
 - **Source section:** `No11.[User] Đơn hàng > tìm kiếm`
 - **Owner:** C
-- **UI status:** Reference only; keep the assignment layout until Vue implementation.
+- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
 
 ## Page boundary
 

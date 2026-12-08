@@ -2,7 +2,7 @@
 
 - **Source section:** `No5.[User] Hồ sơ`
 - **Owner:** A
-- **UI status:** Reference only; keep the assignment layout until Vue implementation.
+- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
 
 ## Page boundary
 

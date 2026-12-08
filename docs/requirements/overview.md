@@ -11,9 +11,9 @@ This document is the implementation summary. The source specification remains th
 
 ## 1.1 UI scope for this milestone
 
-- The current UI remains the UI described by `cuoi ky/No3_quan_ly_khach_hang_crm.html` and the source specification.
+- The HTML demo in `cuoi ky/No3_quan_ly_khach_hang_crm.html` is a visual reference only; its layout, styling and message wording are not mandatory.
 - This documentation milestone does not implement or redesign Vue screens.
-- When frontend implementation starts, Vue screens must preserve the source flow and validation outcomes while calling the agreed JSON API instead of relying on PHP page redirects.
+- Vue screens must preserve CRM business rules, validation and authorization while calling the agreed JSON API. The team may adapt screen layout and navigation.
 - Any UI behavior that conflicts with the team assignment uses the assignment priority: mandatory work first; Chart.js, popup and CSV enhancements remain advanced work unless the team explicitly promotes them.
 
 ## 2. Product goal
