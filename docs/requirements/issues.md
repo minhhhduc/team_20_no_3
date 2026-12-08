@@ -8,6 +8,12 @@ Nguồn: `cuoi ky/No3_quan_ly_khach_hang_crm.md`. Số dòng thuộc bản ngu�
 
 **Vị trí:** No14 — Báo cáo, thẻ Tỷ lệ chuyển đổi, dòng 1369.
 
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 1369:
+
+> COUNT customers có converted_at trong kỳ / Khách hàng mới × 100
+
 Đề lấy số khách có `converted_at` trong kỳ chia số khách có `created` trong kỳ. Tử số và mẫu số không cùng nhóm khách.
 
 **Ví dụ:** tháng này tạo 2 khách mới nhưng chuyển đổi 10 lead từ tháng trước. Kết quả là 500%. Nếu không tạo khách mới thì mẫu số bằng 0 dù vẫn có chuyển đổi.
@@ -19,6 +25,20 @@ Nguồn: `cuoi ky/No3_quan_ly_khach_hang_crm.md`. Số dòng thuộc bản ngu�
 ## 2. converted_at đếm cả bản ghi chưa từng chuyển từ Lead
 
 **Vị trí:** khái niệm chuyển đổi dòng 25; bảng `customers` dòng 84; INSERT khách hàng dòng 781; Import CSV dòng 1023.
+
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 84:
+
+> Thời điểm Lead → Khách hàng (báo cáo chuyển đổi); NULL nếu còn là Lead
+
+Dòng 781:
+
+> Thêm mới với phân loại Khách hàng: thời điểm hiện tại.
+
+Dòng 1023:
+
+> INSERT customers (user_id = :uid, created = NOW(), converted_at = NOW() nếu type = customer)
 
 Cột được định nghĩa là thời điểm Lead chuyển thành Customer, nhưng tạo trực tiếp Customer hoặc import `type=customer` cũng gán `NOW()`.
 
@@ -32,6 +52,20 @@ Cột được định nghĩa là thời điểm Lead chuyển thành Customer, 
 
 **Vị trí:** No6 — Export CSV, dòng 682 và 690; No10 — Import CSV, dòng 985 và bảng định dạng dòng 993–999.
 
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 682:
+
+> Tệp xuất ra dùng lại được để Import.
+
+Dòng 690:
+
+> code, name, type (lead / customer), email, phone, facebook, note, order_count, revenue, next_contact_at, created — 7 cột đầu giống tệp mẫu Import
+
+Dòng 985:
+
+> Dòng đầu đúng tiêu đề tệp mẫu
+
 Export tuyên bố dùng lại được để Import nhưng xuất 11 cột. Import yêu cầu tiêu đề đúng tệp mẫu chỉ có 7 cột.
 
 **Hậu quả:** file vừa export bị từ chối ở bước kiểm tra tiêu đề nếu làm đúng cả hai quy định.
@@ -41,6 +75,16 @@ Export tuyên bố dùng lại được để Import nhưng xuất 11 cột. Imp
 ## 4. Chống CSV injection làm thay đổi dữ liệu khi nhập lại
 
 **Vị trí:** No6 — Export CSV, dòng 691; yêu cầu nhập lại ở dòng 682.
+
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 682:
+
+> Tệp xuất ra dùng lại được để Import.
+
+Dòng 691:
+
+> Ô bắt đầu bằng = + - @ thì thêm dấu ' ở đầu (tên, ghi chú do người dùng nhập tự do)
 
 Export thêm dấu nháy đơn trước ô bắt đầu bằng `=`, `+`, `-`, `@`. Nhập nguyên giá trị đó sẽ làm dữ liệu khác bản gốc.
 
@@ -54,6 +98,16 @@ Export thêm dấu nháy đơn trước ô bắt đầu bằng `=`, `+`, `-`, `@
 
 **Vị trí:** No8 — trường Mã khách hàng dòng 814; bảng UPDATE dòng 873.
 
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 814:
+
+> Không bắt buộc khi thêm (bắt buộc khi sửa)
+
+Dòng 873:
+
+> giá trị của item "Mã khách hàng"; để trống thì mã tự sinh
+
 Validation ghi mã bắt buộc khi sửa. Bảng UPDATE lại ghi để trống thì tự sinh.
 
 **Hậu quả:** cùng một biểu mẫu có hai hành vi trái nhau: từ chối mã trống hoặc chấp nhận để sinh mã mới.
@@ -64,6 +118,12 @@ Validation ghi mã bắt buộc khi sửa. Bảng UPDATE lại ghi để trống
 
 **Vị trí:** No13 — bảng UPDATE, dòng 1325.
 
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 1325:
+
+> Thêm mới: tự sinh DH + 6 chữ số = số lớn nhất trong các mã của user + 1 (không sửa)
+
 Dòng `order_code` trong UPDATE vẫn ghi “Thêm mới: tự sinh … (không sửa)”.
 
 **Vì sao là lỗi:** hướng dẫn copy-paste đặt sai thao tác; sinh lại mã khi UPDATE sẽ trái yêu cầu không sửa mã.
@@ -73,6 +133,20 @@ Dòng `order_code` trong UPDATE vẫn ghi “Thêm mới: tự sinh … (không 
 ## 7. Transaction không tự bảo đảm MAX + 1 không trùng
 
 **Vị trí:** Đối chiếu nghiệp vụ dòng 144; mã khách hàng dòng 717; mã đơn hàng dòng 1220.
+
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 144:
+
+> Sinh mã trong transaction để 2 request cùng lúc không ra trùng mã.
+
+Dòng 717:
+
+> hệ thống tự sinh KH + 5 chữ số = số lớn nhất trong các mã KHxxxxx của user + 1.
+
+Dòng 1220:
+
+> Thêm mới: tự sinh DH + 6 chữ số = số lớn nhất trong các mã của user + 1 (không sửa)
 
 Đề nói sinh mã trong transaction để hai request không ra cùng mã, nhưng thuật toán được nêu là lấy mã lớn nhất cộng 1.
 
@@ -86,6 +160,24 @@ Dòng `order_code` trong UPDATE vẫn ghi “Thêm mới: tự sinh … (không 
 
 **Vị trí:** No9 — sắp theo `activity_at` giảm dần dòng 929; thêm vào đầu bảng dòng 958; quy tắc ghi đè hẹn dòng 148.
 
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 929:
+
+> sắp activity_at giảm dần
+
+Dòng 958:
+
+> thêm dòng mới vào đầu bảng lịch sử
+
+Dòng 148:
+
+> Thêm lần chăm sóc mới thì ghi đè hẹn cũ.
+
+Dòng 958:
+
+> chỉ khi activity_at là lần chăm sóc mới nhất.
+
 Đề cho nhập thời điểm chăm sóc trong quá khứ nhưng mọi lần thêm đều đưa dòng mới lên đầu. Tổng quan còn nói ghi đè hẹn mỗi lần thêm, trong khi dòng 958 chỉ cập nhật hẹn nếu bản ghi thực sự mới nhất theo `activity_at`.
 
 **Ví dụ:** đã có lần chăm sóc ngày 10, sau đó bổ sung lần ngày 5. Đưa ngày 5 lên đầu sai thứ tự; lấy hẹn từ ngày 5 cũng sai quy tắc lấy hẹn của lần mới nhất.
@@ -95,6 +187,16 @@ Dòng `order_code` trong UPDATE vẫn ghi “Thêm mới: tự sinh … (không 
 ## 9. Tháng không phát sinh khách mới không có nghĩa lũy kế bằng 0
 
 **Vị trí:** No14 — biểu đồ lũy kế dòng 1382; quy định tháng không có dữ liệu trả 0 dòng 150 và 1389.
+
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 1382:
+
+> Số khách hàng có created ≤ cuối tháng (= số trước kỳ + cộng dồn khách hàng mới)
+
+Dòng 1389:
+
+> Tháng không có dữ liệu vẫn hiển thị với giá trị 0 (PHP tạo sẵn mảng đủ các tháng rồi mới đổ số liệu vào).
 
 Công thức lũy kế đếm khách tạo trước cuối tháng, nhưng quy định chung yêu cầu tháng không có dữ liệu nhận giá trị 0.
 
@@ -106,6 +208,16 @@ Công thức lũy kế đếm khách tạo trước cuối tháng, nhưng quy đ
 
 **Vị trí:** No3 — Xác nhận thông tin đăng ký, dòng 449–450.
 
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 449:
+
+> | 2 | Mật khẩu | Nhãn hiển thị | Giá trị đã nhập ở bước NHẬP THÔNG TIN |
+
+Dòng 450:
+
+> | 3 | Nhập lại mật khẩu | Nhãn hiển thị | Giá trị đã nhập ở bước NHẬP THÔNG TIN |
+
 Mật khẩu và nhập lại mật khẩu được mô tả là nhãn hiển thị giá trị đã nhập. Làm nguyên văn sẽ đưa mật khẩu ra màn hình xác nhận.
 
 **Vì sao không hợp lý:** mật khẩu được che ở bước nhập nhưng bị lộ cho người đứng cạnh hoặc ảnh chụp ở bước xác nhận.
@@ -115,6 +227,16 @@ Mật khẩu và nhập lại mật khẩu được mô tả là nhãn hiển th
 ## 11. Thông báo sai tài khoản/mật khẩu không thống nhất
 
 **Vị trí:** No1 — bảng validation dòng 170; xử lý đăng nhập dòng 201–207.
+
+**Dẫn chứng nguyên văn trong đề** (trích đoạn):
+
+Dòng 170:
+
+> login id và password không đúng
+
+Dòng 207:
+
+> thông báo sai luôn là “Tài khoản hoặc mật khẩu không đúng.”
 
 Bảng validation dùng “login id và password không đúng”, còn xử lý yêu cầu thông báo sai luôn là “Tài khoản hoặc mật khẩu không đúng.”
 
