@@ -1,4 +1,4 @@
-# No03 — Customer Create
+# Customer Create
 
 - **Source section:** `No7.[User] Khách hàng > Đăng ký`
 - **Owner:** B

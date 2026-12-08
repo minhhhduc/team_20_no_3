@@ -1,4 +1,4 @@
-# No03 UI Architecture
+# UI Architecture
 
 This folder documents the No03 demo page by page. The current UI remains the assignment HTML reference; Vue implementation is a later phase.
 

@@ -8,10 +8,11 @@
 
 ## No03 CRM
 
-- [Overview and ownership](requirements/no03-overview.md)
-- [Data model](requirements/no03-data-model.md)
-- [Issue register](requirements/no03-issues.md)
-- [Architecture overview](architecture/no03-architecture.md)
+- [Overview and ownership](requirements/overview.md)
+- [Data model](requirements/data-model.md)
+- [Issue register](requirements/issues.md)
+- [Architecture overview](architecture/overview.md)
+- [Page-by-page architecture](architecture/pages/README.md)
 
 ## UI scope
 

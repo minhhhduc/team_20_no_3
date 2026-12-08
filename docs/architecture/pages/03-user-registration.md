@@ -1,4 +1,4 @@
-# No03 — User Registration
+# User Registration
 
 - **Source section:** `No3.[User] Đăng ký`
 - **Owner:** A

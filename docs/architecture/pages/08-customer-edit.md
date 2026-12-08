@@ -1,4 +1,4 @@
-# No03 — Customer Edit
+# Customer Edit
 
 - **Source section:** `No8.[User] Khách hàng > Sửa`
 - **Owner:** B

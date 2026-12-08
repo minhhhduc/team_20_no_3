@@ -1,4 +1,4 @@
-# No03 — Reports
+# Reports
 
 - **Source section:** `No14.[User] Báo cáo`
 - **Owner:** C

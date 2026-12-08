@@ -1,4 +1,4 @@
-# No03 — Customer Search
+# Customer Search
 
 - **Source section:** `No6.[User] Khách hàng > tìm kiếm`
 - **Owner:** B

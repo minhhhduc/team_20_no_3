@@ -1,4 +1,4 @@
-# No03 — User Profile
+# User Profile
 
 - **Source section:** `No5.[User] Hồ sơ`
 - **Owner:** A

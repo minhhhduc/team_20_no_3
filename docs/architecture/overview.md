@@ -1,4 +1,4 @@
-# No03 CRM Architecture Overview
+# CRM Architecture Overview
 
 ## 1. Status and scope
 
@@ -61,7 +61,7 @@ The browser must not connect directly to MySQL. The API is the only boundary all
 - Models receive validated values and the authenticated owner ID from the controller/service layer.
 - Models do not read `$_GET`, `$_POST`, session state or output JSON.
 - Customer, activity and order writes that change more than one table use one database transaction.
-- The database enforces ownership-related uniqueness and foreign-key behavior defined in `docs/requirements/no03-data-model.md`.
+- The database enforces ownership-related uniqueness and foreign-key behavior defined in `docs/requirements/data-model.md`.
 
 ### 3.4 Mail adapter
 
@@ -129,7 +129,7 @@ Upload and preview without database writes, show row-level errors, then write al
 
 ## 8. UI decision for the current milestone
 
-The UI remains as the assignment currently describes it. This PR documents the boundaries needed for later Vue work; it does not replace the HTML reference, add routes, or create Vue components. The next UI phase must consume the API contracts after the unresolved issues in `docs/requirements/no03-issues.md` are closed.
+The UI remains as the assignment currently describes it. This PR documents the boundaries needed for later Vue work; it does not replace the HTML reference, add routes, or create Vue components. The next UI phase must consume the API contracts after the unresolved issues in `docs/requirements/issues.md` are closed.
 
 ## 9. Decisions required before implementation
 

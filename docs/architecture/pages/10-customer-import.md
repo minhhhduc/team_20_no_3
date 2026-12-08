@@ -1,4 +1,4 @@
-# No03 — Customer Import
+# Customer Import
 
 - **Source section:** `No10.[User] Khách hàng > Import CSV`
 - **Owner:** B

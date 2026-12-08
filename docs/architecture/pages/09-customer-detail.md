@@ -1,4 +1,4 @@
-# No03 — Customer Detail and Care
+# Customer Detail and Care
 
 - **Source section:** `No9.[User] Khách hàng > Chi tiết`
 - **Owners:** B for customer/order summary; C for care history.

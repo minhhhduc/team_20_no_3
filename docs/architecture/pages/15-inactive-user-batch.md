@@ -1,4 +1,4 @@
-# No03 — Inactive User Batch
+# Inactive User Batch
 
 - **Source section:** `BATCH.Xóa user chưa kích hoạt`
 - **Owner:** A

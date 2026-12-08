@@ -1,4 +1,4 @@
-# No03 — Email Activation
+# Email Activation
 
 - **Source section:** `No4.[User] Kích hoạt email`
 - **Owner:** A

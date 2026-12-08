@@ -1,4 +1,4 @@
-# No03 — Admin User Search
+# Admin User Search
 
 - **Source section:** `No2.[Admin] Quản lý user > tìm kiếm`
 - **Owner:** A
