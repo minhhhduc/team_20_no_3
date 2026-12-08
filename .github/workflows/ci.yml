@@ -25,6 +25,10 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t php_files < <(find . -type f -name '*.php' -not -path './.git/*' | sort)
+          if (( ${#php_files[@]} == 0 )); then
+            echo "No tracked PHP files found; syntax check skipped."
+            exit 0
+          fi
           for file in "${php_files[@]}"; do
             php -l "$file"
           done
@@ -33,5 +37,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base_sha="${{ github.event.pull_request.base.sha || 'HEAD^' }}"
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            base_sha="${{ github.event.pull_request.base.sha }}"
+          else
+            base_sha="${{ github.event.before }}"
+          fi
+          if [[ "$base_sha" =~ ^0+$ ]]; then
+            base_sha="$(git rev-list --max-parents=0 HEAD)"
+          fi
           git diff --check "$base_sha" "${{ github.sha }}"
