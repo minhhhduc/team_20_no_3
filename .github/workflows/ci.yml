@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check PHP syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t php_files < <(find . -type f -name '*.php' -not -path './.git/*' | sort)
+          for file in "${php_files[@]}"; do
+            php -l "$file"
+          done
+
+      - name: Check whitespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_sha="${{ github.event.pull_request.base.sha || 'HEAD^' }}"
+          git diff --check "$base_sha" "${{ github.sha }}"
