@@ -1,12 +1,12 @@
-# Các lỗi mâu thuẫn và bất hợp lý trong đề CRM
+# Các lỗi mâu thuẫn và bất hợp lý trong đề tài 03 — CRM
 
 Chỉ ghi quy định xung đột hoặc cho kết quả sai khi làm đúng theo đề. Không coi SQL, index, foreign key, endpoint hay các chi tiết nhóm phải tự thiết kế là lỗi chỉ vì đề chưa mô tả.
 
-Nguồn: `cuoi ky/No3_quan_ly_khach_hang_crm.md`. Số dòng thuộc bản nguồn hiện tại; tên mục giúp tra lại khi số dòng thay đổi. Hướng xử lý dưới đây là đề xuất, chưa phải quyết định thay đề.
+Phạm vi duy nhất: đề tài 03 — Quản lý khách hàng (CRM), nguồn `cuoi ky/No3_quan_ly_khach_hang_crm.md`. Các số màn hình dưới đây thuộc chính đề CRM; không dẫn lỗi từ đề tài khác. Số dòng thuộc bản nguồn hiện tại; tên mục giúp tra lại khi số dòng thay đổi. Hướng xử lý dưới đây là đề xuất, chưa phải quyết định thay đề.
 
 ## 1. Tỷ lệ chuyển đổi có thể vượt 100%
 
-**Vị trí:** No14 — Báo cáo, thẻ Tỷ lệ chuyển đổi, dòng 1369.
+**Vị trí:** Màn hình 14 của đề CRM — Báo cáo, thẻ Tỷ lệ chuyển đổi, dòng 1369.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -50,7 +50,7 @@ Cột được định nghĩa là thời điểm Lead chuyển thành Customer, 
 
 ## 3. File Export không đáp ứng điều kiện Import
 
-**Vị trí:** No6 — Export CSV, dòng 682 và 690; No10 — Import CSV, dòng 985 và bảng định dạng dòng 993–999.
+**Vị trí:** Màn hình 6 của đề CRM — Export CSV, dòng 682 và 690; Màn hình 10 của đề CRM — Import CSV, dòng 985 và bảng định dạng dòng 993–999.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -74,7 +74,7 @@ Export tuyên bố dùng lại được để Import nhưng xuất 11 cột. Imp
 
 ## 4. Chống CSV injection làm thay đổi dữ liệu khi nhập lại
 
-**Vị trí:** No6 — Export CSV, dòng 691; yêu cầu nhập lại ở dòng 682.
+**Vị trí:** Màn hình 6 của đề CRM — Export CSV, dòng 691; yêu cầu nhập lại ở dòng 682.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -96,7 +96,7 @@ Export thêm dấu nháy đơn trước ô bắt đầu bằng `=`, `+`, `-`, `@
 
 ## 5. Mã khách hàng khi sửa vừa bắt buộc vừa được để trống
 
-**Vị trí:** No8 — trường Mã khách hàng dòng 814; bảng UPDATE dòng 873.
+**Vị trí:** Màn hình 8 của đề CRM — trường Mã khách hàng dòng 814; bảng UPDATE dòng 873.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -116,7 +116,7 @@ Validation ghi mã bắt buộc khi sửa. Bảng UPDATE lại ghi để trống
 
 ## 6. Bảng sửa đơn hàng chứa hướng dẫn của thao tác thêm mới
 
-**Vị trí:** No13 — bảng UPDATE, dòng 1325.
+**Vị trí:** Màn hình 13 của đề CRM — bảng UPDATE, dòng 1325.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -158,7 +158,7 @@ Dòng 1220:
 
 ## 8. Thêm chăm sóc cũ nhưng luôn đưa lên đầu lịch sử
 
-**Vị trí:** No9 — sắp theo `activity_at` giảm dần dòng 929; thêm vào đầu bảng dòng 958; quy tắc ghi đè hẹn dòng 148.
+**Vị trí:** Màn hình 9 của đề CRM — sắp theo `activity_at` giảm dần dòng 929; thêm vào đầu bảng dòng 958; quy tắc ghi đè hẹn dòng 148.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -186,7 +186,7 @@ Dòng 958:
 
 ## 9. Tháng không phát sinh khách mới không có nghĩa lũy kế bằng 0
 
-**Vị trí:** No14 — biểu đồ lũy kế dòng 1382; quy định tháng không có dữ liệu trả 0 dòng 150 và 1389.
+**Vị trí:** Màn hình 14 của đề CRM — biểu đồ lũy kế dòng 1382; quy định tháng không có dữ liệu trả 0 dòng 150 và 1389.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -206,7 +206,7 @@ Công thức lũy kế đếm khách tạo trước cuối tháng, nhưng quy đ
 
 ## 10. Bước xác nhận đăng ký hướng dẫn hiển thị lại mật khẩu
 
-**Vị trí:** No3 — Xác nhận thông tin đăng ký, dòng 449–450.
+**Vị trí:** Màn hình 3 của đề CRM — Xác nhận thông tin đăng ký, dòng 449–450.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -226,7 +226,7 @@ Mật khẩu và nhập lại mật khẩu được mô tả là nhãn hiển th
 
 ## 11. Thông báo sai tài khoản/mật khẩu không thống nhất
 
-**Vị trí:** No1 — bảng validation dòng 170; xử lý đăng nhập dòng 201–207.
+**Vị trí:** Màn hình 1 của đề CRM — bảng validation dòng 170; xử lý đăng nhập dòng 201–207.
 
 **Dẫn chứng nguyên văn trong đề** (trích đoạn):
 
@@ -243,17 +243,3 @@ Bảng validation dùng “login id và password không đúng”, còn xử lý
 **Vì sao là lỗi:** cùng tình huống có hai thông báo được chỉ định khác nhau. Đây là lỗi nhất quán nhỏ.
 
 **Đề xuất:** dùng một thông báo thống nhất.
-
-## Các nhận định đã loại khỏi danh sách lỗi
-
-- **Tạo Customer bằng tay:** đề đã ghi “hoặc user tự đánh dấu”; việc chọn Customer không tự mâu thuẫn. Vấn đề ở cách ghi nhận conversion.
-- **Đã hủy nằm trong payment_status:** tên cột chưa chuẩn nhưng giá trị và cách dùng đã định nghĩa, chấp nhận được cho project nhỏ.
-- **CSV dùng type/facebook, DB dùng customer_type/facebook_url:** ánh xạ tên khác nhau là bình thường.
-- **UPDATE ghi lại user_id từ session:** dư thừa nhưng không tự chuyển chủ nếu truy vấn đã lọc đúng owner; không đồng nghĩa nhận owner từ client.
-- **Thiếu SQL, index, FK, endpoint, cấu hình mail, upload hay CSRF:** là phần nhóm tự thiết kế, không phải mâu thuẫn chỉ vì đề không ghi hết.
-- **Đã thu nhóm theo ngày đặt đơn và báo cáo đổi khi sửa/xóa:** là giới hạn mô hình hiện tại, không tự là lỗi theo định nghĩa đề.
-- **Popup, CSV, Chart.js và batch xuất hiện trong đặc tả:** phân công đã xác định NC làm sau BB, không có nghĩa tất cả đều bắt buộc.
-- **Admin dùng cơ chế mật khẩu cũ:** chưa biết cơ chế cụ thể nên không đủ căn cứ kết luận hash đang yếu chỉ từ varchar(64).
-- **Version PHP/Node/Vue:** không xét theo yêu cầu của nhóm.
-
-Các trường hợp như một dòng CSV trùng nhiều khách, đổi Customer lại Lead hay giữ file tạm cần nhóm tự chọn cách xử lý; không được ghi thành lỗi chắc chắn chỉ vì thiếu hướng dẫn chi tiết.
