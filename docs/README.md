@@ -4,15 +4,15 @@
 
 - [Team assignment](team-assignment.md)
 - [Requirements](requirements/)
-- [Architecture](architecture/)
+- [Architecture](architectures/)
 
 ## No03 CRM
 
 - [Overview and ownership](requirements/overview.md)
 - [Data model](requirements/data-model.md)
 - [Issue register](requirements/issues.md)
-- [Architecture overview](architecture/overview.md)
-- [Page-by-page architecture](architecture/pages/README.md)
+- [Architecture overview](architectures/overview.md)
+- [Page-by-page architecture](architectures/pages/README.md)
 
 ## UI scope
 

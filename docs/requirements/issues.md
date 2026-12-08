@@ -1,66 +1,137 @@
-# CRM Issue Register
+# Các lỗi mâu thuẫn và bất hợp lý trong đề CRM
 
-This register records problems that should be resolved before implementation. Severity is based on the risk of building incompatible data or security behavior.
+Chỉ ghi quy định xung đột hoặc cho kết quả sai khi làm đúng theo đề. Không coi SQL, index, foreign key, endpoint hay các chi tiết nhóm phải tự thiết kế là lỗi chỉ vì đề chưa mô tả.
 
-## 1. Blocking issues
+Nguồn: `cuoi ky/No3_quan_ly_khach_hang_crm.md`. Số dòng thuộc bản nguồn hiện tại; tên mục giúp tra lại khi số dòng thay đổi. Hướng xử lý dưới đây là đề xuất, chưa phải quyết định thay đề.
 
-| ID | Problem | Evidence | Impact | Recommended resolution |
-|---|---|---|---|---|
-| I-01 | The data model is descriptive only; executable DDL, foreign keys, indexes and delete behavior are missing. | `No3...md:54-138`; the repository has no CRM schema/seed file. | Different members can implement incompatible constraints, and deletes/report queries can fail or leak data. | Approve one SQL schema and seed file before feature work. Define FK actions and indexes explicitly. |
-| I-02 | `orders.payment_status` also represents `Đã hủy`, which mixes payment state with order lifecycle. | `No3...md:101-118`, `1369-1384`. | Payment filters, revenue, receivables and cancellation behavior become ambiguous. | Prefer separate `order_status` and `payment_status`; if the four-state field is kept, document the exact state machine and forbid contradictory values. |
-| I-03 | The conversion-rate denominator is not well-defined. | The definition says “converted leads / new customers”, while the report repeats `converted_at in period / customers created in period`. | A report can show a misleading percentage and division by zero is unspecified. | Define numerator, denominator, period alignment and zero behavior. Recommended: converted leads in period / leads created in the same period. |
-| I-04 | Referential delete behavior is incomplete. | Customer deletion blocks existing orders but deletes activities; admin deletion blocks only existing customers; no FK rules are defined. | Orphan activities/orders or impossible user deletion can occur. | Decide retention policy and enforce it with FKs plus transaction-level checks. |
-| I-05 | API paths and response shapes do not match the starter API structure. | Spec names `report.php`, `customer_activity.php`, `customer_csv.php`, `activate.php`; starter uses `app/controller/*.php` and wraps responses with `code`, `data` and `errors`. | Frontend and backend members can implement incompatible endpoints. | Publish one endpoint map, HTTP method list, auth rules and canonical JSON envelope before coding. |
+## 1. Tỷ lệ chuyển đổi có thể vượt 100%
 
-## 2. High-priority issues
+**Vị trí:** No14 — Báo cáo, thẻ Tỷ lệ chuyển đổi, dòng 1369.
 
-| ID | Problem | Evidence | Impact | Recommended resolution |
-|---|---|---|---|---|
-| I-06 | `converted_at` semantics vary between direct customer creation, manual edit, import and order conversion. | `No3...md:25-26`, `142-154`, `775-781`, `1023`, `1226`. | Conversion reports can count initial customer records as conversions or count the same customer more than once conceptually. | Treat `converted_at` as the first Lead-to-Customer transition only, and define behavior for direct customer/import records. |
-| I-07 | The order update table contains a create-only instruction. | `No3...md:1324`: update rules say `order_code` is “Thêm mới: tự sinh”. | An implementation may regenerate order codes during edit and break links/history. | Mark `order_code` immutable in update requirements and add a test that editing an order preserves it. |
-| I-08 | CSV import/export has an incomplete canonical contract. | Export uses `type` and `facebook`; import uses the same names, while DB uses `customer_type` and `facebook_url`; update conflict behavior is not fully defined. | Files may not round-trip reliably and imports can overwrite classification/conversion fields incorrectly. | Freeze a versioned header, encoding, delimiter, escaping, null rules, conflict key precedence and updateable columns. |
-| I-09 | Session-authenticated endpoints have no explicit CSRF policy. | The starter enables credentialed CORS and accepts `X-CSRF-Token`, but No03 does not define token issuance/validation. | A browser session can be abused by cross-site requests for destructive actions. | Add CSRF requirements for every state-changing endpoint, or use a documented same-origin/token architecture. |
-| I-10 | Avatar and CSV upload security rules are incomplete. | Profile/avatar and CSV are in scope, but storage names, MIME sniffing, image limits, executable-file blocking and cleanup rules are not fully specified. | Malicious uploads can expose or execute files, and temporary imports can leak data. | Define server-side MIME/content validation, size limits, generated filenames, non-executable storage and cleanup. |
-| I-11 | Mail delivery and transaction failure behavior is underspecified. | Activation/reset flows send email during or immediately around database transactions; no SMTP/provider or `.env` contract is defined. | A mail failure can leave an unusable account or hold a DB transaction open. | Define mail configuration, retry/outbox strategy and the exact state after delivery failure. |
-| I-12 | The source uses a weak legacy admin password definition. | `admins.password` is `varchar(64)` and the text says admins retain the old mechanism, while users use `password_hash()`. | Admin credentials may be stored with an incompatible or unsafe hash scheme. | Use `password_hash()`/`password_verify()` for admins too, widen the column (for example `varchar(255)`), and provide a migration/seed rule. |
+Đề lấy số khách có `converted_at` trong kỳ chia số khách có `created` trong kỳ. Tử số và mẫu số không cùng nhóm khách.
 
-## 3. Medium-priority issues
+**Ví dụ:** tháng này tạo 2 khách mới nhưng chuyển đổi 10 lead từ tháng trước. Kết quả là 500%. Nếu không tạo khách mới thì mẫu số bằng 0 dù vẫn có chuyển đổi.
 
-| ID | Problem | Evidence | Impact | Recommended resolution |
-|---|---|---|---|---|
-| I-13 | Timezone and date-boundary rules are not centralized. | Reports use `datetime`, date filters use local-day boundaries, and API starter sets `Asia/Ho_Chi_Minh`. | Records near midnight can appear in the wrong day/month or produce inconsistent reminders. | Document one storage/display timezone and test boundaries for `created`, `activity_at`, `next_contact_at` and `order_date`. |
-| I-14 | Receivables can become inconsistent with payment state. | `paid_amount` is derived from status rules, but no database check prevents a fully paid order with a lower amount or a cancelled order with a payment. | KPI totals can disagree across screens. | Define a normalized payment invariant and enforce it during create/update and report queries. |
-| I-15 | Login, reset-request and activation abuse controls are not specified. | Login and email reset are public operations; no rate limit, lockout or cooldown is defined. | Brute-force and email-spam risk remains unbounded. | Add rate limits/cooldowns and audit logging appropriate for the assignment environment. |
-| I-16 | Report empty-state and zero-denominator behavior is incomplete. | Empty charts are specified, but conversion percentage and KPI comparison when the baseline is zero are not fully defined. | UI can render `NaN`, infinity or inconsistent dashes. | Specify `0`, `—` or “not available” for every zero-denominator KPI and test an empty database. |
-| I-17 | The source file has a misleading `## folder` heading and hard-coded paths that do not exist in the current starter tree. | `No3...md:6`, paths such as `web/import_template.csv` and `final-api/batch/...`; current tree only contains `final-api/app/...`. | Developers may place files in different roots and the deployment instructions will not work. | Replace with an explicit project layout and resolve the frontend/API/batch roots before implementation. |
+**Vì sao là lỗi:** công thức không đo tỷ lệ chuyển đổi của một nhóm lead như tên gọi. Chặn kết quả ở 100% không sửa được vấn đề.
 
-## 4. Additional findings confirmed by review
+**Đề xuất:** chọn một nhóm lead theo ngày tạo và tính số đã chuyển đổi trong chính nhóm đó, với thời điểm quan sát rõ ràng; hoặc đổi tên chỉ số nếu giữ công thức cũ.
 
-| ID | Finding | Verdict | Required action |
-|---|---|---|---|
-| I-18 | Conversion rate can exceed 100%. | Confirmed. `converted_at` counts old leads converted in the period, while the denominator counts only customers created in the period. Direct customer creation/import also sets `converted_at`. | Define the denominator and the zero case; do not label the metric final until this is decided. |
-| I-19 | “Customer” has two incompatible meanings. | Confirmed. The concept says a customer has purchased, but forms allow type `customer` directly and allow manual Lead/Customer changes. Reverting a customer with orders to Lead is unspecified. | Decide whether type is manual classification or derived from orders, and define the reverse-transition rule. |
-| I-20 | CSV export cannot round-trip through import as specified. | Confirmed. Export has 11 columns while import requires the exact 7-column template. Export also prefixes formula-looking values with `'`, but import has no unescape rule. | Use separate export/import schemas or define a versioned round-trip format and safe-value restoration rule. |
-| I-21 | CSV conflict precedence is unspecified. | Confirmed. A row can match customer A by code and customer B by email/phone. | Define conflict-key priority and reject ambiguous rows by default. |
-| I-22 | Customer edit rules contain copy-paste contradictions. | Confirmed. Code is described as required on edit but also auto-generated when empty; UPDATE lists `user_id`; duplicate checks do not state self-exclusion. | Keep `user_id` server-owned, require an existing code on edit, exclude the current ID from uniqueness checks and never update ownership. |
-| I-23 | Order edit rules contain a copy-paste error. | Confirmed. The UPDATE table says to generate `order_code` as if creating a new order. | Make `order_code` immutable after INSERT and test that edit preserves it. |
-| I-24 | `MAX + 1` code generation is race-prone. | Confirmed. A transaction alone does not prevent two requests from selecting the same maximum. | Keep composite UNIQUE keys and retry code generation after a duplicate-key failure. Apply the same database-backed uniqueness principle to email and phone. |
-| I-25 | Report revenue/paid history is order-date based and mutable. | Confirmed. There is no payment table; “paid in month X” means payment recorded on orders placed in month X, and deleting/editing source rows changes old reports. | Document this accounting meaning in the final report and decide whether historical snapshots are out of scope. |
-| I-26 | The PHP-page specification is not directly the Vue/API contract. | Confirmed. It names redirects and page endpoints such as `customer_csv.php` and `activate.php`, while the starter accepts JSON through controllers and requires a separate multipart endpoint for uploads. | Define API routes, JSON envelope, `session_start()`, `credentials: 'include'`, multipart temporary-file flow, Vue activation route/redirect and CSRF policy. |
-| I-27 | Registration confirmation displays the password as plain text. | Confirmed. The confirmation table says to display both password fields as read-only values. | Never render the password or confirmation value; show only a masked/omitted indicator. |
-| I-28 | The “5 requests in 10 minutes” control is session-only. | Confirmed, with scope correction: it applies to forgot-password requests, not login attempts. | Rate-limit by a server-side key such as IP plus normalized email, with a response that does not reveal account existence. |
-| I-29 | Admin password storage is left as a legacy exception. | Confirmed. Users use `password_hash()`, but admins use an unspecified old mechanism and `varchar(64)`. | Use the same password hashing policy for admins and migrate the column before implementation. |
-| I-30 | Mandatory vs advanced UI behavior is inconsistent between documents. | Confirmed. The detailed specification describes popups and Chart.js, while `assigne_list.md` marks popup/Chart.js and CSV work as advanced. | Use `assigne_list.md` for delivery priority: complete mandatory table/KPI flows first; leave Chart.js, popup and CSV enhancements as NC. |
+## 2. converted_at đếm cả bản ghi chưa từng chuyển từ Lead
 
-## 5. Implementation readiness
+**Vị trí:** khái niệm chuyển đổi dòng 25; bảng `customers` dòng 84; INSERT khách hàng dòng 781; Import CSV dòng 1023.
 
-The starter code currently provides only database connection, JSON/CORS helpers, common validation/pagination and an announcement example. It does not yet provide authentication, session authorization, mail, routing, CRM models, SQL schema, Vue screens or tests. Therefore the first implementation milestone must deliver shared foundations and a tested schema before the No03 screens are built.
+Cột được định nghĩa là thời điểm Lead chuyển thành Customer, nhưng tạo trực tiếp Customer hoặc import `type=customer` cũng gán `NOW()`.
 
-## 6. Decision checklist
+**Ví dụ:** import 100 khách cũ đã mua từ trước vào hôm nay. Báo cáo ghi nhận 100 lượt chuyển đổi hôm nay dù không có lead nào vừa chuyển đổi.
 
-- [ ] Approve the order status/payment status model.
-- [ ] Approve the conversion-rate formula and `converted_at` lifecycle.
-- [ ] Approve DDL, FK actions, indexes and user/customer delete policy.
-- [ ] Approve endpoint paths and JSON response envelope.
-- [ ] Approve CSRF, upload, mail and rate-limit rules.
-- [ ] Approve timezone and report zero-value behavior.
+**Vì sao là lỗi:** dữ liệu lưu không phản ánh sự kiện mà báo cáo tuyên bố đo lường.
+
+**Đề xuất:** phân biệt chuyển đổi thực tế với tạo/import khách đã mua; hoặc đổi định nghĩa chỉ số thành số khách được ghi nhận là Customer.
+
+## 3. File Export không đáp ứng điều kiện Import
+
+**Vị trí:** No6 — Export CSV, dòng 682 và 690; No10 — Import CSV, dòng 985 và bảng định dạng dòng 993–999.
+
+Export tuyên bố dùng lại được để Import nhưng xuất 11 cột. Import yêu cầu tiêu đề đúng tệp mẫu chỉ có 7 cột.
+
+**Hậu quả:** file vừa export bị từ chối ở bước kiểm tra tiêu đề nếu làm đúng cả hai quy định.
+
+**Đề xuất:** cho Import nhận header 7 hoặc 11 cột và bỏ qua cột thống kê; hoặc chỉ export 7 cột cho mục đích nhập lại.
+
+## 4. Chống CSV injection làm thay đổi dữ liệu khi nhập lại
+
+**Vị trí:** No6 — Export CSV, dòng 691; yêu cầu nhập lại ở dòng 682.
+
+Export thêm dấu nháy đơn trước ô bắt đầu bằng `=`, `+`, `-`, `@`. Nhập nguyên giá trị đó sẽ làm dữ liệu khác bản gốc.
+
+**Ví dụ:** tên `=ABC` trở thành `'=ABC` sau export/import. Bỏ mọi dấu nháy đơn đầu chuỗi cũng không đúng vì dữ liệu gốc có thể đã chứa dấu này.
+
+**Vì sao là lỗi:** quy tắc hiện tại không bảo toàn giá trị khi dùng file export để nhập lại.
+
+**Đề xuất:** tách file phục vụ bảng tính khỏi file trao đổi dữ liệu, hoặc thiết kế escape có thể đảo ngược. Vẫn phải bảo vệ người mở file bằng bảng tính.
+
+## 5. Mã khách hàng khi sửa vừa bắt buộc vừa được để trống
+
+**Vị trí:** No8 — trường Mã khách hàng dòng 814; bảng UPDATE dòng 873.
+
+Validation ghi mã bắt buộc khi sửa. Bảng UPDATE lại ghi để trống thì tự sinh.
+
+**Hậu quả:** cùng một biểu mẫu có hai hành vi trái nhau: từ chối mã trống hoặc chấp nhận để sinh mã mới.
+
+**Đề xuất:** chỉ áp dụng tự sinh khi thêm mới, bỏ hướng dẫn đó khỏi UPDATE.
+
+## 6. Bảng sửa đơn hàng chứa hướng dẫn của thao tác thêm mới
+
+**Vị trí:** No13 — bảng UPDATE, dòng 1325.
+
+Dòng `order_code` trong UPDATE vẫn ghi “Thêm mới: tự sinh … (không sửa)”.
+
+**Vì sao là lỗi:** hướng dẫn copy-paste đặt sai thao tác; sinh lại mã khi UPDATE sẽ trái yêu cầu không sửa mã.
+
+**Đề xuất:** ghi giữ nguyên mã hiện tại và bỏ `order_code` khỏi các giá trị cần cập nhật.
+
+## 7. Transaction không tự bảo đảm MAX + 1 không trùng
+
+**Vị trí:** Đối chiếu nghiệp vụ dòng 144; mã khách hàng dòng 717; mã đơn hàng dòng 1220.
+
+Đề nói sinh mã trong transaction để hai request không ra cùng mã, nhưng thuật toán được nêu là lấy mã lớn nhất cộng 1.
+
+**Ví dụ:** hai transaction cùng đọc mã lớn nhất là `KH00010`; cả hai tính ra `KH00011`. Chỉ bọc transaction không loại được tình huống này.
+
+**Vì sao là lỗi:** bảo đảm được tuyên bố không suy ra từ thuật toán. UNIQUE chặn lưu trùng nhưng một request vẫn thất bại nếu không xử lý xung đột.
+
+**Đề xuất:** UNIQUE theo user kèm retry có giới hạn, hoặc khóa một bản ghi cấp số theo user.
+
+## 8. Thêm chăm sóc cũ nhưng luôn đưa lên đầu lịch sử
+
+**Vị trí:** No9 — sắp theo `activity_at` giảm dần dòng 929; thêm vào đầu bảng dòng 958; quy tắc ghi đè hẹn dòng 148.
+
+Đề cho nhập thời điểm chăm sóc trong quá khứ nhưng mọi lần thêm đều đưa dòng mới lên đầu. Tổng quan còn nói ghi đè hẹn mỗi lần thêm, trong khi dòng 958 chỉ cập nhật hẹn nếu bản ghi thực sự mới nhất theo `activity_at`.
+
+**Ví dụ:** đã có lần chăm sóc ngày 10, sau đó bổ sung lần ngày 5. Đưa ngày 5 lên đầu sai thứ tự; lấy hẹn từ ngày 5 cũng sai quy tắc lấy hẹn của lần mới nhất.
+
+**Đề xuất:** sắp lại theo thời điểm chăm sóc và chỉ cập nhật hẹn khi bản ghi mới thực sự mới nhất.
+
+## 9. Tháng không phát sinh khách mới không có nghĩa lũy kế bằng 0
+
+**Vị trí:** No14 — biểu đồ lũy kế dòng 1382; quy định tháng không có dữ liệu trả 0 dòng 150 và 1389.
+
+Công thức lũy kế đếm khách tạo trước cuối tháng, nhưng quy định chung yêu cầu tháng không có dữ liệu nhận giá trị 0.
+
+**Ví dụ:** tháng 1 có 10 khách, tháng 2 không thêm khách. Lũy kế tháng 2 phải là 10; áp dụng điền 0 cho mọi chuỗi sẽ sai.
+
+**Đề xuất:** chỉ điền 0 cho số phát sinh trong tháng; chuỗi lũy kế giữ số cộng dồn từ trước.
+
+## 10. Bước xác nhận đăng ký hướng dẫn hiển thị lại mật khẩu
+
+**Vị trí:** No3 — Xác nhận thông tin đăng ký, dòng 449–450.
+
+Mật khẩu và nhập lại mật khẩu được mô tả là nhãn hiển thị giá trị đã nhập. Làm nguyên văn sẽ đưa mật khẩu ra màn hình xác nhận.
+
+**Vì sao không hợp lý:** mật khẩu được che ở bước nhập nhưng bị lộ cho người đứng cạnh hoặc ảnh chụp ở bước xác nhận.
+
+**Đề xuất:** bỏ hai dòng này hoặc chỉ hiển thị ký hiệu che.
+
+## 11. Thông báo sai tài khoản/mật khẩu không thống nhất
+
+**Vị trí:** No1 — bảng validation dòng 170; xử lý đăng nhập dòng 201–207.
+
+Bảng validation dùng “login id và password không đúng”, còn xử lý yêu cầu thông báo sai luôn là “Tài khoản hoặc mật khẩu không đúng.”
+
+**Vì sao là lỗi:** cùng tình huống có hai thông báo được chỉ định khác nhau. Đây là lỗi nhất quán nhỏ.
+
+**Đề xuất:** dùng một thông báo thống nhất.
+
+## Các nhận định đã loại khỏi danh sách lỗi
+
+- **Tạo Customer bằng tay:** đề đã ghi “hoặc user tự đánh dấu”; việc chọn Customer không tự mâu thuẫn. Vấn đề ở cách ghi nhận conversion.
+- **Đã hủy nằm trong payment_status:** tên cột chưa chuẩn nhưng giá trị và cách dùng đã định nghĩa, chấp nhận được cho project nhỏ.
+- **CSV dùng type/facebook, DB dùng customer_type/facebook_url:** ánh xạ tên khác nhau là bình thường.
+- **UPDATE ghi lại user_id từ session:** dư thừa nhưng không tự chuyển chủ nếu truy vấn đã lọc đúng owner; không đồng nghĩa nhận owner từ client.
+- **Thiếu SQL, index, FK, endpoint, cấu hình mail, upload hay CSRF:** là phần nhóm tự thiết kế, không phải mâu thuẫn chỉ vì đề không ghi hết.
+- **Đã thu nhóm theo ngày đặt đơn và báo cáo đổi khi sửa/xóa:** là giới hạn mô hình hiện tại, không tự là lỗi theo định nghĩa đề.
+- **Popup, CSV, Chart.js và batch xuất hiện trong đặc tả:** phân công đã xác định NC làm sau BB, không có nghĩa tất cả đều bắt buộc.
+- **Admin dùng cơ chế mật khẩu cũ:** chưa biết cơ chế cụ thể nên không đủ căn cứ kết luận hash đang yếu chỉ từ varchar(64).
+- **Version PHP/Node/Vue:** không xét theo yêu cầu của nhóm.
+
+Các trường hợp như một dòng CSV trùng nhiều khách, đổi Customer lại Lead hay giữ file tạm cần nhóm tự chọn cách xử lý; không được ghi thành lỗi chắc chắn chỉ vì thiếu hướng dẫn chi tiết.
