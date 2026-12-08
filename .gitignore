@@ -1,0 +1,27 @@
+# Requested project directory
+cuoiky/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build and coverage output
+dist/
+build/
+coverage/
+
+# Runtime files
+*.log
+tmp/
+storage/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
