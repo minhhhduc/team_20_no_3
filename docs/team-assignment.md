@@ -13,28 +13,28 @@
 
 **Phạm vi phụ trách:**
 
-- Login, hai trang chủ và `auth.php`.
-- Quản lý user: khóa, mở khóa, xóa, reset mật khẩu và gửi email.
+- Đăng nhập, hai trang chủ và `auth.php`.
+- Quản lý người dùng: khóa, mở khóa, xóa, đặt lại mật khẩu và gửi email.
 - Đăng ký, kích hoạt tài khoản và `mail.php`.
 - Hồ sơ và đổi mật khẩu.
-- Nâng cao: cron xóa user chưa kích hoạt.
+- Nâng cao: cron xóa người dùng chưa kích hoạt.
 
 **Mốc hoàn thành:**
 
-- **T2:** Login, phân quyền và khung trang chủ.
-- **T4:** Đăng ký, kích hoạt, quên mật khẩu và quản lý user.
+- **T2:** Đăng nhập, phân quyền và khung trang chủ.
+- **T4:** Đăng ký, kích hoạt, quên mật khẩu và quản lý người dùng.
 - **T5:** Hồ sơ người dùng.
 
 ### B — Khách hàng (8 + 4)
 
 **Phạm vi phụ trách:**
 
-- Schema và seed dữ liệu cho `customers`.
+- Lược đồ và dữ liệu mẫu cho `customers`.
 - Tìm kiếm khách hàng: bộ lọc, số đơn hàng và doanh thu.
 - Đăng ký khách hàng.
 - Sửa thông tin khách hàng.
 - Chi tiết khách hàng: thông tin, các thẻ số liệu và bảng đơn hàng.
-- Nâng cao: Export CSV và Import CSV.
+- Nâng cao: Xuất CSV và nhập CSV.
 
 **Mốc hoàn thành:**
 
@@ -47,11 +47,11 @@
 
 - Đơn hàng: tìm kiếm và dòng tổng.
 - Đăng ký đơn hàng.
-- Sửa đơn hàng; tự chuyển lead trong transaction khi cần.
+- Sửa đơn hàng; tự chuyển khách hàng tiềm năng thành khách hàng trong giao dịch khi cần.
 - Lịch sử chăm sóc trong trang chi tiết khách hàng.
 - Báo cáo.
 - Nhắc việc trên trang chủ.
-- Nâng cao: Chart.js và popup.
+- Nâng cao: Chart.js và cửa sổ bật lên.
 
 **Mốc hoàn thành:**
 
@@ -59,28 +59,28 @@
 - **T4:** Đăng ký, sửa đơn hàng và chăm sóc khách hàng.
 - **T5:** Báo cáo và nhắc việc.
 
-## 3. Quy định coding và đặt tên
+## 3. Quy định viết mã và đặt tên
 
-### 3.1. Language rules
+### 3.1. Quy định ngôn ngữ
 
-- Code descriptions, API descriptions, function descriptions and technical documentation must be written in **English**.
-- Coding conventions and naming rules must be written in **English**.
-- Comments may be written in **Vietnamese** when they clarify business context or explain why an implementation is necessary.
-- Comments should be concise and must not describe code that is already self-explanatory.
+- Mô tả mã nguồn, API, hàm và tài liệu kỹ thuật được viết bằng **tiếng Việt** theo yêu cầu tài liệu hiện tại của nhóm. Giữ nguyên các định danh kỹ thuật bằng tiếng Anh.
+- Quy ước viết mã và quy tắc đặt tên được viết bằng **tiếng Việt**.
+- Chú thích có thể viết bằng **tiếng Việt** khi giúp làm rõ ngữ cảnh nghiệp vụ hoặc giải thích lý do cần cách triển khai đó.
+- Chú thích phải ngắn gọn và không mô tả lại đoạn mã vốn đã rõ nghĩa.
 
-### 3.2. File and folder naming
+### 3.2. Đặt tên tệp và thư mục
 
-- All file names and folder names must use **English**.
-- Use lowercase `snake_case` for PHP files, database-related files and backend folders, for example `auth.php`, `mail.php` and `customer_orders`.
-- Use the existing Vue.js naming convention consistently for frontend components, views and services.
-- Do not use Vietnamese words, accents or spaces in file and folder names.
+- Mọi tên tệp và thư mục phải dùng **tiếng Anh**.
+- Dùng `snake_case` viết thường cho tệp PHP, tệp liên quan cơ sở dữ liệu và thư mục phía máy chủ, ví dụ `auth.php`, `mail.php` và `customer_orders`.
+- Sử dụng nhất quán quy ước đặt tên Vue.js hiện có cho các thành phần, màn hình và dịch vụ phía giao diện.
+- Không dùng từ tiếng Việt, dấu tiếng Việt hoặc khoảng trắng trong tên tệp và thư mục.
 
-### 3.3. Code quality
+### 3.3. Chất lượng mã nguồn
 
-- Follow the existing project structure and reuse shared helpers before creating new ones.
-- Validate input at the API boundary and enforce authorization on the server side.
-- Keep database writes that must succeed together inside a transaction.
-- Use clear English names for variables, functions, classes, components and API fields.
+- Tuân theo cấu trúc dự án hiện có và tái sử dụng hàm hỗ trợ dùng chung trước khi tạo mới.
+- Kiểm tra dữ liệu đầu vào tại ranh giới API và thực thi phân quyền ở phía máy chủ.
+- Đặt các thao tác ghi cơ sở dữ liệu phải thành công cùng nhau trong một giao dịch.
+- Đặt tên rõ ràng bằng tiếng Anh cho biến, hàm, lớp, thành phần và trường API.
 
 ## 4. Nguyên tắc làm việc
 
@@ -91,12 +91,12 @@
 - Mọi thay đổi đối với nhánh `main` phải được thực hiện thông qua Pull Request (PR).
 - Thành viên thực hiện công việc trên nhánh riêng trước khi tạo Pull Request.
 
-### 4.2. Quy trình review và merge
+### 4.2. Quy trình rà soát và hợp nhất
 
-- Thành viên được yêu cầu review Pull Request có trách nhiệm kiểm tra, đánh giá và phản hồi.
-- Review phải đảm bảo tính chính xác, chất lượng mã nguồn và khả năng tích hợp với hệ thống.
-- Pull Request chỉ được merge khi nhận được ít nhất **01 lượt Approval**.
-- Người tạo Pull Request có trách nhiệm tiếp nhận phản hồi và xử lý các vấn đề được chỉ ra trong quá trình review.
+- Thành viên được yêu cầu rà soát Pull Request có trách nhiệm kiểm tra, đánh giá và phản hồi.
+- Việc rà soát phải đảm bảo tính chính xác, chất lượng mã nguồn và khả năng tích hợp với hệ thống.
+- Pull Request chỉ được hợp nhất khi nhận được ít nhất **01 lượt phê duyệt (Approval)**.
+- Người tạo Pull Request có trách nhiệm tiếp nhận phản hồi và xử lý các vấn đề được chỉ ra trong quá trình rà soát.
 
 ### 4.3. Quy định về Issue và Pull Request
 
@@ -109,4 +109,4 @@
 - Chủ động thực hiện công việc được phân công và đảm bảo tiến độ.
 - Phối hợp với các thành viên khác trong quá trình phát triển và tích hợp hệ thống.
 - Chủ động thông báo khi gặp khó khăn hoặc phát sinh vấn đề ảnh hưởng đến tiến độ chung.
-- Tuân thủ đầy đủ các nguyên tắc làm việc và coding convention đã thống nhất.
+- Tuân thủ đầy đủ các nguyên tắc làm việc và quy ước viết mã đã thống nhất.
