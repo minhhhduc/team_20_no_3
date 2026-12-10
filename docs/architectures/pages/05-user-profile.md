@@ -1,19 +1,19 @@
-# User Profile
+# Hồ sơ người dùng
 
-- **Source section:** `No5.[User] Hồ sơ`
-- **Owner:** A
-- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
+- **Mục nguồn:** `No5.[User] Hồ sơ`
+- **Phụ trách:** A
+- **Trạng thái giao diện:** Giao diện trong đề chỉ mang tính minh họa. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ và phân quyền.
 
-## Page boundary
+## Phạm vi trang
 
-Show and update the current user's name/avatar and change the current password.
+Hiển thị và cập nhật tên/ảnh đại diện của người dùng hiện tại, đồng thời hỗ trợ đổi mật khẩu hiện tại.
 
-## API boundary
+## Ranh giới API
 
-Profile lookup derives the user ID from the session. Avatar changes use a validated multipart endpoint and generated storage names.
+Việc tra cứu hồ sơ lấy ID người dùng từ phiên đăng nhập. Đổi ảnh đại diện sử dụng điểm cuối multipart có kiểm tra dữ liệu và tên tệp lưu trữ do hệ thống sinh.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- A user cannot pass another ID to read or update a profile.
-- Password changes use the current password and regenerate the session ID.
-- Old avatar cleanup is defined and does not delete another user's file.
+- Người dùng không thể truyền ID khác để đọc hoặc cập nhật hồ sơ.
+- Đổi mật khẩu yêu cầu mật khẩu hiện tại và tạo lại ID phiên.
+- Quy trình dọn ảnh đại diện cũ phải được xác định rõ và không xóa tệp của người dùng khác.

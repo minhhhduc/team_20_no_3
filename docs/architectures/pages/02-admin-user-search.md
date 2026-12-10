@@ -1,19 +1,19 @@
-# Admin User Search
+# Tìm kiếm người dùng dành cho quản trị viên
 
-- **Source section:** `No2.[Admin] Quản lý user > tìm kiếm`
-- **Owner:** A
-- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
+- **Mục nguồn:** `No2.[Admin] Quản lý user > tìm kiếm`
+- **Phụ trách:** A
+- **Trạng thái giao diện:** Giao diện trong đề chỉ mang tính minh họa. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ và phân quyền.
 
-## Page boundary
+## Phạm vi trang
 
-Admin-only search and actions for users: filter, lock/unlock, delete when allowed and process reset requests.
+Tìm kiếm và thao tác với người dùng chỉ dành cho quản trị viên: lọc, khóa/mở khóa, xóa khi được phép và xử lý yêu cầu đặt lại mật khẩu.
 
-## API boundary
+## Ranh giới API
 
-Every action requires the admin session and uses a server-side user ID. Reset email delivery goes through `mail.php`.
+Mọi thao tác đều yêu cầu phiên quản trị viên và sử dụng ID người dùng ở phía máy chủ. Email đặt lại mật khẩu được gửi qua `mail.php`.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- A user session receives 403 and cannot call admin actions.
-- Lock/unlock updates only the expected current status.
-- Delete and reset operations are protected against concurrent admin actions.
+- Phiên người dùng nhận mã 403 và không thể gọi các thao tác quản trị.
+- Thao tác khóa/mở khóa chỉ cập nhật khi trạng thái hiện tại đúng như dự kiến.
+- Thao tác xóa và đặt lại mật khẩu được bảo vệ trước các thao tác quản trị đồng thời.

@@ -1,19 +1,19 @@
-# User Registration
+# Đăng ký người dùng
 
-- **Source section:** `No3.[User] Đăng ký`
-- **Owner:** A
-- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
+- **Mục nguồn:** `No3.[User] Đăng ký`
+- **Phụ trách:** A
+- **Trạng thái giao diện:** Giao diện trong đề chỉ mang tính minh họa. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ và phân quyền.
 
-## Page boundary
+## Phạm vi trang
 
-Collect email, password, display name and optional avatar, then create an inactive user and send an activation message.
+Thu thập email, mật khẩu, tên hiển thị và ảnh đại diện tùy chọn, sau đó tạo người dùng chưa kích hoạt và gửi thông báo kích hoạt.
 
-## API boundary
+## Ranh giới API
 
-Use JSON for text fields and a separate multipart upload flow for the avatar. The server hashes the password and owns the activation token.
+Dùng JSON cho các trường văn bản và một luồng tải lên multipart riêng cho ảnh đại diện. Máy chủ băm mật khẩu và quản lý mã kích hoạt.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- Password confirmation is never rendered as plaintext in the confirmation step.
-- Duplicate email handling does not reveal account existence.
-- A mail failure leaves a defined, recoverable registration state.
+- Không hiển thị mật khẩu xác nhận dưới dạng văn bản thuần ở bước xác nhận.
+- Cách xử lý email trùng không tiết lộ sự tồn tại của tài khoản.
+- Khi gửi email thất bại, trạng thái đăng ký phải được xác định rõ và có thể khôi phục.

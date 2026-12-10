@@ -1,19 +1,19 @@
-# Order Create
+# Tạo đơn hàng
 
-- **Source section:** `No12.[User] Đơn hàng > Đăng ký`
-- **Owner:** C
-- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
+- **Mục nguồn:** `No12.[User] Đơn hàng > Đăng ký`
+- **Phụ trách:** C
+- **Trạng thái giao diện:** Giao diện trong đề chỉ mang tính minh họa. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ và phân quyền.
 
-## Page boundary
+## Phạm vi trang
 
-Create one product/service order for a current-user customer.
+Tạo đơn hàng gồm một sản phẩm/dịch vụ cho khách hàng thuộc người dùng hiện tại.
 
-## API boundary
+## Ranh giới API
 
-The server calculates `total_amount`, validates payment values and creates the order plus lead conversion in one transaction.
+Máy chủ tính `total_amount`, kiểm tra các giá trị thanh toán, tạo đơn hàng và chuyển đổi khách hàng tiềm năng trong một giao dịch.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- A customer from another user cannot be selected by changing the request.
-- `order_code` is generated once and protected by a user-scoped unique key.
-- Cancelled orders do not convert leads or inflate revenue.
+- Không thể chọn khách hàng của người dùng khác bằng cách sửa yêu cầu.
+- `order_code` được sinh một lần và bảo vệ bằng khóa duy nhất trong phạm vi người dùng.
+- Đơn hàng đã hủy không chuyển đổi khách hàng tiềm năng hoặc làm tăng doanh thu.

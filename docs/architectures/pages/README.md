@@ -1,28 +1,28 @@
-# UI Architecture
+# Kiến trúc giao diện
 
-This folder maps the CRM functions to the demo pages for reference. The assignment UI is illustrative only: layout, styling, navigation and message wording may be adapted. Page descriptions define business responsibilities and authorization, not a mandatory visual design.
+Thư mục này ánh xạ các chức năng CRM với các trang minh họa để tham khảo. Giao diện trong đề chỉ mang tính minh họa: có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo. Mô tả từng trang xác định trách nhiệm nghiệp vụ và phân quyền, không bắt buộc một thiết kế trực quan cụ thể.
 
-| Page | File | Owner |
+| Trang | Tệp | Phụ trách |
 |---|---|---|
-| Login and Home | [01-login-and-home.md](01-login-and-home.md) | A |
-| Admin User Search | [02-admin-user-search.md](02-admin-user-search.md) | A |
-| User Registration | [03-user-registration.md](03-user-registration.md) | A |
-| Email Activation | [04-email-activation.md](04-email-activation.md) | A |
-| User Profile | [05-user-profile.md](05-user-profile.md) | A |
-| Customer Search | [06-customer-search.md](06-customer-search.md) | B |
-| Customer Create | [07-customer-create.md](07-customer-create.md) | B |
-| Customer Edit | [08-customer-edit.md](08-customer-edit.md) | B |
-| Customer Detail and Care | [09-customer-detail.md](09-customer-detail.md) | B + C |
-| Customer Import | [10-customer-import.md](10-customer-import.md) | B |
-| Order Search | [11-order-search.md](11-order-search.md) | C |
-| Order Create | [12-order-create.md](12-order-create.md) | C |
-| Order Edit | [13-order-edit.md](13-order-edit.md) | C |
-| Reports | [14-reports.md](14-reports.md) | C |
-| Inactive User Batch | [15-inactive-user-batch.md](15-inactive-user-batch.md) | A |
+| Đăng nhập và trang chủ | [01-login-and-home.md](01-login-and-home.md) | A |
+| Tìm kiếm người dùng dành cho quản trị viên | [02-admin-user-search.md](02-admin-user-search.md) | A |
+| Đăng ký người dùng | [03-user-registration.md](03-user-registration.md) | A |
+| Kích hoạt qua email | [04-email-activation.md](04-email-activation.md) | A |
+| Hồ sơ người dùng | [05-user-profile.md](05-user-profile.md) | A |
+| Tìm kiếm khách hàng | [06-customer-search.md](06-customer-search.md) | B |
+| Tạo khách hàng | [07-customer-create.md](07-customer-create.md) | B |
+| Sửa khách hàng | [08-customer-edit.md](08-customer-edit.md) | B |
+| Chi tiết và chăm sóc khách hàng | [09-customer-detail.md](09-customer-detail.md) | B + C |
+| Nhập khách hàng | [10-customer-import.md](10-customer-import.md) | B |
+| Tìm kiếm đơn hàng | [11-order-search.md](11-order-search.md) | C |
+| Tạo đơn hàng | [12-order-create.md](12-order-create.md) | C |
+| Sửa đơn hàng | [13-order-edit.md](13-order-edit.md) | C |
+| Báo cáo | [14-reports.md](14-reports.md) | C |
+| Tác vụ xóa người dùng chưa kích hoạt | [15-inactive-user-batch.md](15-inactive-user-batch.md) | A |
 
-## Visual reference
+## Tài liệu tham khảo giao diện
 
-- Full demo: `cuoi ky/No3_quan_ly_khach_hang_crm.html`
-- Detailed requirements: `cuoi ky/No3_quan_ly_khach_hang_crm.md`
+- Bản minh họa đầy đủ: `cuoi ky/No3_quan_ly_khach_hang_crm.html`
+- Yêu cầu chi tiết: `cuoi ky/No3_quan_ly_khach_hang_crm.md`
 
-Screenshots can be added later under this folder when visual review needs a fixed snapshot. They are not required for the current API/documentation milestone.
+Có thể thêm ảnh chụp màn hình trong thư mục này sau, khi việc đánh giá giao diện cần một bản chụp cố định. Chúng không bắt buộc trong mốc API/tài liệu hiện tại.

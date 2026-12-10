@@ -1,19 +1,19 @@
-# Inactive User Batch
+# Tác vụ xóa người dùng chưa kích hoạt
 
-- **Source section:** `BATCH.Xóa user chưa kích hoạt`
-- **Owner:** A
-- **UI status:** No UI; CLI process only.
+- **Mục nguồn:** `BATCH.Xóa user chưa kích hoạt`
+- **Phụ trách:** A
+- **Trạng thái giao diện:** Không có giao diện; chỉ là tiến trình CLI.
 
-## Page boundary
+## Phạm vi trang
 
-Delete inactive users past the retention period and clean up their avatar files.
+Xóa người dùng chưa kích hoạt đã quá thời hạn lưu giữ và dọn các tệp ảnh đại diện của họ.
 
-## Runtime boundary
+## Ranh giới thực thi
 
-The script runs only under PHP CLI, uses the shared database configuration and writes a dedicated batch log. It must not depend on a browser session.
+Tập lệnh chỉ chạy bằng PHP CLI, sử dụng cấu hình cơ sở dữ liệu chung và ghi nhật ký riêng cho tác vụ. Không được phụ thuộc vào phiên trình duyệt.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- The DELETE statement repeats the inactive-user condition so a newly activated user is not removed.
-- Database rollback and logging behavior are defined.
-- File cleanup cannot escape the configured avatar directory.
+- Câu lệnh DELETE kiểm tra lại điều kiện chưa kích hoạt để không xóa người dùng vừa kích hoạt.
+- Cách hoàn tác cơ sở dữ liệu và ghi nhật ký được xác định rõ.
+- Việc dọn tệp không thể vượt ra ngoài thư mục ảnh đại diện đã cấu hình.

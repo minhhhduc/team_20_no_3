@@ -1,19 +1,19 @@
-# Customer Edit
+# Sửa khách hàng
 
-- **Source section:** `No8.[User] Khách hàng > Sửa`
-- **Owner:** B
-- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
+- **Mục nguồn:** `No8.[User] Khách hàng > Sửa`
+- **Phụ trách:** B
+- **Trạng thái giao diện:** Giao diện trong đề chỉ mang tính minh họa. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ và phân quyền.
 
-## Page boundary
+## Phạm vi trang
 
-Edit the selected customer while preserving ownership and applying the same validation as create.
+Sửa khách hàng đã chọn, giữ nguyên chủ sở hữu và áp dụng cùng quy tắc kiểm tra dữ liệu như khi tạo.
 
-## API boundary
+## Ranh giới API
 
-The update query includes both customer ID and session owner. Duplicate checks exclude the record being edited.
+Truy vấn cập nhật bao gồm cả ID khách hàng và chủ sở hữu lấy từ phiên. Kiểm tra trùng lặp loại trừ bản ghi đang sửa.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- `user_id` is never updated from the form.
-- An unchanged email, phone or code is not reported as a duplicate of itself.
-- Lead/customer reversal follows the final business rule and does not silently corrupt `converted_at`.
+- Không bao giờ cập nhật `user_id` từ biểu mẫu.
+- Email, số điện thoại hoặc mã không đổi không bị báo trùng với chính bản ghi đó.
+- Việc chuyển ngược giữa khách hàng tiềm năng và khách hàng tuân theo quy tắc nghiệp vụ cuối cùng, không âm thầm làm sai `converted_at`.

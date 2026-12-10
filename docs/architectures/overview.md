@@ -1,48 +1,101 @@
-# CRM Architecture Overview
+# Tổng quan kiến trúc CRM
 
-## 1. Status and scope
+## 1. Trạng thái và phạm vi
 
-- **Status:** target architecture for the No03 CRM implementation.
-- **Source:** `cuoi ky/No3_quan_ly_khach_hang_crm.md`.
-- **UI reference:** The assignment HTML is illustrative only. Its layout, styling, navigation and message wording are not mandatory implementation requirements.
-- **Current code baseline:** `cuoi ky/final-api` contains shared PHP API helpers and an announcement example only. Authentication, CRM controllers/models, schema, Vue source and batch code are not implemented yet.
+- **Trạng thái:** kiến trúc mục tiêu để triển khai No03 CRM.
+- **Nguồn:** `cuoi ky/No3_quan_ly_khach_hang_crm.md`.
+- **Tham khảo giao diện:** HTML trong đề chỉ mang tính minh họa. Bố cục, kiểu trình bày, điều hướng và câu chữ thông báo không phải yêu cầu triển khai bắt buộc.
+- **Nền tảng mã hiện tại:** `cuoi ky/final-api` chỉ chứa các hàm hỗ trợ PHP API dùng chung và ví dụ thông báo. Chưa triển khai xác thực, controller/model CRM, lược đồ dữ liệu, mã nguồn Vue và tác vụ xử lý theo lô.
 
-## 2. Target system boundary
+## 2. Ranh giới hệ thống mục tiêu
 
 ```text
-Vue frontend
-    │ JSON requests / multipart uploads
-    │ session credentials + CSRF token when enabled
+Giao diện Vue
+    │ Yêu cầu JSON / tải lên multipart
+    │ thông tin phiên + mã CSRF khi bật
     ▼
-PHP API controllers
-    │ authorization, validation, transactions
+Controller PHP API
+    │ phân quyền, kiểm tra dữ liệu, giao dịch
     ▼
-PHP models ─── MySQL database
+Model PHP ─── Cơ sở dữ liệu MySQL
     │
-    ├── Mail adapter for activation/reset messages
-    └── PHP CLI batch for inactive-user cleanup
+    ├── Bộ tích hợp email để gửi thông báo kích hoạt/đặt lại mật khẩu
+    └── Tác vụ PHP CLI để dọn người dùng chưa kích hoạt
 ```
 
-The browser must not connect directly to MySQL. The API is the only boundary allowed to read or mutate CRM data.
+Trình duyệt không được kết nối trực tiếp đến MySQL. API là ranh giới duy nhất được phép đọc hoặc thay đổi dữ liệu CRM.
 
-## 3. Layers and responsibilities
+### 2.1 Cấu trúc thư mục dự án mục tiêu
 
-### 3.1 Vue frontend
+```text
+project/
+├── backend/
+│   ├── app/
+│   │   ├── common/
+│   │   ├── controller/
+│   │   └── model/
+│   ├── batch/
+│   └── web/
+│       └── avatar/
+├── frontend/
+│   └── src/
+│       ├── components/
+│       ├── views/
+│       │   ├── auth/
+│       │   ├── admin/
+│       │   ├── profile/
+│       │   ├── customers/
+│       │   ├── orders/
+│       │   └── reports/
+│       ├── services/
+│       └── router/
+├── database/
+├── docs/
+│   ├── architectures/
+│   └── requirements/
+└── .github/
+    └── workflows/
+```
 
-- Implements the CRM business functions and authorization rules. The team may adapt screen organization and presentation independently of the HTML demo.
-- Calls JSON endpoints through one shared API client.
-- Uses `credentials: 'include'` for session cookies when frontend and API run on different local origins.
-- Uses `multipart/form-data` only for avatar/CSV upload endpoints; JSON endpoints continue to use `application/json`.
-- Does not send an authoritative `user_id`; the server derives ownership from the session.
-- Keeps UI validation for feedback but treats server validation as authoritative.
+Đây là cấu trúc thư mục dự kiến, chưa phải hệ thống tệp hiện tại. Bộ khung có sẵn tại `cuoi ky/final-api` sẽ làm nền tảng cho `backend/`; tên thư mục mục tiêu không có tiền tố `final`.
+
+Tái sử dụng các hàm hỗ trợ trong bộ khung được cung cấp thay vì viết lại. Khi áp dụng cấu trúc này, cập nhật đồng bộ URL API, đường dẫn ảnh đại diện, liên kết kích hoạt và lệnh chạy tác vụ theo lô theo vị trí mới.
+
+| Thư mục | Trách nhiệm |
+|---|---|
+| backend/app/common | Các hàm hỗ trợ cơ sở dữ liệu, JSON API, xác thực và gửi email dùng chung |
+| backend/app/controller | Xử lý yêu cầu, phân quyền và kiểm tra dữ liệu đầu vào |
+| backend/app/model | Truy vấn cơ sở dữ liệu, nhóm theo chức năng nghiệp vụ |
+| backend/batch | Các tác vụ CLI |
+| backend/web/avatar | Ảnh đại diện được tải lên |
+| frontend/src/components | Các thành phần Vue dùng chung |
+| frontend/src/views | Màn hình được nhóm theo chức năng nghiệp vụ |
+| frontend/src/services | Bộ gọi API dùng chung và các lời gọi API |
+| frontend/src/router | Các tuyến và điều hướng phía giao diện |
+| database | Lược đồ SQL và dữ liệu mẫu |
+| docs | Tài liệu yêu cầu, kiến trúc và làm việc nhóm |
+| .github/workflows | Các quy trình CI |
+
+Giữ cách tách controller/model của bộ khung trong `backend/app`. Nhóm màn hình và các lời gọi API theo chức năng nghiệp vụ được phân công; dự án này không cần thêm các lớp service/repository.
+
+## 3. Các lớp và trách nhiệm
+
+### 3.1 Giao diện Vue
+
+- Triển khai các chức năng nghiệp vụ CRM và quy tắc phân quyền. Nhóm có thể điều chỉnh cách tổ chức và trình bày màn hình độc lập với bản minh họa HTML.
+- Gọi các điểm cuối JSON thông qua một bộ gọi API dùng chung.
+- Dùng `credentials: 'include'` để gửi cookie phiên khi giao diện và API chạy ở các nguồn cục bộ khác nhau.
+- Chỉ dùng `multipart/form-data` cho điểm cuối tải ảnh đại diện/CSV; các điểm cuối JSON tiếp tục dùng `application/json`.
+- Không gửi `user_id` làm căn cứ xác định quyền sở hữu; máy chủ lấy chủ sở hữu từ phiên.
+- Kiểm tra dữ liệu trên giao diện để phản hồi cho người dùng, nhưng kết quả kiểm tra phía máy chủ là quyết định cuối cùng.
 
 ### 3.2 PHP API
 
-- Initializes error handling, CORS and response headers through the existing shared API helper.
-- Starts the session before reading or writing session state.
-- Authorizes the actor and rechecks the user status for every user request.
-- Validates request input at the boundary and uses prepared statements.
-- Returns the shared response envelope:
+- Khởi tạo xử lý lỗi, CORS và các tiêu đề phản hồi qua hàm hỗ trợ API dùng chung hiện có.
+- Khởi động phiên trước khi đọc hoặc ghi trạng thái phiên.
+- Kiểm tra quyền của người thực hiện và kiểm tra lại trạng thái người dùng ở mọi yêu cầu của người dùng.
+- Kiểm tra dữ liệu đầu vào tại ranh giới tiếp nhận yêu cầu và dùng câu lệnh truy vấn chuẩn bị sẵn.
+- Trả về cấu trúc phản hồi chung:
 
 ```json
 {
@@ -54,88 +107,88 @@ The browser must not connect directly to MySQL. The API is the only boundary all
 }
 ```
 
-- Treats another user's resource as not found after applying `user_id = :uid` ownership conditions.
+- Xử lý tài nguyên của người dùng khác như không tìm thấy sau khi áp dụng điều kiện sở hữu `user_id = :uid`.
 
-### 3.3 Models and database
+### 3.3 Model và cơ sở dữ liệu
 
-- Models receive validated values and the authenticated owner ID from the controller/service layer.
-- Models do not read `$_GET`, `$_POST`, session state or output JSON.
-- Customer, activity and order writes that change more than one table use one database transaction.
-- The database enforces ownership-related uniqueness and foreign-key behavior defined in `docs/requirements/data-model.md`.
-- The complete field types, relationships, keys and indexes are defined in [Database Design](database-design.md). All assignment fields are retained.
+- Model nhận các giá trị đã được kiểm tra và ID chủ sở hữu đã xác thực từ lớp controller/service.
+- Model không đọc `$_GET`, `$_POST`, trạng thái phiên hoặc xuất JSON.
+- Các thao tác ghi khách hàng, hoạt động chăm sóc và đơn hàng làm thay đổi nhiều bảng phải dùng một giao dịch cơ sở dữ liệu.
+- Cơ sở dữ liệu bảo đảm tính duy nhất theo chủ sở hữu và hành vi khóa ngoại được định nghĩa trong `docs/requirements/data-model.md`.
+- Kiểu dữ liệu đầy đủ của các trường, quan hệ, khóa và chỉ mục được định nghĩa trong [Thiết kế cơ sở dữ liệu](database-design.md). Giữ nguyên mọi trường của đề.
 
-### 3.4 Mail adapter
+### 3.4 Bộ tích hợp email
 
-- A shared mail adapter handles activation and admin-processed password reset messages.
-- SMTP/provider settings come from environment configuration, never source code.
-- Mail failure behavior must be decided before implementing registration/reset transactions.
+- Bộ tích hợp email dùng chung xử lý thông báo kích hoạt và đặt lại mật khẩu do quản trị viên thực hiện.
+- Cấu hình SMTP/nhà cung cấp lấy từ môi trường, không đặt trong mã nguồn.
+- Phải quyết định cách xử lý khi gửi email thất bại trước khi triển khai giao dịch đăng ký/đặt lại mật khẩu.
 
-### 3.5 CLI batch
+### 3.5 Tác vụ CLI theo lô
 
-- `delete_inactive_users.php` is invoked by PHP CLI only.
-- It shares the database connection/configuration but has no browser/session dependency.
-- It logs success/failure and applies the final user deletion policy.
+- `delete_inactive_users.php` chỉ được gọi bằng PHP CLI.
+- Dùng chung kết nối/cấu hình cơ sở dữ liệu nhưng không phụ thuộc trình duyệt/phiên.
+- Ghi nhật ký thành công/thất bại và áp dụng chính sách xóa người dùng cuối cùng.
 
-## 4. Authentication and data isolation
+## 4. Xác thực và cách ly dữ liệu
 
-Two session roles are kept separate:
+Hai vai trò phiên được giữ tách biệt:
 
-- `$_SESSION['user']` for regular users.
-- `$_SESSION['admin']` for administrators.
+- `$_SESSION['user']` dành cho người dùng thông thường.
+- `$_SESSION['admin']` dành cho quản trị viên.
 
-The server must reject cross-role access. For every customer, activity and order query:
+Máy chủ phải từ chối truy cập chéo vai trò. Với mọi truy vấn khách hàng, hoạt động chăm sóc và đơn hàng:
 
-1. Read the authenticated user ID from the server-side session.
-2. Add the ownership predicate to the query.
-3. Verify related records belong to the same owner inside the same transaction when writing.
-4. Do not echo a different error for “not found” versus “belongs to another user”.
+1. Đọc ID người dùng đã xác thực từ phiên phía máy chủ.
+2. Thêm điều kiện sở hữu vào truy vấn.
+3. Khi ghi, kiểm tra các bản ghi liên quan thuộc cùng chủ sở hữu trong cùng giao dịch.
+4. Không trả lỗi khác nhau giữa trường hợp “không tìm thấy” và “thuộc người dùng khác”.
 
-## 5. Endpoint organization
+## 5. Tổ chức các điểm cuối
 
-The source specification uses legacy page-like names such as `report.php`, `customer_activity.php` and `activate.php`. The starter uses controller files under `app/controller`. Before implementation, choose one convention:
+Đặc tả nguồn dùng tên kiểu trang cũ như `report.php`, `customer_activity.php` và `activate.php`. Bộ khung dùng các tệp controller trong `app/controller`. Trước khi triển khai, chọn một quy ước:
 
-- **Recommended:** keep controllers under `app/controller`, expose stable API routes, and let Vue own navigation.
-- Keep endpoint names and methods in one endpoint map; do not infer them separately in each member's screen.
-- Use the existing JSON envelope for every JSON endpoint.
-- Use separate multipart endpoints for avatar and CSV uploads.
+- **Khuyến nghị:** giữ controller trong `app/controller`, cung cấp các tuyến API ổn định và để Vue phụ trách điều hướng.
+- Ghi tên và phương thức điểm cuối trong một bảng ánh xạ chung; không để từng thành viên tự suy ra ở màn hình của mình.
+- Dùng cấu trúc JSON hiện có cho mọi điểm cuối JSON.
+- Dùng điểm cuối multipart riêng cho việc tải lên ảnh đại diện và CSV.
 
-The exact route map is intentionally not invented here because those endpoints do not exist in the current starter.
+Tài liệu này chủ ý chưa đặt ra bảng tuyến cụ thể vì các điểm cuối đó chưa tồn tại trong bộ khung hiện tại.
 
-## 6. Core write flows
+## 6. Các luồng ghi chính
 
-### Customer create/update
+### Tạo/cập nhật khách hàng
 
-Validate normalized contact values, resolve the owner from the session, enforce user-scoped uniqueness and update `converted_at` according to the assignment rules.
+Kiểm tra các giá trị liên hệ đã chuẩn hóa, lấy chủ sở hữu từ phiên, bảo đảm tính duy nhất trong phạm vi người dùng và cập nhật `converted_at` theo quy tắc của đề.
 
-### Activity create/delete
+### Thêm/xóa hoạt động chăm sóc
 
-Insert/delete the activity and recalculate `customers.next_contact_at` atomically. The client never supplies `user_id` as an ownership authority.
+Thêm/xóa hoạt động và tính lại `customers.next_contact_at` một cách nguyên tử. Phía máy khách không bao giờ cung cấp `user_id` làm căn cứ xác định quyền sở hữu.
 
-### Order create/update
+### Tạo/cập nhật đơn hàng
 
-Validate the customer belongs to the current user, calculate `total_amount` on the server, preserve `order_code` on update and update lead conversion in the same transaction.
+Kiểm tra khách hàng thuộc người dùng hiện tại, tính `total_amount` trên máy chủ, giữ nguyên `order_code` khi cập nhật và cập nhật chuyển đổi khách hàng tiềm năng trong cùng giao dịch.
 
-### CSV import
+### Nhập CSV
 
-Upload and preview without database writes, show row-level errors, then write all accepted rows in one transaction. The CSV contract must be shared with export before implementation.
+Tải lên và xem trước mà không ghi cơ sở dữ liệu, hiển thị lỗi theo từng dòng, sau đó ghi tất cả các dòng được chấp nhận trong một giao dịch. Quy ước CSV phải được thống nhất với chức năng xuất trước khi triển khai.
 
-## 7. Team ownership
+## 7. Phân công nhóm
 
-| Boundary | Owner | Integration responsibility |
+| Phạm vi | Phụ trách | Trách nhiệm tích hợp |
 |---|---|---|
-| Authentication, session, authorization, mail and batch | A | Publishes auth helper and session contract. |
-| Customer schema, seed, customer CRUD and CSV | B | Publishes customer fields and ownership constraints. |
-| Activities, orders, reports and reminders | C | Publishes order/report data contracts and consumes customer contract. |
-| Shared response envelope and frontend API client | Whole team | Agree once; all members use the same contract. |
+| Xác thực, phiên, phân quyền, email và tác vụ theo lô | A | Cung cấp hàm hỗ trợ xác thực và quy ước phiên. |
+| Lược đồ khách hàng, dữ liệu mẫu, tạo/đọc/sửa/xóa khách hàng và CSV | B | Cung cấp các trường khách hàng và ràng buộc sở hữu. |
+| Hoạt động chăm sóc, đơn hàng, báo cáo và nhắc việc | C | Cung cấp quy ước dữ liệu đơn hàng/báo cáo và sử dụng quy ước khách hàng. |
+| Cấu trúc phản hồi chung và bộ gọi API phía giao diện | Cả nhóm | Thống nhất một lần; mọi thành viên dùng cùng quy ước. |
 
-## 8. UI decision for the current milestone
+## 8. Quyết định giao diện cho mốc hiện tại
 
-The assignment HTML is a visual reference, not a fixed UI contract. The team may change layout, colors, component choices, navigation and message wording. Preserve the required business functions, input validation and data isolation. Page documents describe functional responsibilities; they do not require copying the demo pixel for pixel.
+HTML trong đề là tài liệu tham khảo trực quan, không phải quy ước giao diện cố định. Nhóm có thể thay đổi bố cục, màu sắc, lựa chọn thành phần, điều hướng và câu chữ thông báo. Giữ nguyên các chức năng nghiệp vụ, kiểm tra đầu vào và cách ly dữ liệu bắt buộc. Tài liệu từng trang mô tả trách nhiệm chức năng; không yêu cầu sao chép bản minh họa chính xác từng điểm ảnh.
 
-## 9. Decisions required before implementation
+## 9. Các quyết định cần có trước khi triển khai
 
-- Keep the assignment's payment states, conversion fields and formulas; the database design does not change business rules.
-- [ ] Finalize API routes, multipart upload flow and Vue/API navigation boundary.
-- [ ] Decide CSRF handling for credentialed session requests.
-- Database types, keys, indexes and foreign-key actions are specified in [Database Design](database-design.md); executable DDL is a later implementation task.
-- [ ] Finalize mail failure handling and environment configuration.
+- Giữ nguyên trạng thái thanh toán, các trường chuyển đổi và công thức của đề; thiết kế cơ sở dữ liệu không thay đổi quy tắc nghiệp vụ.
+- [ ] Chốt các tuyến API, luồng tải lên multipart và ranh giới điều hướng Vue/API.
+- [ ] Quyết định cách xử lý CSRF cho yêu cầu dùng thông tin xác thực phiên.
+- Kiểu dữ liệu, khóa, chỉ mục và hành vi khóa ngoại được quy định trong [Thiết kế cơ sở dữ liệu](database-design.md); DDL có thể thực thi sẽ được làm ở bước triển khai sau.
+- [ ] Chốt cách xử lý lỗi gửi email và cấu hình môi trường.

@@ -1,19 +1,19 @@
-# Reports
+# Báo cáo
 
-- **Source section:** `No14.[User] Báo cáo`
-- **Owner:** C
-- **UI status:** Reference only; table/KPI output is mandatory and Chart.js is advanced work.
+- **Mục nguồn:** `No14.[User] Báo cáo`
+- **Phụ trách:** C
+- **Trạng thái giao diện:** Chỉ để tham khảo; bảng/các chỉ số KPI là bắt buộc, còn Chart.js thuộc phần nâng cao.
 
-## Page boundary
+## Phạm vi trang
 
-Return monthly customer, conversion, revenue, paid, order, receivable and top-customer data for the current user.
+Trả về dữ liệu theo tháng về khách hàng, chuyển đổi, doanh thu, số tiền đã thanh toán, đơn hàng, công nợ và khách hàng đứng đầu cho người dùng hiện tại.
 
-## API boundary
+## Ranh giới API
 
-The API returns the complete month series, including zero-value months. The frontend may render Chart.js later without changing the data contract.
+API trả về chuỗi tháng đầy đủ, kể cả tháng có giá trị bằng 0. Phía giao diện có thể bổ sung biểu đồ Chart.js sau mà không thay đổi quy ước dữ liệu.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- The conversion formula and zero-denominator behavior are explicitly decided.
-- The report documents that revenue/paid values are grouped by order date when no payment table exists.
-- Cancelled orders and cross-user rows are excluded consistently.
+- Công thức chuyển đổi và cách xử lý mẫu số bằng 0 được quyết định rõ ràng.
+- Báo cáo nêu rõ doanh thu/số tiền đã thanh toán được nhóm theo ngày đặt hàng khi không có bảng thanh toán.
+- Đơn hàng đã hủy và các dòng của người dùng khác được loại trừ nhất quán.

@@ -1,19 +1,19 @@
-# Email Activation
+# Kích hoạt qua email
 
-- **Source section:** `No4.[User] Kích hoạt email`
-- **Owner:** A
-- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
+- **Mục nguồn:** `No4.[User] Kích hoạt email`
+- **Phụ trách:** A
+- **Trạng thái giao diện:** Giao diện trong đề chỉ mang tính minh họa. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ và phân quyền.
 
-## Page boundary
+## Phạm vi trang
 
-Consume a single-use activation token, validate expiry and activate the user without requiring an existing session.
+Tiếp nhận mã kích hoạt dùng một lần, kiểm tra thời hạn và kích hoạt người dùng mà không yêu cầu có sẵn phiên đăng nhập.
 
-## API boundary
+## Ranh giới API
 
-The email link must target a documented API endpoint or a Vue route that calls the API. The final route must not be hard-coded to `localhost`.
+Liên kết trong email phải trỏ đến một điểm cuối API đã được mô tả hoặc một tuyến Vue gọi API đó. Không được gán cứng tuyến cuối cùng thành `localhost`.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- Expired, missing and reused tokens fail safely.
-- Activation clears the token and changes status atomically.
-- The response does not expose another user's account details.
+- Mã hết hạn, bị thiếu hoặc đã sử dụng đều bị từ chối an toàn.
+- Việc xóa mã kích hoạt và đổi trạng thái phải diễn ra nguyên tử.
+- Phản hồi không tiết lộ thông tin tài khoản của người dùng khác.

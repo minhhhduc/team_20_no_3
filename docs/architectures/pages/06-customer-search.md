@@ -1,19 +1,19 @@
-# Customer Search
+# Tìm kiếm khách hàng
 
-- **Source section:** `No6.[User] Khách hàng > tìm kiếm`
-- **Owner:** B
-- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
+- **Mục nguồn:** `No6.[User] Khách hàng > tìm kiếm`
+- **Phụ trách:** B
+- **Trạng thái giao diện:** Giao diện trong đề chỉ mang tính minh họa. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ và phân quyền.
 
-## Page boundary
+## Phạm vi trang
 
-Search the current user's customers by keyword, type, creation range and follow-up status. Show order count, revenue and actions.
+Tìm kiếm khách hàng của người dùng hiện tại theo từ khóa, loại, khoảng thời gian tạo và trạng thái chăm sóc. Hiển thị số đơn hàng, doanh thu và các thao tác.
 
-## API boundary
+## Ranh giới API
 
-The API applies `user_id = :uid` before joins and calculates totals across all matching rows, not only the current page.
+API áp dụng `user_id = :uid` trước khi nối bảng và tính tổng trên tất cả các dòng phù hợp, không chỉ trang hiện tại.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- Another user's customer never appears in search or aggregates.
-- Date boundaries are explicit and tested.
-- Delete is blocked when the customer has any order.
+- Khách hàng của người dùng khác không bao giờ xuất hiện trong kết quả tìm kiếm hoặc số liệu tổng hợp.
+- Các mốc giới hạn ngày được quy định rõ và kiểm thử.
+- Chặn xóa khi khách hàng có bất kỳ đơn hàng nào.

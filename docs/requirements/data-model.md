@@ -1,89 +1,89 @@
-# CRM Data Model Requirements
+# Yêu cầu mô hình dữ liệu CRM
 
-## 1. Tables
+## 1. Các bảng
 
-| Table | Purpose | Required ownership / relationships |
+| Bảng | Mục đích | Chủ sở hữu / quan hệ bắt buộc |
 |---|---|---|
-| `admins` | Pre-created administrator accounts | Independent from `users`; no CRM data access |
-| `users` | User accounts and activation/status state | One user owns many `customers` and `orders` |
-| `customers` | Leads and customers | `user_id` owner; one customer has many activities and orders |
-| `customer_activities` | Follow-up history | Must reference both `user_id` and `customer_id` owned by the same user |
-| `orders` | One-product/service orders | `user_id` owner; `customer_id` must belong to the same user |
+| `admins` | Tài khoản quản trị viên được tạo sẵn | Độc lập với `users`; không có quyền truy cập dữ liệu CRM |
+| `users` | Tài khoản người dùng và trạng thái kích hoạt/tài khoản | Một người dùng sở hữu nhiều `customers` và `orders` |
+| `customers` | Khách hàng tiềm năng và khách hàng | `user_id` xác định chủ sở hữu; một khách hàng có nhiều hoạt động chăm sóc và đơn hàng |
+| `customer_activities` | Lịch sử chăm sóc | Phải tham chiếu cả `user_id` và `customer_id` thuộc cùng một người dùng |
+| `orders` | Đơn hàng gồm một sản phẩm/dịch vụ | `user_id` xác định chủ sở hữu; `customer_id` phải thuộc cùng người dùng |
 
-## 2. Required fields and invariants
+## 2. Các trường và điều kiện bất biến bắt buộc
 
 ### `users`
 
-- `id` primary key.
-- `email` unique and normalized to lowercase.
-- `password` stores a password hash, never plaintext.
-- `status`: `0 = inactive`, `1 = active`, `2 = locked`.
-- `activation_token` is single-use and expires after 24 hours.
-- `reset_requested` and `reset_requested_at` represent an admin-handled reset request.
-- `created`, `updated` use one documented application timezone.
+- `id` là khóa chính.
+- `email` là duy nhất và được chuẩn hóa thành chữ thường.
+- `password` lưu giá trị băm của mật khẩu, không bao giờ lưu văn bản thuần.
+- `status`: `0 = inactive` (chưa kích hoạt), `1 = active` (đang hoạt động), `2 = locked` (bị khóa).
+- `activation_token` chỉ dùng một lần và hết hạn sau 24 giờ.
+- `reset_requested` và `reset_requested_at` biểu thị yêu cầu đặt lại mật khẩu do quản trị viên xử lý.
+- `created`, `updated` dùng chung một múi giờ ứng dụng đã được ghi rõ trong tài liệu.
 
 ### `customers`
 
-- `user_id` is mandatory and is never accepted from the client as an authority value.
-- `code` is unique per user. Auto-generated codes use the agreed `KH` format.
-- `customer_type`: `1 = lead`, `2 = customer`.
-- `email`, `phone` and `facebook_url` are nullable, but at least one contact value is required on create/import.
-- `email` and normalized phone are unique within one user.
-- `converted_at` follows the assignment's create, import and Lead-to-Customer update rules.
-- `next_contact_at` is a cache of the latest activity's next-contact value and must be recalculated after deletion of the latest activity.
+- `user_id` là bắt buộc và không bao giờ được lấy từ phía máy khách làm căn cứ xác định quyền sở hữu.
+- `code` là duy nhất theo từng người dùng. Mã tự sinh dùng định dạng `KH` đã thống nhất.
+- `customer_type`: `1 = lead` (khách hàng tiềm năng), `2 = customer` (khách hàng).
+- `email`, `phone` và `facebook_url` có thể để trống, nhưng phải có ít nhất một thông tin liên hệ khi tạo/nhập dữ liệu.
+- `email` và số điện thoại đã chuẩn hóa phải duy nhất trong phạm vi một người dùng.
+- `converted_at` tuân theo quy tắc của đề khi tạo, nhập dữ liệu và cập nhật từ khách hàng tiềm năng thành khách hàng.
+- `next_contact_at` lưu đệm thời điểm liên hệ tiếp theo từ hoạt động chăm sóc mới nhất và phải được tính lại khi xóa hoạt động mới nhất.
 
 ### `customer_activities`
 
-- `user_id` and `customer_id` are mandatory.
-- `activity_type` has a fixed documented enum mapping.
-- `next_contact_at` must be strictly later than `activity_at` when a next contact is supplied.
-- Reads, inserts and deletes must verify both the customer ID and the current user ID.
+- `user_id` và `customer_id` là bắt buộc.
+- `activity_type` dùng ánh xạ giá trị liệt kê cố định đã được ghi rõ trong tài liệu.
+- `next_contact_at` phải sau `activity_at` khi có cung cấp thời điểm liên hệ tiếp theo.
+- Các thao tác đọc, thêm và xóa phải kiểm tra cả ID khách hàng lẫn ID người dùng hiện tại.
 
 ### `orders`
 
-- `user_id` and `customer_id` are mandatory.
-- `order_code` is unique per user and immutable after creation.
-- `quantity`, `unit_price`, `total_amount` and `paid_amount` use server-side numeric validation.
-- `total_amount = quantity * unit_price` is calculated on the server.
-- `paid_amount` must be consistent with the chosen payment/order state.
-- A customer and its order must have the same `user_id`.
+- `user_id` và `customer_id` là bắt buộc.
+- `order_code` là duy nhất theo từng người dùng và không thay đổi sau khi tạo.
+- `quantity`, `unit_price`, `total_amount` và `paid_amount` được kiểm tra giá trị số ở phía máy chủ.
+- `total_amount = quantity * unit_price` được tính ở phía máy chủ.
+- `paid_amount` phải nhất quán với trạng thái thanh toán/đơn hàng đã chọn.
+- Khách hàng và đơn hàng của họ phải có cùng `user_id`.
 
-## 3. Constraints and indexes to include in the DDL
+## 3. Ràng buộc và chỉ mục cần có trong DDL
 
-The source specification describes logical uniqueness but does not provide executable DDL. The schema implementation must explicitly define:
+Đề mô tả tính duy nhất về mặt logic nhưng không cung cấp DDL có thể thực thi. Khi triển khai lược đồ phải xác định rõ:
 
-- Primary keys for all tables.
-- Foreign keys for `customers.user_id`, `customer_activities.user_id`, `customer_activities.customer_id`, `orders.user_id` and `orders.customer_id`.
-- Composite unique keys for `(user_id, code)` and `(user_id, order_code)`.
-- User-scoped uniqueness for normalized customer email and phone.
-- Indexes supporting `user_id`, customer status/type, `created`, `next_contact_at`, `order_date`, `payment_status` and foreign-key joins.
-- Delete behavior for customers, activities, orders and users. Do not rely on the database default.
+- Khóa chính cho mọi bảng.
+- Khóa ngoại cho `customers.user_id`, `customer_activities.user_id`, `customer_activities.customer_id`, `orders.user_id` và `orders.customer_id`.
+- Khóa duy nhất ghép cho `(user_id, code)` và `(user_id, order_code)`.
+- Tính duy nhất của email và số điện thoại khách hàng đã chuẩn hóa trong phạm vi người dùng.
+- Chỉ mục hỗ trợ `user_id`, trạng thái/loại khách hàng, `created`, `next_contact_at`, `order_date`, `payment_status` và các phép nối theo khóa ngoại.
+- Hành vi khi xóa khách hàng, hoạt động chăm sóc, đơn hàng và người dùng. Không dựa vào mặc định của cơ sở dữ liệu.
 
-## 4. Transaction boundaries
+## 4. Ranh giới giao dịch
 
-| Operation | Atomic work |
+| Thao tác | Công việc phải thực hiện nguyên tử |
 |---|---|
-| Customer create/update | Validate uniqueness, write customer and set conversion fields together. |
-| Activity create | Insert activity and update `customers.next_contact_at`. |
-| Activity delete | Delete activity and recalculate the cached next-contact value. |
-| Customer delete | Confirm there are no orders, delete activities and delete customer. |
-| Order create/update | Validate ownership, calculate totals and update lead conversion in one transaction. |
-| CSV import | Validate preview first, then insert/update all accepted rows in one transaction. |
-| User registration | Insert user and send activation mail according to the chosen mail-failure strategy. |
-| Admin password reset | Prevent competing reset operations and send the new credential according to the chosen mail-failure strategy. |
+| Tạo/cập nhật khách hàng | Kiểm tra tính duy nhất, ghi khách hàng và đặt các trường chuyển đổi cùng nhau. |
+| Thêm hoạt động chăm sóc | Thêm hoạt động và cập nhật `customers.next_contact_at`. |
+| Xóa hoạt động chăm sóc | Xóa hoạt động và tính lại thời điểm liên hệ tiếp theo được lưu đệm. |
+| Xóa khách hàng | Xác nhận không có đơn hàng, xóa hoạt động chăm sóc và xóa khách hàng. |
+| Tạo/cập nhật đơn hàng | Kiểm tra quyền sở hữu, tính tổng tiền và cập nhật chuyển đổi khách hàng tiềm năng trong một giao dịch. |
+| Nhập CSV | Kiểm tra bản xem trước, sau đó thêm/cập nhật tất cả các dòng được chấp nhận trong một giao dịch. |
+| Đăng ký người dùng | Thêm người dùng và gửi email kích hoạt theo chiến lược xử lý lỗi gửi email đã chọn. |
+| Quản trị viên đặt lại mật khẩu | Ngăn các thao tác đặt lại cạnh tranh và gửi thông tin đăng nhập mới theo chiến lược xử lý lỗi gửi email đã chọn. |
 
-## 5. Seed data requirements
+## 5. Yêu cầu dữ liệu mẫu
 
-- At least two active users with isolated customers, activities and orders.
-- Leads with no orders and customers with multiple non-cancelled orders.
-- Cancelled, partially paid and fully paid orders.
-- Activities with past, current-day and future follow-up dates.
-- Data spanning at least 12 months so every report series can be checked.
-- Duplicate-looking codes, emails and phone numbers across different users to prove that user-scoped uniqueness works.
-- At least one inactive user old enough for the batch process.
+- Ít nhất hai người dùng đang hoạt động, có khách hàng, hoạt động chăm sóc và đơn hàng tách biệt.
+- Khách hàng tiềm năng chưa có đơn hàng và khách hàng có nhiều đơn hàng chưa hủy.
+- Đơn hàng đã hủy, thanh toán một phần và thanh toán đầy đủ.
+- Hoạt động chăm sóc có ngày liên hệ tiếp theo trong quá khứ, hôm nay và tương lai.
+- Dữ liệu trải dài ít nhất 12 tháng để kiểm tra mọi chuỗi báo cáo.
+- Mã, email và số điện thoại giống nhau ở các người dùng khác nhau để chứng minh tính duy nhất trong phạm vi người dùng hoạt động đúng.
+- Ít nhất một người dùng chưa kích hoạt đủ lâu để tác vụ xử lý theo lô có thể xóa.
 
-## 6. Database design
+## 6. Thiết kế cơ sở dữ liệu
 
-See [Database Design](../architectures/database-design.md) for every original field, its data type, relationships, keys and indexes. It preserves all five assignment tables and fields, including the combined payment/cancellation field and the assignment conversion rules.
+Xem [Thiết kế cơ sở dữ liệu](../architectures/database-design.md) để biết mọi trường gốc, kiểu dữ liệu, quan hệ, khóa và chỉ mục. Thiết kế giữ nguyên cả năm bảng và các trường của đề, bao gồm trường gộp trạng thái thanh toán/hủy và quy tắc chuyển đổi của đề.
 
-Foreign-key actions and database uniqueness are specified there. Monetary columns retain the assignment's decimal precision; the server applies the assignment's total limit of 999,999,999,999 VND.
+Hành vi khóa ngoại và tính duy nhất trong cơ sở dữ liệu được quy định tại đó. Các cột tiền giữ nguyên độ chính xác thập phân của đề; máy chủ áp dụng giới hạn tổng tiền 999,999,999,999 VND theo đề.

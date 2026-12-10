@@ -1,19 +1,19 @@
-# Order Search
+# Tìm kiếm đơn hàng
 
-- **Source section:** `No11.[User] Đơn hàng > tìm kiếm`
-- **Owner:** C
-- **UI status:** The assignment UI is illustrative only. Layout, styling, navigation and message wording may be adapted while preserving business rules and authorization.
+- **Mục nguồn:** `No11.[User] Đơn hàng > tìm kiếm`
+- **Phụ trách:** C
+- **Trạng thái giao diện:** Giao diện trong đề chỉ mang tính minh họa. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ và phân quyền.
 
-## Page boundary
+## Phạm vi trang
 
-Search the current user's orders by customer, product, state and order-date range. Show totals across the full result set.
+Tìm kiếm đơn hàng của người dùng hiện tại theo khách hàng, sản phẩm, trạng thái và khoảng ngày đặt hàng. Hiển thị tổng trên toàn bộ tập kết quả.
 
-## API boundary
+## Ranh giới API
 
-The API joins only same-owner customers and applies ownership before filtering and aggregation.
+API chỉ nối với khách hàng có cùng chủ sở hữu và áp dụng điều kiện sở hữu trước khi lọc, tổng hợp.
 
-## Acceptance
+## Tiêu chí nghiệm thu
 
-- Totals are not limited to the visible page.
-- Order deletion obeys the final retention and cancellation policy.
-- Customer links never cross the user boundary.
+- Tổng số liệu không bị giới hạn trong trang đang hiển thị.
+- Việc xóa đơn hàng tuân theo chính sách lưu giữ và hủy cuối cùng.
+- Liên kết khách hàng không bao giờ vượt qua ranh giới dữ liệu của người dùng.

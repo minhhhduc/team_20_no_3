@@ -1,20 +1,20 @@
-# Project Documentation
+# Tài liệu dự án
 
-## Structure
+## Cấu trúc
 
-- [Team assignment](team-assignment.md)
-- [Requirements](requirements/)
-- [Architecture](architectures/)
+- [Phân công nhóm](team-assignment.md)
+- [Yêu cầu](requirements/)
+- [Kiến trúc](architectures/)
 
 ## No03 CRM
 
-- [Overview and ownership](requirements/overview.md)
-- [Data model](requirements/data-model.md)
-- [Issue register](requirements/issues.md)
-- [Architecture overview](architectures/overview.md)
-- [Database design: fields, types, relationships and keys](architectures/database-design.md)
-- [Page-by-page architecture](architectures/pages/README.md)
+- [Tổng quan và phân công phụ trách](requirements/overview.md)
+- [Mô hình dữ liệu](requirements/data-model.md)
+- [Kết quả rà soát vấn đề](requirements/issues.md)
+- [Tổng quan kiến trúc](architectures/overview.md)
+- [Thiết kế cơ sở dữ liệu: trường, kiểu dữ liệu, quan hệ và khóa](architectures/database-design.md)
+- [Kiến trúc theo từng trang](architectures/pages/README.md)
 
-## UI scope
+## Phạm vi giao diện
 
-The assignment HTML is a visual reference only. Layout, styling, navigation and message wording may be adapted while preserving CRM business rules, validation and authorization.
+HTML trong đề chỉ dùng để tham khảo trực quan. Có thể điều chỉnh bố cục, kiểu trình bày, điều hướng và câu chữ thông báo, đồng thời giữ nguyên quy tắc nghiệp vụ CRM, kiểm tra dữ liệu và phân quyền.
