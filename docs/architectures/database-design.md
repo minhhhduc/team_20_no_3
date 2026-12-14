@@ -164,4 +164,4 @@ Chỉ mục ghép bắt đầu bằng `user_id` cũng hỗ trợ các khóa ngo�
 
 ## Trạng thái triển khai
 
-Tài liệu này quy định thiết kế cơ sở dữ liệu. Chưa thực thi câu lệnh CREATE TABLE, tạo cơ sở dữ liệu thực tế hoặc thêm tệp SQL lược đồ/dữ liệu mẫu. Giữ nguyên mọi trường gốc: admins (7), users (13), customers (13), customer_activities (8), orders (14).
+Tài liệu này quy định thiết kế cơ sở dữ liệu. Lược đồ và dữ liệu mẫu đã được triển khai tại `database/schema.sql` và `database/seed.sql` (xem `database/README.md`). Giữ nguyên mọi trường gốc: admins (7), users (13), customers (13), customer_activities (8), orders (14).
