@@ -5,7 +5,7 @@
 - [Phân công nhóm](team-assignment.md)
 - [Yêu cầu](requirements/)
 - [Kiến trúc](architectures/)
-- [Cơ sở dữ liệu: cách chạy, tài khoản mẫu, quy ước giá trị](../database/README.md)
+- [Cài đặt cơ sở dữ liệu](architectures/database-setup.md)
 
 ## No03 CRM
 
