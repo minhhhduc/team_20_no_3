@@ -2,44 +2,61 @@
 
 | Tệp | Nội dung |
 |---|---|
-| `schema.sql` | Tạo lại database `crm` với 5 bảng (55 trường), khóa chính/ngoại, UNIQUE và chỉ mục theo `docs/architectures/database-design.md` |
-| `seed.sql` | Dữ liệu mẫu dùng chung cho cả nhóm |
+| `schema.sql` | Tạo database `crm` nếu chưa có và tạo 5 bảng (55 trường), khóa chính/ngoại, UNIQUE và chỉ mục theo `docs/architectures/database-design.md`. Không xóa dữ liệu đang có |
+| `seed.sql` | Dữ liệu mẫu dùng chung cho cả nhóm; chỉ chạy trên database vừa tạo |
+| `reset.sql` | **Xóa toàn bộ** database `crm`. Chỉ dùng trên máy dev cá nhân |
 
 ## Cách chạy (XAMPP)
 
+Cài mới hoặc cập nhật khi database chưa có dữ liệu cần giữ:
+
 ```bash
-mysql -u root < database/schema.sql
-mysql -u root < database/seed.sql
+mysql -u root --default-character-set=utf8mb4 < database/schema.sql
+mysql -u root --default-character-set=utf8mb4 < database/seed.sql
 ```
 
-`schema.sql` chạy `DROP DATABASE IF EXISTS crm` nên sẽ xóa toàn bộ dữ liệu cũ của `crm`.
+Làm lại từ đầu, **xóa sạch dữ liệu `crm`**:
+
+```bash
+mysql -u root < database/reset.sql
+mysql -u root --default-character-set=utf8mb4 < database/schema.sql
+mysql -u root --default-character-set=utf8mb4 < database/seed.sql
+```
+
+`reset.sql` không hỏi xác nhận và xóa mọi dữ liệu của database `crm` trên server đang kết nối, kể cả khi database đó không phải của dự án này. Không chạy trên database dùng chung hoặc có dữ liệu cần giữ.
+
+`schema.sql` dùng `CREATE ... IF NOT EXISTS` nên chạy lại là no-op, không phát hiện được bảng cũ sai cấu trúc. Dự án chưa có migration: khi đổi cấu trúc bảng phải `reset.sql` rồi tạo lại.
+
+`seed.sql` không idempotent: chạy lần thứ hai trên cùng database sẽ lỗi `ERROR 1062 ... Duplicate entry` do khóa chính cố định.
 
 ## Tài khoản mẫu
 
 | Loại | Đăng nhập | Mật khẩu | Ghi chú |
 |---|---|---|---|
-| admin | `admin` | `Admin@12345` | Lưu SHA-256 (hex 64 ký tự) vì cột `admins.password` là `VARCHAR(64)` |
+| admin | `admin` | `Admin@12345` | Nhóm chốt lưu SHA-256 dạng hex 64 ký tự; cột `admins.password` là `VARCHAR(64)` |
 | user | `an@example.com`, `binh@example.com` | `User@12345` | Đang hoạt động, mỗi người có khách hàng/hoạt động/đơn hàng riêng; `binh` đang có yêu cầu đặt lại mật khẩu |
 | user | `chua.kich.hoat@example.com` | `User@12345` | Chưa kích hoạt, token đã hết hạn: dùng cho batch xóa |
 | user | `moi.dang.ky@example.com` | `User@12345` | Chưa kích hoạt, token còn hạn: batch không được xóa |
 | user | `khoa@example.com` | `User@12345` | Bị khóa |
 
-Mật khẩu user lưu bằng bcrypt (`password_hash`).
+Mật khẩu user lưu bằng bcrypt (`password_hash`, tiền tố `$2y$`). Mật khẩu admin lưu SHA-256 hex; bcrypt cũng vừa `VARCHAR(64)` nên đây là lựa chọn của nhóm, không phải giới hạn của cột.
 
 ## Quy ước giá trị liệt kê
 
-Đề gốc không kèm bảng ánh xạ cho hai trường dưới đây nên nhóm tạm thống nhất như sau (có thể đổi, nhưng phải sửa đồng bộ `schema.sql`, `seed.sql` và code):
+Hai trường đầu do đề quy định trực tiếp (`cuoi ky/No3_quan_ly_khach_hang_crm.md`, mục bảng dữ liệu); hai trường sau do nhóm thống nhất. Mọi thay đổi phải sửa đồng bộ `database/schema.sql`, `database/seed.sql`, `docs/architectures/database-design.md` và code:
 
 | Trường | Giá trị |
 |---|---|
+| `customer_activities.activity_type` | 1 = gọi điện, 2 = gặp mặt, 3 = nhắn tin, 4 = email, 5 = khác |
+| `orders.payment_status` | 1 = chưa thanh toán (mặc định), 2 = thanh toán một phần, 3 = đã thanh toán, 4 = đã hủy |
 | `users.status` | 0 = chưa kích hoạt, 1 = hoạt động, 2 = bị khóa |
 | `customers.customer_type` | 1 = lead, 2 = customer |
-| `customer_activities.activity_type` | 1 = gọi điện, 2 = email, 3 = gặp mặt, 4 = nhắn tin |
-| `orders.payment_status` | 0 = chưa thanh toán, 1 = thanh toán một phần, 2 = đã thanh toán đủ, 3 = đã hủy |
 
 ## Phạm vi dữ liệu mẫu
 
 - 2 user hoạt động, dữ liệu tách biệt; mã khách hàng, email, SĐT trùng giữa hai user để kiểm tra UNIQUE theo user.
-- Lead chưa có đơn; khách hàng có nhiều đơn chưa hủy; có đơn hủy, thanh toán một phần và thanh toán đủ.
-- Lịch hẹn liên hệ quá khứ (2026-12-10), hôm nay (2026-12-15) và tương lai.
-- Đơn hàng của user `an` có ở đủ 13 tháng liên tiếp 2025-12 đến 2026-12.
+- Mã khách hàng dạng `KH` + 5 chữ số, khớp quy tắc sinh mã của đề.
+- Lead chưa có đơn; khách hàng có nhiều đơn chưa hủy; có đơn hủy (`payment_status = 4`), thanh toán một phần và thanh toán đủ.
+- Đủ 5 loại hoạt động; lịch hẹn liên hệ quá khứ (2026-12-10), hôm nay (2026-12-15) và tương lai.
+- Đơn hàng của user `an` có ở đủ 13 tháng liên tiếp 2025-12 đến 2026-12; user `binh` trải 12 tháng 2026-01 đến 2026-12.
+- Dữ liệu gắn với ngày tham chiếu 2026-12-15; sau ngày này các mốc "hôm nay", "quá hạn" và điều kiện batch xóa user `moi.dang.ky` sẽ lệch dần.

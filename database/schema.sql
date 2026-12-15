@@ -1,10 +1,12 @@
 -- Schema CRM (issue #6) - theo docs/architectures/database-design.md
 -- 5 bảng, giữ nguyên 55 field: admins (7), users (13), customers (13),
 -- customer_activities (8), orders (14).
--- Chạy: mysql -u root < database/schema.sql   (script sẽ tạo lại DB từ đầu)
+-- Chạy: mysql -u root --default-character-set=utf8mb4 < database/schema.sql
+-- Script chỉ tạo DB/bảng còn thiếu, KHÔNG xóa dữ liệu. Muốn xóa sạch thì chạy
+-- database/reset.sql trước. Không có cơ chế migration: đổi cấu trúc bảng thì
+-- phải reset rồi tạo lại.
 
-DROP DATABASE IF EXISTS crm;
-CREATE DATABASE crm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS crm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE crm;
 
 SET NAMES utf8mb4;
@@ -12,7 +14,7 @@ SET NAMES utf8mb4;
 -- ---------------------------------------------------------------------------
 -- admins: độc lập với users, không có FK tới dữ liệu CRM
 -- ---------------------------------------------------------------------------
-CREATE TABLE admins (
+CREATE TABLE IF NOT EXISTS admins (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   login_id VARCHAR(20) NOT NULL,
   password VARCHAR(64) NOT NULL,
@@ -29,7 +31,7 @@ CREATE TABLE admins (
 -- status: 0 = chưa kích hoạt, 1 = đang hoạt động, 2 = bị khóa
 -- activation_token không UNIQUE vì được xóa thành '' sau khi kích hoạt
 -- ---------------------------------------------------------------------------
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   email VARCHAR(100) NOT NULL,
   password VARCHAR(255) NOT NULL,
@@ -56,7 +58,7 @@ CREATE TABLE users (
 -- customer_type: 1 = lead (tiềm năng), 2 = customer (khách hàng)
 -- email/phone lưu NULL khi không có để UNIQUE theo user_id vẫn cho phép nhiều dòng trống
 -- ---------------------------------------------------------------------------
-CREATE TABLE customers (
+CREATE TABLE IF NOT EXISTS customers (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   user_id INT UNSIGNED NOT NULL,
   code VARCHAR(20) NOT NULL,
@@ -86,10 +88,10 @@ CREATE TABLE customers (
 
 -- ---------------------------------------------------------------------------
 -- customer_activities
--- activity_type: 1 = gọi điện, 2 = email, 3 = gặp mặt, 4 = nhắn tin
+-- activity_type: 1 = gọi điện, 2 = gặp mặt, 3 = nhắn tin, 4 = email, 5 = khác
 -- FK ghép (user_id, customer_id) đảm bảo khách hàng cùng chủ sở hữu
 -- ---------------------------------------------------------------------------
-CREATE TABLE customer_activities (
+CREATE TABLE IF NOT EXISTS customer_activities (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   user_id INT UNSIGNED NOT NULL,
   customer_id INT UNSIGNED NOT NULL,
@@ -110,10 +112,10 @@ CREATE TABLE customer_activities (
 
 -- ---------------------------------------------------------------------------
 -- orders
--- payment_status: 0 = chưa thanh toán, 1 = thanh toán một phần,
---                 2 = đã thanh toán đủ, 3 = đã hủy
+-- payment_status: 1 = chưa thanh toán, 2 = thanh toán một phần,
+--                 3 = đã thanh toán, 4 = đã hủy
 -- ---------------------------------------------------------------------------
-CREATE TABLE orders (
+CREATE TABLE IF NOT EXISTS orders (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   user_id INT UNSIGNED NOT NULL,
   customer_id INT UNSIGNED NOT NULL,
@@ -123,7 +125,7 @@ CREATE TABLE orders (
   quantity INT UNSIGNED NOT NULL,
   unit_price DECIMAL(12,0) NOT NULL,
   total_amount DECIMAL(15,0) NOT NULL,
-  payment_status TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  payment_status TINYINT UNSIGNED NOT NULL DEFAULT 1,
   paid_amount DECIMAL(15,0) NOT NULL DEFAULT 0,
   note TEXT NULL,
   updated DATETIME NOT NULL,

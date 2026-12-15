@@ -46,3 +46,56 @@ jobs:
             base_sha="$(git rev-list --max-parents=0 HEAD)"
           fi
           git diff --check "$base_sha" "${{ github.sha }}"
+
+  sql:
+    name: sql
+    runs-on: ubuntu-latest
+
+    services:
+      db:
+        image: mariadb:10.4
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Apply schema and seed
+        run: |
+          set -euo pipefail
+          mysql -h 127.0.0.1 -u root --default-character-set=utf8mb4 < database/schema.sql
+          mysql -h 127.0.0.1 -u root --default-character-set=utf8mb4 < database/seed.sql
+
+      - name: Assert schema shape
+        run: |
+          set -euo pipefail
+          tables=$(mysql -h 127.0.0.1 -u root -N -e \
+            "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'crm'")
+          columns=$(mysql -h 127.0.0.1 -u root -N -e \
+            "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = 'crm'")
+          [[ "$tables" == "5" ]] || { echo "Expected 5 tables, got $tables"; exit 1; }
+          [[ "$columns" == "55" ]] || { echo "Expected 55 columns, got $columns"; exit 1; }
+
+      - name: Assert enum coverage and composite FK
+        run: |
+          set -euo pipefail
+          mysql -h 127.0.0.1 -u root -N -e \
+            "SELECT COUNT(*) FROM crm.orders WHERE payment_status NOT BETWEEN 1 AND 4" | grep -qx 0
+          mysql -h 127.0.0.1 -u root -N -e \
+            "SELECT COUNT(DISTINCT payment_status) FROM crm.orders" | grep -qx 4
+          mysql -h 127.0.0.1 -u root -N -e \
+            "SELECT COUNT(DISTINCT activity_type) FROM crm.customer_activities" | grep -qx 5
+          if mysql -h 127.0.0.1 -u root -e \
+            "INSERT INTO crm.customer_activities (user_id, customer_id, activity_type, activity_at, content, created)
+             VALUES (1, 9, 1, NOW(), 'cross-user', NOW())" 2>/dev/null; then
+            echo "Composite FK did not block a cross-user activity"
+            exit 1
+          fi
