@@ -5,7 +5,7 @@ Mốc T2 gồm đăng nhập/đăng xuất bằng tài khoản mẫu, phân quy�
 ## Chạy trên XAMPP
 
 1. Bật Apache và MySQL.
-2. Cài SQL theo [hướng dẫn database](docs/architectures/database-setup.md). Chỉ nhập seed trên database mới; không chạy reset trên dữ liệu cần giữ.
+2. Cài SQL theo [hướng dẫn database](architectures/database-setup.md). Chỉ nhập seed trên database mới; không chạy reset trên dữ liệu cần giữ.
 3. Đặt repo tại `C:\xampp\htdocs\crm` hoặc tạo liên kết thư mục tương ứng, rồi mở <http://localhost/crm/>.
 4. Cấu hình kết nối DB và đường dẫn session trong `final-api/config.php`.
 
