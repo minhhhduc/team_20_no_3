@@ -5,7 +5,7 @@
 - **Trạng thái:** kiến trúc mục tiêu để triển khai No03 CRM.
 - **Nguồn:** `cuoi ky/No3_quan_ly_khach_hang_crm.md`.
 - **Tham khảo giao diện:** HTML trong đề chỉ mang tính minh họa. Bố cục, kiểu trình bày, điều hướng và câu chữ thông báo không phải yêu cầu triển khai bắt buộc.
-- **Nền tảng mã hiện tại:** `cuoi ky/final-api` chỉ chứa các hàm hỗ trợ PHP API dùng chung và ví dụ thông báo. Chưa triển khai xác thực, controller/model CRM, lược đồ dữ liệu, mã nguồn Vue và tác vụ xử lý theo lô.
+- **Nền tảng mã hiện tại:** `cuoi ky/final-api` chỉ chứa các hàm hỗ trợ PHP API dùng chung và ví dụ thông báo. Chưa triển khai xác thực, controller/model CRM, mã nguồn Vue và tác vụ xử lý theo lô. Lược đồ dữ liệu và dữ liệu mẫu đã có tại `database/schema.sql` và `database/seed.sql` (xem [database-setup.md](database-setup.md)).
 
 ## 2. Ranh giới hệ thống mục tiêu
 

@@ -4,7 +4,7 @@
 
 - **Đặc tả nguồn:** `cuoi ky/No3_quan_ly_khach_hang_crm.md`.
 - **Phạm vi:** CRM cho người dùng cá nhân trong hệ thống dùng chung theo mô hình SaaS.
-- **Nền tảng triển khai hiện tại:** kho mã chỉ chứa bộ khung PHP API (`final-api/app/common`, `final-api/app/controller` và `final-api/app/model`). Chưa triển khai xác thực CRM, lược đồ dữ liệu, giao diện và các điểm cuối nghiệp vụ.
+- **Nền tảng triển khai hiện tại:** kho mã chỉ chứa bộ khung PHP API (`final-api/app/common`, `final-api/app/controller` và `final-api/app/model`). Chưa triển khai xác thực CRM, giao diện và các điểm cuối nghiệp vụ. Lược đồ dữ liệu và dữ liệu mẫu đã có tại `database/schema.sql` và `database/seed.sql` (xem [Cài đặt cơ sở dữ liệu](../architectures/database-setup.md)).
 - **Phân công nhóm liên quan:** `docs/team-assignment.md`.
 
 Tài liệu này tóm tắt nội dung triển khai. Đặc tả nguồn vẫn là tài liệu tham chiếu chi tiết về giao diện và kiểm tra dữ liệu.
