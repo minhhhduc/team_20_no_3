@@ -1,0 +1,7 @@
+<div class="form-row">
+    <label :for="field">{{ label }}</label>
+    <div class="control">
+        <p v-if="error" :id="field + '-error'" class="field-error" role="alert">{{ error }}</p>
+        <slot :id="field" :invalid="Boolean(error)" :describedby="error ? field + '-error' : undefined"></slot>
+    </div>
+</div>

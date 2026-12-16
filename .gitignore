@@ -19,6 +19,7 @@ coverage/
 *.log
 tmp/
 storage/
+!/storage/
 
 # IDE and operating-system files
 .idea/

@@ -99,3 +99,6 @@ jobs:
             echo "Composite FK did not block a cross-user activity"
             exit 1
           fi
+
+      - name: Check T2 login and permissions
+        run: php tests/t2.php

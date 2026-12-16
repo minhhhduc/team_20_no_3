@@ -1,13 +1,13 @@
 -- Dữ liệu mẫu CRM (issue #6). Chạy sau database/schema.sql trên database vừa tạo.
 -- Chạy lại seed.sql sẽ lỗi trùng khóa chính; muốn làm lại từ đầu thì chạy
 -- database/reset.sql rồi database/schema.sql.
--- Mật khẩu user mẫu: User@12345 (bcrypt). Mật khẩu admin mẫu: Admin@12345 (SHA-256).
+-- Mật khẩu user mẫu: User@12345 (bcrypt). Mật khẩu admin mẫu: Admin@12345 (bcrypt).
 -- Ngày tham chiếu của dữ liệu: 2026-12-15; dữ liệu trải 13 tháng 2025-12 -> 2026-12.
 USE crm;
 SET NAMES utf8mb4;
 
 INSERT INTO admins (id, login_id, password, actived_flag, reset_password_token, updated, created) VALUES
-(1, 'admin', '6f2cb9dd8f4b65e24e1c3f3fa5bc57982349237f11abceacd45bbcb74d621c25', 1, NULL, '2025-11-01 08:00:00', '2025-11-01 08:00:00');
+(1, 'admin', '$2y$10$37wfsOD1w/ikmRLtT.GhLeQPNEI9eTVZIaYJShvbsABy5Pqxbo48G', 1, NULL, '2025-11-01 08:00:00', '2025-11-01 08:00:00');
 
 INSERT INTO users (id, email, password, name, avatar, status, activation_token, token_expired, last_login, reset_requested, reset_requested_at, updated, created) VALUES
 (1, 'an@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Nguyễn Văn An', '', 1, '', NULL, '2026-12-14 08:30:00', 0, NULL, '2025-11-20 09:00:00', '2025-11-20 09:00:00'),

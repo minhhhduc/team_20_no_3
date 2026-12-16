@@ -1,0 +1,5 @@
+Options -Indexes -ExecCGI
+SetHandler default-handler
+<FilesMatch "\.(?i:jpg|jpeg|png|gif)$">
+    Require all granted
+</FilesMatch>
