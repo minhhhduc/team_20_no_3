@@ -1,20 +1,19 @@
--- Dữ liệu mẫu CRM (issue #6). Chạy sau database/schema.sql trên database vừa tạo.
+-- Dữ liệu mẫu CRM (issue #6). Chạy bằng php database/seed.php sau khi tạo schema.
 -- Chạy lại seed.sql sẽ lỗi trùng khóa chính; muốn làm lại từ đầu thì chạy
 -- database/reset.sql rồi database/schema.sql.
 -- Mật khẩu user mẫu: User@12345 (bcrypt). Mật khẩu admin mẫu: Admin@12345 (bcrypt).
 -- Ngày tham chiếu của dữ liệu: 2026-12-15; dữ liệu trải 13 tháng 2025-12 -> 2026-12.
-USE crm;
 SET NAMES utf8mb4;
 
 INSERT INTO admins (id, login_id, password, actived_flag, reset_password_token, updated, created) VALUES
-(1, 'admin', '$2y$10$37wfsOD1w/ikmRLtT.GhLeQPNEI9eTVZIaYJShvbsABy5Pqxbo48G', 1, NULL, '2025-11-01 08:00:00', '2025-11-01 08:00:00');
+(1, 'admin', @admin_password_hash, 1, NULL, '2025-11-01 08:00:00', '2025-11-01 08:00:00');
 
 INSERT INTO users (id, email, password, name, avatar, status, activation_token, token_expired, last_login, reset_requested, reset_requested_at, updated, created) VALUES
-(1, 'an@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Nguyễn Văn An', '', 1, '', NULL, '2026-12-14 08:30:00', 0, NULL, '2025-11-20 09:00:00', '2025-11-20 09:00:00'),
-(2, 'binh@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Trần Thị Bình', '', 1, '', NULL, '2026-12-13 14:10:00', 1, '2026-12-14 16:45:00', '2025-11-25 09:00:00', '2025-11-25 09:00:00'),
-(3, 'chua.kich.hoat@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Lê Chưa Kích Hoạt', '', 0, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2026-11-02 10:00:00', NULL, 0, NULL, '2026-11-01 10:00:00', '2026-11-01 10:00:00'),
-(4, 'moi.dang.ky@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Phạm Mới Đăng Ký', '', 0, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '2026-12-15 20:00:00', NULL, 0, NULL, '2026-12-14 20:00:00', '2026-12-14 20:00:00'),
-(5, 'khoa@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Hoàng Bị Khóa', '', 2, '', NULL, '2026-10-01 09:00:00', 0, NULL, '2026-02-10 09:00:00', '2026-02-10 09:00:00');
+(1, 'an@example.com', @user_password_hash, 'Nguyễn Văn An', '', 1, '', NULL, '2026-12-14 08:30:00', 0, NULL, '2025-11-20 09:00:00', '2025-11-20 09:00:00'),
+(2, 'binh@example.com', @user_password_hash, 'Trần Thị Bình', '', 1, '', NULL, '2026-12-13 14:10:00', 1, '2026-12-14 16:45:00', '2025-11-25 09:00:00', '2025-11-25 09:00:00'),
+(3, 'chua.kich.hoat@example.com', @user_password_hash, 'Lê Chưa Kích Hoạt', '', 0, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2026-11-02 10:00:00', NULL, 0, NULL, '2026-11-01 10:00:00', '2026-11-01 10:00:00'),
+(4, 'moi.dang.ky@example.com', @user_password_hash, 'Phạm Mới Đăng Ký', '', 0, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '2026-12-15 20:00:00', NULL, 0, NULL, '2026-12-14 20:00:00', '2026-12-14 20:00:00'),
+(5, 'khoa@example.com', @user_password_hash, 'Hoàng Bị Khóa', '', 2, '', NULL, '2026-10-01 09:00:00', 0, NULL, '2026-02-10 09:00:00', '2026-02-10 09:00:00');
 
 INSERT INTO customers (id, user_id, code, name, customer_type, email, phone, facebook_url, note, next_contact_at, converted_at, updated, created) VALUES
 (1, 1, 'KH00001', 'Công ty TNHH Minh Phát', 2, 'shared@example.com', '0901234567', NULL, 'Khách hàng lâu năm', '2026-12-20 09:00:00', '2025-12-20 10:00:00', '2025-12-01 09:00:00', '2025-12-01 09:00:00'),

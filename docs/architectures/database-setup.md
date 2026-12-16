@@ -7,7 +7,8 @@ Runbook cho phần cơ sở dữ liệu CRM. Thiết kế bảng, khóa và ch�
 | Tệp | Nội dung |
 |---|---|
 | `database/schema.sql` | Tạo database `crm` nếu chưa có và tạo 5 bảng (55 trường), khóa chính/ngoại, UNIQUE và chỉ mục theo `database-design.md`. Không xóa dữ liệu đang có |
-| `database/seed.sql` | Dữ liệu mẫu dùng chung cho cả nhóm; chỉ chạy trên database vừa tạo |
+| `database/seed.php` | Chạy seed bằng PHP, tạo hash bằng password_hash(); chỉ dùng trên database mới |
+| `database/seed.sql` | Dữ liệu mẫu, nhận hash từ PHP qua biến SQL |
 | `database/reset.sql` | **Xóa toàn bộ** database `crm`. Chỉ dùng trên máy dev cá nhân |
 
 ## Cách chạy (XAMPP)
@@ -16,7 +17,7 @@ Chạy từ thư mục gốc của repo. Cài mới hoặc cập nhật khi data
 
 ```bash
 mysql -u root --default-character-set=utf8mb4 < database/schema.sql
-mysql -u root --default-character-set=utf8mb4 < database/seed.sql
+php database/seed.php
 ```
 
 Làm lại từ đầu, **xóa sạch dữ liệu `crm`**:
@@ -24,7 +25,7 @@ Làm lại từ đầu, **xóa sạch dữ liệu `crm`**:
 ```bash
 mysql -u root < database/reset.sql
 mysql -u root --default-character-set=utf8mb4 < database/schema.sql
-mysql -u root --default-character-set=utf8mb4 < database/seed.sql
+php database/seed.php
 ```
 
 `reset.sql` không hỏi xác nhận và xóa mọi dữ liệu của database `crm` trên server đang kết nối, kể cả khi database đó không phải của dự án này. Không chạy trên database dùng chung hoặc có dữ liệu cần giữ.
@@ -55,7 +56,7 @@ WHERE email = 'moi.dang.ky@example.com';
 
 Mật khẩu user và admin đều lưu bằng bcrypt (`password_hash`, tiền tố `$2y$`), xác thực bằng `password_verify()`.
 
-Nếu đã nhập seed SHA-256 cũ cho admin mẫu, chạy `database/upgrade_admin_password.sql`. Script chỉ đổi đúng hash mẫu cũ, không sửa mật khẩu đã tùy chỉnh và không cần nhập lại seed.
+Seed tạo hash mới bằng password_hash() mỗi lần chạy, không chứa sẵn hash mật khẩu trong SQL. Không chạy lại seed trên DB đã có dữ liệu.
 
 ## Quy ước giá trị liệt kê
 
@@ -79,4 +80,4 @@ Hai trường đầu do đề quy định trực tiếp (`cuoi ky/No3_quan_ly_kh
 
 ## Kiểm tra tự động
 
-Job `sql` trong `.github/workflows/ci.yml` dựng MariaDB 10.4, chạy `schema.sql` và `seed.sql`, rồi kiểm 5 bảng/55 cột, đủ giá trị liệt kê và khóa ngoại ghép chặn dữ liệu chéo người dùng.
+Job `sql` trong `.github/workflows/ci.yml` dựng MariaDB 10.4, chạy `schema.sql` và `php database/seed.php`, rồi kiểm 5 bảng/55 cột, đủ giá trị liệt kê và khóa ngoại ghép chặn dữ liệu chéo người dùng.
