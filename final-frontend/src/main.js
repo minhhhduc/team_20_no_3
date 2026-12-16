@@ -1,13 +1,13 @@
 // Nạp các HTML template rồi khởi tạo ứng dụng Vue.
 async function startApp() {
     const templates = [
-        ['app-template', './frontend/src/App.html'],
-        ['app-header-template', './frontend/src/components/AppHeader.html'],
-        ['avatar-image-template', './frontend/src/components/AvatarImage.html'],
-        ['feedback-message-template', './frontend/src/components/FeedbackMessage.html'],
-        ['form-field-template', './frontend/src/components/FormField.html'],
-        ['home-view-template', './frontend/src/views/HomeView.html'],
-        ['login-view-template', './frontend/src/views/auth/LoginView.html'],
+        ['app-template', './final-frontend/src/App.html'],
+        ['app-header-template', './final-frontend/src/components/AppHeader.html'],
+        ['avatar-image-template', './final-frontend/src/components/AvatarImage.html'],
+        ['feedback-message-template', './final-frontend/src/components/FeedbackMessage.html'],
+        ['form-field-template', './final-frontend/src/components/FormField.html'],
+        ['home-view-template', './final-frontend/src/views/HomeView.html'],
+        ['login-view-template', './final-frontend/src/views/auth/LoginView.html'],
     ];
 
     try {

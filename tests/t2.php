@@ -1,9 +1,9 @@
 <?php
 
-require_once __DIR__ . '/../backend/app/common/auth.php';
-require_once __DIR__ . '/../backend/app/common/validation.php';
-require_once __DIR__ . '/../backend/app/common/db.php';
-require_once __DIR__ . '/../backend/app/model/auth.php';
+require_once __DIR__ . '/../final-api/app/common/auth.php';
+require_once __DIR__ . '/../final-api/app/common/validation.php';
+require_once __DIR__ . '/../final-api/app/common/db.php';
+require_once __DIR__ . '/../final-api/app/model/auth.php';
 
 // Dừng kiểm thử nếu điều kiện không đúng.
 function check(bool $condition, string $message): void

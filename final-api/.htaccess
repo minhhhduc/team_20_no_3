@@ -1,5 +1,5 @@
 Options -Indexes
-RedirectMatch 403 (?i)/backend/app(?:/|$)
+RedirectMatch 403 (?i)/final-api/app(?:/|$)
 <Files "config.php">
     Require all denied
 </Files>

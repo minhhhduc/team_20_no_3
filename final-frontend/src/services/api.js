@@ -5,7 +5,7 @@ const session = Vue.reactive({
     ready: false,
     avatarBaseUrl: '',
 });
-const endpoint = new URL('./backend/web/api.php', document.baseURI);
+const endpoint = new URL('./final-api/web/api.php', document.baseURI);
 // Tạo URL hiển thị avatar từ tên file.
 const avatarUrl = name => new URL(session.avatarBaseUrl + encodeURIComponent(name), document.baseURI).href;
 

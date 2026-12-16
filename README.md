@@ -7,11 +7,11 @@ Mốc T2 gồm đăng nhập/đăng xuất bằng tài khoản mẫu, phân quy�
 1. Bật Apache và MySQL.
 2. Cài SQL theo [hướng dẫn database](docs/architectures/database-setup.md). Chỉ nhập seed trên database mới; không chạy reset trên dữ liệu cần giữ.
 3. Đặt repo tại `C:\xampp\htdocs\crm` hoặc tạo liên kết thư mục tương ứng, rồi mở <http://localhost/crm/>.
-4. Cấu hình kết nối DB và đường dẫn session trong `backend/config.php`.
+4. Cấu hình kết nối DB và đường dẫn session trong `final-api/config.php`.
 
 Tài khoản mẫu: admin `admin` / `Admin@12345`; user `an@example.com` hoặc `binh@example.com` / `User@12345`. Admin và user xác thực bằng bcrypt. Database đã nhập seed SHA-256 cũ cần chạy `database/upgrade_admin_password.sql`; script chỉ đổi hash mẫu cũ, không sửa mật khẩu tùy chỉnh.
 
-Vue được tải qua CDN, cần Internet. Không cần npm hoặc bước build. Điểm vào là `index.html`; frontend gọi `backend/web/api.php`.
+Vue được tải qua CDN, cần Internet. Không cần npm hoặc bước build. Điểm vào là `index.html`; frontend gọi `final-api/web/api.php`.
 
 ## API T2
 
