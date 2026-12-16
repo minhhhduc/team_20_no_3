@@ -13,6 +13,7 @@
 - [Kết quả rà soát vấn đề](requirements/issues.md)
 - [Tổng quan kiến trúc](architectures/overview.md)
 - [Thiết kế cơ sở dữ liệu: trường, kiểu dữ liệu, quan hệ và khóa](architectures/database-design.md)
+- [Cài đặt cơ sở dữ liệu: cách chạy, tài khoản mẫu và dữ liệu mẫu](architectures/database-setup.md)
 - [Kiến trúc theo từng trang](architectures/pages/README.md)
 
 ## Phạm vi giao diện

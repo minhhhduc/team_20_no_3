@@ -100,7 +100,18 @@ Lưu email/số điện thoại khách hàng không được cung cấp dưới 
 | updated | DATETIME | — |
 | created | DATETIME | — |
 
-`payment_status` giữ đủ bốn giá trị của đề, bao gồm hủy. Việc kiểm tra tổng tiền và thanh toán vẫn thuộc trách nhiệm ứng dụng theo đề.
+`payment_status` giữ đủ bốn giá trị 1..4 của đề, bao gồm hủy. Việc kiểm tra tổng tiền và thanh toán vẫn thuộc trách nhiệm ứng dụng theo đề.
+
+## Giá trị liệt kê
+
+Đề quy định trực tiếp hai trường dưới đây; số và thứ tự phải giữ đúng đề:
+
+| Trường | Giá trị |
+|---|---|
+| `customer_activities.activity_type` | 1 = gọi điện, 2 = gặp mặt, 3 = nhắn tin, 4 = email, 5 = khác |
+| `orders.payment_status` | 1 = chưa thanh toán (mặc định), 2 = thanh toán một phần, 3 = đã thanh toán, 4 = đã hủy |
+
+Hai trường còn lại do nhóm thống nhất: `users.status` 0 = chưa kích hoạt, 1 = hoạt động, 2 = bị khóa; `customers.customer_type` 1 = lead, 2 = customer. Cơ sở dữ liệu lưu số; nhãn hiển thị thuộc giao diện. Thay đổi ánh xạ phải sửa đồng bộ `database/schema.sql`, `database/seed.sql` và code.
 
 ## Quan hệ
 
@@ -164,4 +175,4 @@ Chỉ mục ghép bắt đầu bằng `user_id` cũng hỗ trợ các khóa ngo�
 
 ## Trạng thái triển khai
 
-Tài liệu này quy định thiết kế cơ sở dữ liệu. Chưa thực thi câu lệnh CREATE TABLE, tạo cơ sở dữ liệu thực tế hoặc thêm tệp SQL lược đồ/dữ liệu mẫu. Giữ nguyên mọi trường gốc: admins (7), users (13), customers (13), customer_activities (8), orders (14).
+Tài liệu này quy định thiết kế cơ sở dữ liệu. Lược đồ và dữ liệu mẫu đã được triển khai tại `database/schema.sql` và `database/seed.sql` (xem [database-setup.md](database-setup.md)). Giữ nguyên mọi trường gốc: admins (7), users (13), customers (13), customer_activities (8), orders (14).
