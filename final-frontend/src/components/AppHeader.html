@@ -1,0 +1,14 @@
+<header class="app-header">
+    <a class="brand" href="#home">Quản lý khách hàng (CRM)</a>
+    <div v-if="session.identity" ref="menu" class="account-menu" @keydown.esc="open = false">
+        <AvatarImage :name="session.identity.avatar || ''"/>
+        <button class="account-name" :aria-expanded="open" aria-controls="account-dropdown" @click="open = !open">
+            {{ session.identity.name || session.identity.login_id }} ▾
+        </button>
+        <div v-if="open" id="account-dropdown" class="dropdown">
+            <p>Đăng nhập: {{ session.loginAt }}</p>
+            <span v-if="session.identity.role === 'user'" aria-disabled="true">My Profile</span>
+            <button @click="signOut">Logout</button>
+        </div>
+    </div>
+</header>

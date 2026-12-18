@@ -1,20 +1,19 @@
--- Dữ liệu mẫu CRM (issue #6). Chạy sau database/schema.sql trên database vừa tạo.
+-- Dữ liệu mẫu CRM (issue #6). Chạy bằng php database/seed.php sau khi tạo schema.
 -- Chạy lại seed.sql sẽ lỗi trùng khóa chính; muốn làm lại từ đầu thì chạy
 -- database/reset.sql rồi database/schema.sql.
--- Mật khẩu user mẫu: User@12345 (bcrypt). Mật khẩu admin mẫu: Admin@12345 (SHA-256).
+-- Mật khẩu user mẫu: User@12345 (bcrypt). Mật khẩu admin mẫu: Admin@12345 (bcrypt).
 -- Ngày tham chiếu của dữ liệu: 2026-12-15; dữ liệu trải 13 tháng 2025-12 -> 2026-12.
-USE crm;
 SET NAMES utf8mb4;
 
 INSERT INTO admins (id, login_id, password, actived_flag, reset_password_token, updated, created) VALUES
-(1, 'admin', '6f2cb9dd8f4b65e24e1c3f3fa5bc57982349237f11abceacd45bbcb74d621c25', 1, NULL, '2025-11-01 08:00:00', '2025-11-01 08:00:00');
+(1, 'admin', @admin_password_hash, 1, NULL, '2025-11-01 08:00:00', '2025-11-01 08:00:00');
 
 INSERT INTO users (id, email, password, name, avatar, status, activation_token, token_expired, last_login, reset_requested, reset_requested_at, updated, created) VALUES
-(1, 'hieuhuonglung@gmail.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Nguyễn Văn An', '', 1, '', NULL, '2026-12-14 08:30:00', 0, NULL, '2025-11-20 09:00:00', '2025-11-20 09:00:00'),
-(2, 'binh@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Trần Thị Bình', '', 1, '', NULL, '2026-12-13 14:10:00', 1, '2026-12-14 16:45:00', '2025-11-25 09:00:00', '2025-11-25 09:00:00'),
-(3, 'chua.kich.hoat@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Lê Thanh Bình', '', 0, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2026-11-02 10:00:00', NULL, 0, NULL, '2026-11-01 10:00:00', '2026-11-01 10:00:00'),
-(4, 'moi.dang.ky@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Phạm Ngọc Minh', '', 0, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '2026-12-15 20:00:00', NULL, 0, NULL, '2026-12-14 20:00:00', '2026-12-14 20:00:00'),
-(5, 'khoa@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Hoàng Hiệp', '', 2, '', NULL, '2026-10-01 09:00:00', 0, NULL, '2026-02-10 09:00:00', '2026-02-10 09:00:00');
+(1, 'an@example.com', @user_password_hash, 'Nguyễn Văn An', '', 1, '', NULL, '2026-12-14 08:30:00', 0, NULL, '2025-11-20 09:00:00', '2025-11-20 09:00:00'),
+(2, 'binh@example.com', @user_password_hash, 'Trần Thị Bình', '', 1, '', NULL, '2026-12-13 14:10:00', 1, '2026-12-14 16:45:00', '2025-11-25 09:00:00', '2025-11-25 09:00:00'),
+(3, 'chua.kich.hoat@example.com', @user_password_hash, 'Lê Thanh Bình', '', 0, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2026-11-02 10:00:00', NULL, 0, NULL, '2026-11-01 10:00:00', '2026-11-01 10:00:00'),
+(4, 'moi.dang.ky@example.com', @user_password_hash, 'Phạm Ngọc Minh', '', 0, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '2026-12-15 20:00:00', NULL, 0, NULL, '2026-12-14 20:00:00', '2026-12-14 20:00:00'),
+(5, 'khoa@example.com', @user_password_hash, 'Hoàng Hiệp', '', 2, '', NULL, '2026-10-01 09:00:00', 0, NULL, '2026-02-10 09:00:00', '2026-02-10 09:00:00');
 
 INSERT INTO customers (id, user_id, code, name, customer_type, email, phone, facebook_url, note, next_contact_at, converted_at, updated, created) VALUES
 (1, 1, 'KH00001', 'Công ty TNHH Minh Phát', 2, 'shared@example.com', '0901234567', NULL, 'Khách hàng lâu năm', '2026-12-20 09:00:00', '2025-12-20 10:00:00', '2025-12-01 09:00:00', '2025-12-01 09:00:00'),
@@ -75,23 +74,20 @@ INSERT INTO orders (id, user_id, customer_id, order_code, order_date, product_na
 (21, 2, 9, 'DH000008', '2026-11-11', 'Bảo trì hệ thống', 2, 1200000, 2400000, 1, 0, NULL, '2026-11-11 10:00:00', '2026-11-11 10:00:00'),
 (22, 2, 12, 'DH000009', '2026-12-05', 'Máy in hóa đơn', 2, 2800000, 5600000, 2, 2000000, NULL, '2026-12-05 10:00:00', '2026-12-05 10:00:00');
 
-
-
--- Mật khẩu mặc định giữ nguyên theo bộ dữ liệu mẫu:
--- + admins: Admin@12345 (SHA-256) -> 6f2cb9dd8f4b65e24e1c3f3fa5bc57982349237f11abceacd45bbcb74d621c25
--- + users:  User@12345 (bcrypt)  -> $2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u
+-- Các tài khoản dưới đây dùng chung mật khẩu mẫu ở đầu tệp:
+-- admins: Admin@12345, users: User@12345 (hash tạo lúc chạy php database/seed.php).
 
 -- 1. admins (tiếp từ id = 2)
 INSERT INTO admins (id, login_id, password, actived_flag, reset_password_token, updated, created) VALUES
-(2, 'admin_ops', '6f2cb9dd8f4b65e24e1c3f3fa5bc57982349237f11abceacd45bbcb74d621c25', 1, NULL, '2026-01-10 08:30:00', '2026-01-10 08:30:00'),
-(3, 'admin_locked', '6f2cb9dd8f4b65e24e1c3f3fa5bc57982349237f11abceacd45bbcb74d621c25', 0, 'tok_admin_reset_003', '2026-05-12 11:00:00', '2026-03-01 09:00:00');
+(2, 'admin_ops', @admin_password_hash, 1, NULL, '2026-01-10 08:30:00', '2026-01-10 08:30:00'),
+(3, 'admin_locked', @admin_password_hash, 0, 'tok_admin_reset_003', '2026-05-12 11:00:00', '2026-03-01 09:00:00');
 
 -- 2. users (tiếp từ id = 6)
 -- status: 0 = chưa kích hoạt, 1 = đang hoạt động, 2 = bị khóa
 INSERT INTO users (id, email, password, name, avatar, status, activation_token, token_expired, last_login, reset_requested, reset_requested_at, updated, created) VALUES
-(6, 'cuong@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Lê Minh Cường', 'avatars/cuong.png', 1, '', NULL, '2026-12-15 09:20:00', 0, NULL, '2026-04-01 08:00:00', '2026-04-01 08:00:00'),
-(7, 'dung@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Phạm Thùy Dung', '', 1, '', NULL, '2026-12-12 17:05:00', 1, '2026-12-15 10:15:00', '2026-06-15 10:00:00', '2026-06-15 10:00:00'),
-(8, 'pending2@example.com', '$2y$10$TOkb3ZMjhuH9mE5krRU43Od2i2sUfx6yAjwOEhmFJE3hRDwNM1T3u', 'Trịnh Văn Đạt', '', 0, 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', '2026-12-20 23:59:59', NULL, 0, NULL, '2026-12-15 08:00:00', '2026-12-15 08:00:00');
+(6, 'cuong@example.com', @user_password_hash, 'Lê Minh Cường', '', 1, '', NULL, '2026-12-15 09:20:00', 0, NULL, '2026-04-01 08:00:00', '2026-04-01 08:00:00'),
+(7, 'dung@example.com', @user_password_hash, 'Phạm Thùy Dung', '', 1, '', NULL, '2026-12-12 17:05:00', 1, '2026-12-15 10:15:00', '2026-06-15 10:00:00', '2026-06-15 10:00:00'),
+(8, 'pending2@example.com', @user_password_hash, 'Trịnh Văn Đạt', '', 0, 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', '2026-12-20 23:59:59', NULL, 0, NULL, '2026-12-15 08:00:00', '2026-12-15 08:00:00');
 
 -- 3. customers (tiếp từ id = 14)
 -- customer_type: 1 = lead, 2 = customer

@@ -1,5 +1,7 @@
 # Tài liệu dự án
 
+- [Chạy checkpoint T2 phần A (#7)](setup.md)
+
 ## Cấu trúc
 
 - [Phân công nhóm](team-assignment.md)

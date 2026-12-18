@@ -1,0 +1,16 @@
+<AppHeader @error="error = $event"/>
+<div class="app-body">
+    <aside class="sidebar">
+        <h1>QUẢN LÝ KHÁCH HÀNG (CRM)</h1>
+        <h2>{{ session.identity ? (session.identity.role === 'admin' ? 'Quản trị viên' : 'Người dùng') : 'Tài khoản' }}</h2>
+        <a href="#home">Trang chủ</a>
+    </aside>
+    <main id="main-content" class="main-content" :aria-busy="loading">
+        <h1 class="page-title">{{ title }}</h1>
+        <FeedbackMessage :message="error" error/>
+        <p v-if="loading" role="status">Đang tải…</p>
+        <div v-else-if="!session.ready" class="panel"><button @click="initialize">Thử lại</button></div>
+        <HomeView v-else-if="session.identity"/>
+        <LoginView v-else/>
+    </main>
+</div>

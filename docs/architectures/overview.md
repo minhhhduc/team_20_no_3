@@ -29,7 +29,7 @@ Trình duyệt không được kết nối trực tiếp đến MySQL. API là r
 
 ```text
 project/
-├── backend/
+├── final-api/
 │   ├── app/
 │   │   ├── common/
 │   │   ├── controller/
@@ -37,7 +37,7 @@ project/
 │   ├── batch/
 │   └── web/
 │       └── avatar/
-├── frontend/
+├── final-frontend/
 │   └── src/
 │       ├── components/
 │       ├── views/
@@ -57,26 +57,26 @@ project/
     └── workflows/
 ```
 
-Đây là cấu trúc thư mục dự kiến, chưa phải hệ thống tệp hiện tại. Bộ khung có sẵn tại `cuoi ky/final-api` sẽ làm nền tảng cho `backend/`; tên thư mục mục tiêu không có tiền tố `final`.
+Cấu trúc dùng tên `final-api/` và `final-frontend/` theo đề; bộ khung PHP nguồn nằm tại `cuoi ky/final-api`.
 
 Tái sử dụng các hàm hỗ trợ trong bộ khung được cung cấp thay vì viết lại. Khi áp dụng cấu trúc này, cập nhật đồng bộ URL API, đường dẫn ảnh đại diện, liên kết kích hoạt và lệnh chạy tác vụ theo lô theo vị trí mới.
 
 | Thư mục | Trách nhiệm |
 |---|---|
-| backend/app/common | Các hàm hỗ trợ cơ sở dữ liệu, JSON API, xác thực và gửi email dùng chung |
-| backend/app/controller | Xử lý yêu cầu, phân quyền và kiểm tra dữ liệu đầu vào |
-| backend/app/model | Truy vấn cơ sở dữ liệu, nhóm theo chức năng nghiệp vụ |
-| backend/batch | Các tác vụ CLI |
-| backend/web/avatar | Ảnh đại diện được tải lên |
-| frontend/src/components | Các thành phần Vue dùng chung |
-| frontend/src/views | Màn hình được nhóm theo chức năng nghiệp vụ |
-| frontend/src/services | Bộ gọi API dùng chung và các lời gọi API |
-| frontend/src/router | Các tuyến và điều hướng phía giao diện |
+| final-api/app/common | Các hàm hỗ trợ cơ sở dữ liệu, JSON API, xác thực và gửi email dùng chung |
+| final-api/app/controller | Xử lý yêu cầu, phân quyền và kiểm tra dữ liệu đầu vào |
+| final-api/app/model | Truy vấn cơ sở dữ liệu, nhóm theo chức năng nghiệp vụ |
+| final-api/batch | Các tác vụ CLI |
+| final-api/web/avatar | Ảnh đại diện được tải lên |
+| final-frontend/src/components | Các thành phần Vue dùng chung |
+| final-frontend/src/views | Màn hình được nhóm theo chức năng nghiệp vụ |
+| final-frontend/src/services | Bộ gọi API dùng chung và các lời gọi API |
+| final-frontend/src/router | Các tuyến và điều hướng phía giao diện |
 | database | Lược đồ SQL và dữ liệu mẫu |
 | docs | Tài liệu yêu cầu, kiến trúc và làm việc nhóm |
 | .github/workflows | Các quy trình CI |
 
-Giữ cách tách controller/model của bộ khung trong `backend/app`. Nhóm màn hình và các lời gọi API theo chức năng nghiệp vụ được phân công; dự án này không cần thêm các lớp service/repository.
+Giữ cách tách controller/model của bộ khung trong `final-api/app`. Nhóm màn hình và các lời gọi API theo chức năng nghiệp vụ được phân công; dự án này không cần thêm các lớp service/repository.
 
 ## 3. Các lớp và trách nhiệm
 

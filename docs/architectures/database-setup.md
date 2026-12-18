@@ -7,7 +7,8 @@ Runbook cho phần cơ sở dữ liệu CRM. Thiết kế bảng, khóa và ch�
 | Tệp | Nội dung |
 |---|---|
 | `database/schema.sql` | Tạo database `crm` nếu chưa có và tạo 5 bảng (55 trường), khóa chính/ngoại, UNIQUE và chỉ mục theo `database-design.md`. Không xóa dữ liệu đang có |
-| `database/seed.sql` | Dữ liệu mẫu dùng chung cho cả nhóm; chỉ chạy trên database vừa tạo |
+| `database/seed.php` | Chạy seed bằng PHP, tạo hash bằng password_hash(); chỉ dùng trên database mới |
+| `database/seed.sql` | Dữ liệu mẫu, nhận hash từ PHP qua biến SQL |
 | `database/reset.sql` | **Xóa toàn bộ** database `crm`. Chỉ dùng trên máy dev cá nhân |
 
 ## Cách chạy (XAMPP)
@@ -16,7 +17,7 @@ Chạy từ thư mục gốc của repo. Cài mới hoặc cập nhật khi data
 
 ```bash
 mysql -u root --default-character-set=utf8mb4 < database/schema.sql
-mysql -u root --default-character-set=utf8mb4 < database/seed.sql
+php database/seed.php
 ```
 
 Làm lại từ đầu, **xóa sạch dữ liệu `crm`**:
@@ -24,7 +25,7 @@ Làm lại từ đầu, **xóa sạch dữ liệu `crm`**:
 ```bash
 mysql -u root < database/reset.sql
 mysql -u root --default-character-set=utf8mb4 < database/schema.sql
-mysql -u root --default-character-set=utf8mb4 < database/seed.sql
+php database/seed.php
 ```
 
 `reset.sql` không hỏi xác nhận và xóa mọi dữ liệu của database `crm` trên server đang kết nối, kể cả khi database đó không phải của dự án này. Không chạy trên database dùng chung hoặc có dữ liệu cần giữ.
@@ -37,7 +38,7 @@ mysql -u root --default-character-set=utf8mb4 < database/seed.sql
 
 | Loại | Đăng nhập | Mật khẩu | Ghi chú |
 |---|---|---|---|
-| admin | `admin` | `Admin@12345` | Nhóm chốt lưu SHA-256 dạng hex 64 ký tự; cột `admins.password` là `VARCHAR(64)` |
+| admin | `admin` | `Admin@12345` | Bcrypt 60 ký tự, vừa cột `admins.password` là `VARCHAR(64)` |
 | user | `an@example.com`, `binh@example.com` | `User@12345` | Đang hoạt động, mỗi người có khách hàng/hoạt động/đơn hàng riêng; `binh` đang có yêu cầu đặt lại mật khẩu |
 | user | `chua.kich.hoat@example.com` | `User@12345` | Chưa kích hoạt từ 2026-11-01, đã quá hạn từ lâu: luôn đủ điều kiện cho batch xóa |
 | user | `moi.dang.ky@example.com` | `User@12345` | Chưa kích hoạt, đăng ký lúc 2026-12-14 20:00: **chỉ là ca "batch không được xóa" khi thời điểm chạy trước 2026-12-15 20:00**; sau mốc đó đủ điều kiện xóa như user trên (xem cách làm mới bên dưới) |
@@ -53,7 +54,9 @@ SET created = NOW() - INTERVAL 2 HOUR,
 WHERE email = 'moi.dang.ky@example.com';
 ```
 
-Mật khẩu user lưu bằng bcrypt (`password_hash`, tiền tố `$2y$`). Mật khẩu admin lưu SHA-256 hex; bcrypt cũng vừa `VARCHAR(64)` nên đây là lựa chọn của nhóm, không phải giới hạn của cột.
+Mật khẩu user và admin đều lưu bằng bcrypt (`password_hash`, tiền tố `$2y$`), xác thực bằng `password_verify()`.
+
+Seed tạo hash mới bằng password_hash() mỗi lần chạy, không chứa sẵn hash mật khẩu trong SQL. Không chạy lại seed trên DB đã có dữ liệu.
 
 ## Quy ước giá trị liệt kê
 
@@ -77,4 +80,4 @@ Hai trường đầu do đề quy định trực tiếp (`cuoi ky/No3_quan_ly_kh
 
 ## Kiểm tra tự động
 
-Job `sql` trong `.github/workflows/ci.yml` dựng MariaDB 10.4, chạy `schema.sql` và `seed.sql`, rồi kiểm 5 bảng/55 cột, đủ giá trị liệt kê và khóa ngoại ghép chặn dữ liệu chéo người dùng.
+Job `sql` trong `.github/workflows/ci.yml` dựng MariaDB 10.4, chạy `schema.sql` và `php database/seed.php`, rồi kiểm 5 bảng/55 cột, đủ giá trị liệt kê và khóa ngoại ghép chặn dữ liệu chéo người dùng.
