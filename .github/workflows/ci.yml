@@ -72,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           mysql -h 127.0.0.1 -u root --default-character-set=utf8mb4 < database/schema.sql
-          mysql -h 127.0.0.1 -u root --default-character-set=utf8mb4 < database/seed.sql
+          php database/seed.php
 
       - name: Assert schema shape
         run: |
@@ -99,3 +99,6 @@ jobs:
             echo "Composite FK did not block a cross-user activity"
             exit 1
           fi
+
+      - name: Check T2 login and permissions
+        run: php tests/t2.php

@@ -1,0 +1,12 @@
+.app-header { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: white; border-bottom: 1px solid var(--line); padding: 12px 24px; }
+.brand { color: var(--sky-dark); text-decoration: none; font-size: 17px; font-weight: 600; }
+.app-body { min-height: calc(100vh - 64px); display: flex; }
+.sidebar { width: 260px; flex-shrink: 0; background: var(--sky-pale); border-right: 1px solid var(--line); }
+.sidebar h1 { margin: 0; padding: 18px 16px; color: white; background: var(--sky); font-size: 15px; line-height: 1.5; }
+.sidebar h2 { margin: 20px 16px 6px; font-size: 12px; color: var(--sky-dark); text-transform: uppercase; }
+.sidebar > a { display: block; padding: 10px 16px; text-decoration: none; border-left: 3px solid transparent; }
+.sidebar > a:hover, .sidebar > a[aria-current="page"] { background: var(--sky-light); border-left-color: var(--sky); }
+.main-content { flex: 1; min-width: 0; padding: 20px 24px; }
+.page-title { margin: 0 0 18px; font-size: 17px; color: var(--sky-dark); }
+.panel { padding: 20px 28px 24px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 8px; background: white; box-shadow: 0 1px 4px rgb(43 138 219 / 12%); }
+.panel > h2 { margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--sky-dark); }

@@ -1,0 +1,9 @@
+.form-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: start; gap: 10px 16px; max-width: 820px; margin: 0 auto 15px; }
+.form-row > label { padding-top: 5px; font-size: 13px; }
+.control { min-width: 0; }
+input:not([type="checkbox"]):not([type="file"]), select { width: 280px; max-width: 100%; min-height: 30px; padding: 4px 7px; border: 1px solid #8cc4ee; border-radius: 3px; background: white; color: var(--ink); }
+input[aria-invalid="true"] { border-color: #b42318; }
+.field-error { margin: 0 0 5px; color: #a32020; font-size: 12px; }
+.actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.feedback { padding: 12px 14px; margin: 0 0 18px; border: 1px solid #a9d9b8; border-radius: 4px; background: #eaf7ee; color: #1f6b3a; overflow-wrap: anywhere; }
+.feedback.error { color: #8a1f1f; border-color: #f0b4b4; background: #fdecec; }
