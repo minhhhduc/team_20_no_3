@@ -11,9 +11,9 @@ INSERT INTO admins (id, login_id, password, actived_flag, reset_password_token, 
 INSERT INTO users (id, email, password, name, avatar, status, activation_token, token_expired, last_login, reset_requested, reset_requested_at, updated, created) VALUES
 (1, 'an@example.com', @user_password_hash, 'Nguyễn Văn An', '', 1, '', NULL, '2026-12-14 08:30:00', 0, NULL, '2025-11-20 09:00:00', '2025-11-20 09:00:00'),
 (2, 'binh@example.com', @user_password_hash, 'Trần Thị Bình', '', 1, '', NULL, '2026-12-13 14:10:00', 1, '2026-12-14 16:45:00', '2025-11-25 09:00:00', '2025-11-25 09:00:00'),
-(3, 'chua.kich.hoat@example.com', @user_password_hash, 'Lê Chưa Kích Hoạt', '', 0, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2026-11-02 10:00:00', NULL, 0, NULL, '2026-11-01 10:00:00', '2026-11-01 10:00:00'),
-(4, 'moi.dang.ky@example.com', @user_password_hash, 'Phạm Mới Đăng Ký', '', 0, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '2026-12-15 20:00:00', NULL, 0, NULL, '2026-12-14 20:00:00', '2026-12-14 20:00:00'),
-(5, 'khoa@example.com', @user_password_hash, 'Hoàng Bị Khóa', '', 2, '', NULL, '2026-10-01 09:00:00', 0, NULL, '2026-02-10 09:00:00', '2026-02-10 09:00:00');
+(3, 'chua.kich.hoat@example.com', @user_password_hash, 'Lê Thanh Bình', '', 0, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '2026-11-02 10:00:00', NULL, 0, NULL, '2026-11-01 10:00:00', '2026-11-01 10:00:00'),
+(4, 'moi.dang.ky@example.com', @user_password_hash, 'Phạm Ngọc Minh', '', 0, 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', '2026-12-15 20:00:00', NULL, 0, NULL, '2026-12-14 20:00:00', '2026-12-14 20:00:00'),
+(5, 'khoa@example.com', @user_password_hash, 'Hoàng Hiệp', '', 2, '', NULL, '2026-10-01 09:00:00', 0, NULL, '2026-02-10 09:00:00', '2026-02-10 09:00:00');
 
 INSERT INTO customers (id, user_id, code, name, customer_type, email, phone, facebook_url, note, next_contact_at, converted_at, updated, created) VALUES
 (1, 1, 'KH00001', 'Công ty TNHH Minh Phát', 2, 'shared@example.com', '0901234567', NULL, 'Khách hàng lâu năm', '2026-12-20 09:00:00', '2025-12-20 10:00:00', '2025-12-01 09:00:00', '2025-12-01 09:00:00'),
@@ -73,3 +73,55 @@ INSERT INTO orders (id, user_id, customer_id, order_code, order_date, product_na
 (20, 2, 10, 'DH000007', '2026-10-03', 'Gói tư vấn nâng cao', 1, 9000000, 9000000, 4, 0, 'Đơn bị hủy', '2026-10-03 10:00:00', '2026-10-03 10:00:00'),
 (21, 2, 9, 'DH000008', '2026-11-11', 'Bảo trì hệ thống', 2, 1200000, 2400000, 1, 0, NULL, '2026-11-11 10:00:00', '2026-11-11 10:00:00'),
 (22, 2, 12, 'DH000009', '2026-12-05', 'Máy in hóa đơn', 2, 2800000, 5600000, 2, 2000000, NULL, '2026-12-05 10:00:00', '2026-12-05 10:00:00');
+
+-- Các tài khoản dưới đây dùng chung mật khẩu mẫu ở đầu tệp:
+-- admins: Admin@12345, users: User@12345 (hash tạo lúc chạy php database/seed.php).
+
+-- 1. admins (tiếp từ id = 2)
+INSERT INTO admins (id, login_id, password, actived_flag, reset_password_token, updated, created) VALUES
+(2, 'admin_ops', @admin_password_hash, 1, NULL, '2026-01-10 08:30:00', '2026-01-10 08:30:00'),
+(3, 'admin_locked', @admin_password_hash, 0, 'tok_admin_reset_003', '2026-05-12 11:00:00', '2026-03-01 09:00:00');
+
+-- 2. users (tiếp từ id = 6)
+-- status: 0 = chưa kích hoạt, 1 = đang hoạt động, 2 = bị khóa
+INSERT INTO users (id, email, password, name, avatar, status, activation_token, token_expired, last_login, reset_requested, reset_requested_at, updated, created) VALUES
+(6, 'cuong@example.com', @user_password_hash, 'Lê Minh Cường', '', 1, '', NULL, '2026-12-15 09:20:00', 0, NULL, '2026-04-01 08:00:00', '2026-04-01 08:00:00'),
+(7, 'dung@example.com', @user_password_hash, 'Phạm Thùy Dung', '', 1, '', NULL, '2026-12-12 17:05:00', 1, '2026-12-15 10:15:00', '2026-06-15 10:00:00', '2026-06-15 10:00:00'),
+(8, 'pending2@example.com', @user_password_hash, 'Trịnh Văn Đạt', '', 0, 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc', '2026-12-20 23:59:59', NULL, 0, NULL, '2026-12-15 08:00:00', '2026-12-15 08:00:00');
+
+-- 3. customers (tiếp từ id = 14)
+-- customer_type: 1 = lead, 2 = customer
+-- Giữ duy nhất (user_id, code), (user_id, email), (user_id, phone); NULL khi không có
+INSERT INTO customers (id, user_id, code, name, customer_type, email, phone, facebook_url, note, next_contact_at, converted_at, updated, created) VALUES
+(14, 1, 'KH00009', 'Công ty TNHH Ánh Dương', 2, 'anhduong@example.com', '0907890123', NULL, 'Khách mới chuyển đổi tháng 12', '2026-12-28 09:00:00', '2026-12-05 14:00:00', '2026-12-05 14:00:00', '2026-11-28 09:00:00'),
+(15, 2, 'KH00006', 'Nhà thuốc Phương Thảo', 2, 'phuongthao@example.com', '0914444444', 'https://facebook.com/phuongthao.pharmacy', NULL, NULL, '2026-09-18 10:30:00', '2026-09-10 08:30:00', '2026-09-10 08:30:00'),
+(16, 6, 'KH00001', 'Công ty TNHH Sao Việt', 2, 'saoviet@example.com', '0921111111', NULL, 'Khách hàng chủ lực của user 6', '2026-12-19 10:00:00', '2026-05-10 09:30:00', '2026-05-01 09:00:00', '2026-05-01 09:00:00'),
+(17, 6, 'KH00002', 'Đặng Hoàng Nam', 1, 'hoangnam@example.com', '0922222222', NULL, 'Đang cân nhắc gói nâng cấp', '2026-12-17 14:00:00', NULL, '2026-11-20 11:00:00', '2026-11-20 11:00:00'),
+(18, 6, 'KH00003', 'Tiệm bánh Hạnh Phúc', 1, NULL, NULL, 'https://facebook.com/hanhphuc.bakery', 'Chưa có email và SĐT', '2026-12-23 16:00:00', NULL, '2026-12-03 15:00:00', '2026-12-03 15:00:00'),
+(19, 7, 'KH00001', 'Công ty CP Kỹ Thuật Số', 2, 'kythuatso@example.com', '0931111111', NULL, 'Khách hàng của user 7', '2026-12-21 09:30:00', '2026-07-22 10:00:00', '2026-07-15 09:00:00', '2026-07-15 09:00:00'),
+(20, 7, 'KH00002', 'Vũ Bảo Trâm', 1, NULL, '0932222222', NULL, 'Lead mới đăng ký tư vấn', '2026-12-16 10:00:00', NULL, '2026-12-10 08:45:00', '2026-12-10 08:45:00');
+
+-- 4. customer_activities (tiếp từ id = 19)
+-- activity_type: 1 = gọi điện, 2 = gặp mặt, 3 = nhắn tin, 4 = email, 5 = khác
+-- Bắt buộc (user_id, customer_id) khớp nhau
+
+INSERT INTO customer_activities (id, user_id, customer_id, activity_type, activity_at, content, next_contact_at, created) VALUES
+(19, 1, 14, 2, '2026-12-05 10:30:00', 'Gặp mặt demo hệ thống và chốt hợp đồng', '2026-12-28 09:00:00', '2026-12-05 10:30:00'),
+(20, 2, 15, 1, '2026-09-18 09:00:00', 'Gọi xác nhận cấu hình phần mềm nhà thuốc', NULL, '2026-09-18 09:00:00'),
+(21, 6, 16, 4, '2026-05-08 15:00:00', 'Gửi email đề xuất giải pháp quản lý bán hàng', '2026-05-10 09:30:00', '2026-05-08 15:00:00'),
+(22, 6, 17, 3, '2026-12-14 16:20:00', 'Nhắn tin gửi bảng so sánh tính năng', '2026-12-17 14:00:00', '2026-12-14 16:20:00'),
+(23, 6, 18, 5, '2026-12-03 15:10:00', 'Nhận thông tin qua fanpage, hẹn tư vấn thêm', '2026-12-23 16:00:00', '2026-12-03 15:10:00'),
+(24, 7, 19, 1, '2026-07-20 11:00:00', 'Gọi trao đổi lịch triển khai và bàn giao', '2026-12-21 09:30:00', '2026-07-20 11:00:00'),
+(25, 7, 20, 3, '2026-12-12 09:40:00', 'Nhắn tin xác nhận khung giờ gọi tư vấn', '2026-12-16 10:00:00', '2026-12-12 09:40:00');
+
+-- 5. orders (tiếp từ id = 23)
+-- payment_status: 1 = chưa thanh toán, 2 = thanh toán một phần, 3 = đã thanh toán, 4 = đã hủy
+-- Duy nhất (user_id, order_code) và khớp (user_id, customer_id)
+
+INSERT INTO orders (id, user_id, customer_id, order_code, order_date, product_name, quantity, unit_price, total_amount, payment_status, paid_amount, note, updated, created) VALUES
+(23, 1, 14, 'DH000014', '2026-12-05', 'Gói tư vấn CRM nâng cao', 1, 9000000, 9000000, 3, 9000000, 'Đã thanh toán đầy đủ khi ký', '2026-12-05 14:00:00', '2026-12-05 14:00:00'),
+(24, 2, 15, 'DH000010', '2026-09-18', 'Phần mềm quản lý kho', 1, 4000000, 4000000, 3, 4000000, NULL, '2026-09-18 10:30:00', '2026-09-18 10:30:00'),
+(25, 6, 16, 'DH000001', '2026-05-10', 'Bộ thiết bị bán hàng', 2, 7500000, 15000000, 3, 15000000, NULL, '2026-05-10 09:30:00', '2026-05-10 09:30:00'),
+(26, 6, 16, 'DH000002', '2026-12-08', 'Bảo trì hệ thống', 2, 1200000, 2400000, 2, 1200000, 'Thanh toán trước 50%', '2026-12-08 11:00:00', '2026-12-08 11:00:00'),
+(27, 7, 19, 'DH000001', '2026-07-22', 'Gói đào tạo nhân viên', 3, 1500000, 4500000, 1, 0, 'Chờ xuất hóa đơn thanh toán', '2026-07-22 10:00:00', '2026-07-22 10:00:00'),
+(28, 7, 19, 'DH000002', '2026-11-18', 'Máy in hóa đơn', 1, 2800000, 2800000, 4, 0, 'Khách đổi cấu hình, hủy đơn', '2026-11-18 16:00:00', '2026-11-18 16:00:00');
