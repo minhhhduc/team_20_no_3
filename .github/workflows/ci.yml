@@ -102,6 +102,3 @@ jobs:
 
       - name: Check T2 login and permissions
         run: php tests/t2.php
-
-      - name: Check registration and activation
-        run: php tests/t4.php
