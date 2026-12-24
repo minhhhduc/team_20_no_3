@@ -4,6 +4,7 @@ require_once __DIR__ . '/../app/common/api.php';
 require_once __DIR__ . '/../app/common/db.php';
 require_once __DIR__ . '/../app/common/auth.php';
 require_once __DIR__ . '/../app/controller/auth.php';
+require_once __DIR__ . '/../app/controller/registration.php';
 
 $origins = [];
 if (isset($_SERVER['HTTP_HOST'])) {
@@ -12,6 +13,9 @@ if (isset($_SERVER['HTTP_HOST'])) {
 }
 api_init($origins);
 start_session();
+if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 3 * 1024 * 1024) {
+    throw new ApiException(413, 'Avatar không vượt quá 2MB.');
+}
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if (!in_array($method, ['GET', 'HEAD', 'OPTIONS'], true)) {
     require_csrf();
@@ -30,6 +34,18 @@ switch ($action) {
         break;
     case 'logout':
         auth_logout();
+        break;
+    case 'registration_preview':
+        registration_preview($db);
+        break;
+    case 'registration_avatar_preview':
+        registration_avatar_preview($db);
+        break;
+    case 'register':
+        registration_store(new RegistrationModel($db), $db);
+        break;
+    case 'activate':
+        registration_activate(new RegistrationModel($db));
         break;
     default:
         throw new ApiException(404, 'Không tìm thấy chức năng.');

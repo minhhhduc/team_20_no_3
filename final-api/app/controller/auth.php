@@ -50,5 +50,6 @@ function auth_logout(): void
 {
     require_method(['POST']);
     clear_identity();
+    unset($_SESSION['registration']);
     json_response(true, 'Đã đăng xuất.', ['csrf_token' => $_SESSION['csrf_token']]);
 }

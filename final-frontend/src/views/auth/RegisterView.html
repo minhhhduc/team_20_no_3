@@ -1,0 +1,39 @@
+
+<section class="panel">
+    <h2>USER &gt; ĐĂNG KÝ TÀI KHOẢN</h2>
+    <h3>{{ step === 1 ? 'NHẬP THÔNG TIN' : step === 2 ? 'XÁC NHẬN THÔNG TIN' : 'HOÀN TẤT' }}</h3>
+    <FeedbackMessage :message="message" :error="step !== 3"/>
+    <form v-show="step === 1" @submit.prevent="confirm">
+        <fieldset :disabled="busy">
+            <FormField label="Email" field="register-email" :error="errors.email" v-slot="field">
+                <input :id="field.id" v-model="form.email" type="email" autocomplete="email" maxlength="100" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
+            </FormField>
+            <FormField label="Mật khẩu" field="register-password" :error="errors.password" v-slot="field">
+                <input :id="field.id" v-model="form.password" type="password" autocomplete="new-password" minlength="8" maxlength="32" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
+                <span class="hint">8–32 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</span>
+            </FormField>
+            <FormField label="Nhập lại mật khẩu" field="register-confirmation" :error="errors.password_confirmation" v-slot="field">
+                <input :id="field.id" v-model="form.password_confirmation" type="password" autocomplete="new-password" minlength="8" maxlength="32" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
+            </FormField>
+            <FormField label="Tên hiển thị" field="register-name" :error="errors.name" v-slot="field">
+                <input :id="field.id" v-model="form.name" type="text" autocomplete="name" maxlength="50" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
+            </FormField>
+            <FormField label="Avatar" field="register-avatar" :error="errors.avatar" v-slot="field">
+                <input :id="field.id" type="file" accept=".jpg,.jpeg,.png,.gif" :aria-invalid="field.invalid" :aria-describedby="field.describedby" @change="chooseAvatar">
+                <span class="hint">jpg, jpeg, png, gif; tối đa 2MB.</span>
+            </FormField>
+            <div class="actions"><button class="primary" type="submit">{{ busy ? 'Đang kiểm tra…' : 'Xác nhận' }}</button></div>
+        </fieldset>
+    </form>
+    <form v-if="step === 2" @submit.prevent="register">
+        <fieldset :disabled="busy">
+            <FormField label="Email"><span>{{ form.email }}</span></FormField>
+            <FormField label="Mật khẩu"><span aria-label="Mật khẩu đã được ẩn">••••••••</span></FormField>
+            <FormField label="Nhập lại mật khẩu"><span aria-label="Mật khẩu xác nhận đã được ẩn">••••••••</span></FormField>
+            <FormField label="Tên hiển thị"><span>{{ form.name }}</span></FormField>
+            <FormField label="Avatar"><img v-if="preview" :src="preview" class="avatar-preview" alt="Ảnh đại diện đã chọn"><span v-else>Không chọn ảnh</span></FormField>
+            <div class="actions"><button class="primary" type="submit">{{ busy ? 'Đang đăng ký…' : 'Đăng ký' }}</button><button type="button" @click="edit">Sửa lại</button></div>
+        </fieldset>
+    </form>
+    <div class="actions"><a href="#login">Đến trang đăng nhập</a></div>
+</section>

@@ -7,3 +7,5 @@ input[aria-invalid="true"] { border-color: #b42318; }
 .actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 .feedback { padding: 12px 14px; margin: 0 0 18px; border: 1px solid #a9d9b8; border-radius: 4px; background: #eaf7ee; color: #1f6b3a; overflow-wrap: anywhere; }
 .feedback.error { color: #8a1f1f; border-color: #f0b4b4; background: #fdecec; }
+.hint { display: block; max-width: 280px; margin-top: 6px; color: #5b7a93; font-size: 12px; line-height: 1.5; }
+input[type="file"] { max-width: 100%; padding: 4px 0; }
