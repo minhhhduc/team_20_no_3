@@ -3,21 +3,33 @@
 require_once __DIR__ . '/api.php';
 require_once __DIR__ . '/../../config.php';
 
-// Gửi email tài khoản bằng hàm mail của PHP.
+// Gửi email tài khoản qua Brevo.
 function send_account_email(string $to, string $subject, string $body): void
 {
-    global $config;
-    $from = $config['mail_from'];
-    if (!filter_var($to, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
+    $env = parse_ini_file(dirname(__DIR__, 3) . '/.env');
+    $from = $env['MAIL_FROM'] ?? '';
+    $apiKey = $env['BREVO_API_KEY'] ?? '';
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL) || $apiKey === '') {
         error_log('Email tài khoản: thiếu hoặc sai cấu hình người gửi.');
         throw new ApiException(503, 'Không gửi được email, vui lòng thử lại sau.');
     }
-    $sent = @mail($to, mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n"), $body, [
-        'From' => $from,
-        'MIME-Version' => '1.0',
-        'Content-Type' => 'text/plain; charset=UTF-8',
+    $request = curl_init('https://api.brevo.com/v3/smtp/email');
+    curl_setopt_array($request, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 20,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'api-key: ' . $apiKey],
+        CURLOPT_POSTFIELDS => json_encode([
+            'sender' => ['email' => $from],
+            'to' => [['email' => $to]],
+            'subject' => $subject,
+            'textContent' => $body,
+        ], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
     ]);
-    if (!$sent) {
+    $response = curl_exec($request);
+    $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+    curl_close($request);
+    if ($response === false || $status < 200 || $status >= 300) {
         error_log('Email tài khoản: máy chủ gửi thư không nhận yêu cầu.');
         throw new ApiException(503, 'Không gửi được email, vui lòng thử lại sau.');
     }

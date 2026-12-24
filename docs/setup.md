@@ -1,4 +1,4 @@
-# CRM — Phần A: đăng nhập và đăng ký tài khoản
+# CRM — Checkpoint T2, phần A (#7)
 
 Mốc T2 gồm đăng nhập/đăng xuất bằng tài khoản mẫu, phân quyền phía PHP và khung trang chủ admin/user. Frontend Vue 3 online dùng Options API, HTML tách khỏi JavaScript; backend PHP API dùng PDO prepared statements.
 
@@ -23,23 +23,12 @@ Vue được tải qua CDN, cần Internet. Không cần npm hoặc bước buil
 
 Yêu cầu POST gửi `X-CSRF-Token` lấy từ session. Quyền admin/user và trạng thái tài khoản được kiểm tra phía server ở mỗi request. Các phần nghiệp vụ khác dùng chung `require_role($db, 'user')` hoặc `require_role($db, 'admin')`.
 
-Trang chủ có khung menu theo đề; các màn hình nghiệp vụ chưa triển khai hiển thị vô hiệu hóa.
-
-## Đăng ký và kích hoạt — T4 (#8)
-
-Mở `#register`: nhập thông tin → xác nhận → hoàn tất. Email được kiểm tra trùng ở bước xác nhận và trước khi lưu. Tài khoản chưa kích hoạt quá 24 giờ được phép đăng ký lại. Avatar tùy chọn, tối đa 2MB; ảnh được lưu trong `storage/avatars/`.
-
-API bổ sung: `registration_preview`, `registration_avatar_preview`, `register`, `activate`; đều dùng POST và token CSRF. Liên kết email mở `#activate?token=...`; token dùng một lần, có hạn 24 giờ. Gửi email lỗi sẽ hoàn tác tài khoản mới và dọn ảnh vừa tải.
-
-`final-api/app/common/mail.php` dùng `mail()` của PHP. Cấu hình `mail_from` và `app_url` trong `final-api/config.php`; máy chủ PHP cần cấu hình gửi thư thật. Cấu hình hiện tại chưa có địa chỉ người gửi; chưa nghiệm thu email thật. Không cài thêm dịch vụ hoặc thư viện email.
-
-Phạm vi chưa gồm #9, hồ sơ, batch và nghiệp vụ B/C.
+Trang chủ có khung menu theo đề; màn hình nghiệp vụ chưa đến mốc T2 của A hiển thị vô hiệu hóa. PR này không triển khai đăng ký, email, quên mật khẩu, quản lý user, hồ sơ, batch hoặc nghiệp vụ B/C.
 
 ## Kiểm tra
 
 ```powershell
 C:\xampp\php\php.exe tests\t2.php
-C:\xampp\php\php.exe tests\t4.php
 ```
 
 Test tạo database riêng rồi xóa trong `finally`, không sửa database `crm` đang dùng. Kiểm tra tài khoản mẫu, mật khẩu sai, trạng thái user, phân quyền, phiên và CSRF.
