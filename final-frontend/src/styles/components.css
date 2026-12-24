@@ -10,3 +10,4 @@
 .home-menu h3 { margin: 0 0 6px; padding: 8px 10px; background: var(--sky-light); color: var(--sky-dark); font-size: 13px; }
 .home-menu span { display: block; padding: 6px 10px; }
 [aria-disabled="true"] { opacity: .6; }
+.avatar-preview { display: block; max-width: 160px; max-height: 140px; margin: 10px 0; border: 1px solid var(--line); object-fit: contain; }

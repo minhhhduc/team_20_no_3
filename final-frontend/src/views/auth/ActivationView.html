@@ -1,0 +1,6 @@
+
+<section class="panel">
+    <h2>USER &gt; KÍCH HOẠT EMAIL</h2>
+    <FeedbackMessage :message="message" :error="failed"/>
+    <div v-if="!busy" class="actions"><a href="#login">Đăng nhập</a><a v-if="failed" href="#register">Đăng ký lại</a></div>
+</section>

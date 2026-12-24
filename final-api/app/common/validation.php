@@ -15,3 +15,41 @@ function text_field(array $input, string $field, int $max, bool $trim = true): s
     }
     return $value;
 }
+
+// Kiểm tra địa chỉ email được nhập.
+function email_field(array $input): string
+{
+    $email = text_field($input, 'email', 100);
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        throw new ApiException(422, 'Vui lòng kiểm tra email.', ['email' => 'Email không đúng định dạng.']);
+    }
+    return $email;
+}
+
+// Kiểm tra mật khẩu mới và phần nhập lại.
+function password_fields(array $input): string
+{
+    $password = text_field($input, 'password', 32, false);
+    validate_password_strength($password);
+    if ($password !== ($input['password_confirmation'] ?? null)) {
+        throw new ApiException(422, 'Vui lòng kiểm tra mật khẩu.', ['password_confirmation' => 'Mật khẩu nhập lại không khớp.']);
+    }
+    return $password;
+}
+
+// Kiểm tra độ dài và bốn nhóm ký tự của mật khẩu.
+function validate_password_strength(string $password): void
+{
+    $validLength = mb_strlen($password, 'UTF-8') >= 8 && strlen($password) <= 72;
+    $hasNullByte = str_contains($password, "\0");
+    $hasLowercase = preg_match('/[a-z]/', $password);
+    $hasUppercase = preg_match('/[A-Z]/', $password);
+    $hasNumber = preg_match('/[0-9]/', $password);
+    $hasSpecialCharacter = preg_match('/[^\p{L}\p{N}\s]/u', $password);
+
+    if (!$validLength || $hasNullByte || !$hasLowercase || !$hasUppercase || !$hasNumber || !$hasSpecialCharacter) {
+        throw new ApiException(422, 'Vui lòng kiểm tra mật khẩu.', [
+            'password' => 'Mật khẩu từ 8 đến 32 ký tự, có chữ thường, chữ hoa, số và ký tự đặc biệt.',
+        ]);
+    }
+}
