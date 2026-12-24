@@ -1,6 +1,6 @@
 # Tài liệu dự án
 
-- [Chạy phần A: đăng nhập, đăng ký và kích hoạt](setup.md)
+- [Chạy phần A: tài khoản và quản lý user T4](setup.md)
 
 ## Cấu trúc
 

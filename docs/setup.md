@@ -1,4 +1,4 @@
-# CRM — Phần A: đăng nhập và đăng ký tài khoản
+# CRM — Phần A: tài khoản và quản lý user (T4)
 
 Mốc T2 gồm đăng nhập/đăng xuất bằng tài khoản mẫu, phân quyền phía PHP và khung trang chủ admin/user. Frontend Vue 3 online dùng Options API, HTML tách khỏi JavaScript; backend PHP API dùng PDO prepared statements.
 
@@ -33,7 +33,13 @@ API bổ sung: `registration_preview`, `registration_avatar_preview`, `register`
 
 `final-api/app/common/mail.php` dùng `mail()` của PHP. Cấu hình `mail_from` và `app_url` trong `final-api/config.php`; máy chủ PHP cần cấu hình gửi thư thật. Cấu hình hiện tại chưa có địa chỉ người gửi; chưa nghiệm thu email thật. Không cài thêm dịch vụ hoặc thư viện email.
 
-Phạm vi chưa gồm #9, hồ sơ, batch và nghiệp vụ B/C.
+## Quản lý user và quên mật khẩu — T4 (#9)
+
+Admin mở `#users`: lọc trạng thái/từ khóa/yêu cầu reset, phân trang 10/20 dòng, xem avatar, khóa/mở khóa và xóa user chưa có khách hàng. Mọi thao tác quản trị đều kiểm tra quyền phía PHP. Khóa tài khoản sẽ thu hồi phiên user ở request kế tiếp.
+
+`#forgot` chỉ ghi nhận yêu cầu, không gửi thư. Khi admin xác nhận reset, hệ thống sinh mật khẩu 10 ký tự đủ bốn nhóm, lưu bcrypt và gửi email. Gửi lỗi sẽ hoàn tác mật khẩu/cờ yêu cầu. Chức năng này dùng cấu hình mail chung của #8 và chưa nghiệm thu email thật.
+
+API bổ sung: `forgot_password` (POST JSON) và `users` (GET, POST JSON, DELETE JSON); thao tác ghi dùng CSRF. Chưa gồm hồ sơ #10, batch #23 và nghiệp vụ B/C.
 
 ## Kiểm tra
 

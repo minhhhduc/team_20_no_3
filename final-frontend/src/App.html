@@ -5,6 +5,8 @@
         <h2>{{ session.identity ? (session.identity.role === 'admin' ? 'Quản trị viên' : 'Người dùng') : 'Tài khoản' }}</h2>
         <a href="#home">Trang chủ</a>
         <a v-if="!session.identity" href="#register">Đăng ký</a>
+        <a v-if="!session.identity" href="#forgot">Quên mật khẩu</a>
+        <a v-if="session.identity && session.identity.role === 'admin'" href="#users">Quản lý user</a>
     </aside>
     <main id="main-content" class="main-content" :aria-busy="loading">
         <h1 class="page-title">{{ title }}</h1>
@@ -13,7 +15,8 @@
         <div v-else-if="!session.ready" class="panel"><button @click="initialize">Thử lại</button></div>
         <ActivationView v-else-if="screen === 'activate'" :key="token" :token="token"/>
         <RegisterView v-else-if="screen === 'register'"/>
+        <UsersView v-else-if="screen === 'users'"/>
         <HomeView v-else-if="screen === 'home'"/>
-        <LoginView v-else/>
+        <LoginView v-else :key="screen" :forgot="screen === 'forgot'"/>
     </main>
 </div>

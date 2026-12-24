@@ -10,6 +10,9 @@ async function startApp() {
         ['login-view-template', './final-frontend/src/views/auth/LoginView.html'],
         ['register-view-template', './final-frontend/src/views/auth/RegisterView.html'],
         ['activation-view-template', './final-frontend/src/views/auth/ActivationView.html'],
+        ['image-dialog-template', './final-frontend/src/components/ImageDialog.html'],
+        ['pagination-bar-template', './final-frontend/src/components/PaginationBar.html'],
+        ['users-view-template', './final-frontend/src/views/admin/UsersView.html'],
     ];
 
     try {

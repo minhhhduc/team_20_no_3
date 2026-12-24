@@ -98,3 +98,15 @@ function require_role(PDO $db, string $role): array
     }
     return $identity;
 }
+
+// Giới hạn yêu cầu quên mật khẩu trong mỗi phiên.
+function limit_reset_requests(): void
+{
+    $now = time();
+    $attempts = array_filter($_SESSION['reset_attempts'] ?? [], fn ($at) => $at > $now - 600);
+    if (count($attempts) >= 5) {
+        throw new ApiException(429, 'Vui lòng thử lại sau.');
+    }
+    $attempts[] = $now;
+    $_SESSION['reset_attempts'] = $attempts;
+}

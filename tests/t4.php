@@ -6,6 +6,7 @@ require_once __DIR__ . '/../final-api/app/common/db.php';
 require_once __DIR__ . '/../final-api/app/model/auth.php';
 require_once __DIR__ . '/../final-api/app/common/mail.php';
 require_once __DIR__ . '/../final-api/app/model/registration.php';
+require_once __DIR__ . '/../final-api/app/model/user.php';
 
 // Dừng kiểm thử nếu điều kiện không đúng.
 function check(bool $condition, string $message): void
@@ -96,7 +97,44 @@ try {
     check($db->query("SELECT COUNT(*) FROM users WHERE email = 'mail-failed@example.com'")->fetchColumn() === 0, 'Email lỗi phải hoàn tác user.');
     fails(fn () => password_fields(['password' => 'password123', 'password_confirmation' => 'password123']), 422);
     fails(fn () => email_field(['email' => 'invalid']), 422);
-    echo "PASS: đăng ký, email trùng, token, đăng ký lại và rollback email\n";
+    $users = new UserModel($db);
+    $identity = $auth->login('test@example.com', 'Password@123');
+    $id = $identity['id'];
+    $auth->requestReset('test@example.com');
+    $oldHash = $db->query("SELECT password FROM users WHERE id = $id")->fetchColumn();
+    try {
+        $users->resetPassword($id, fn () => throw new RuntimeException('Email reset bị lỗi.'));
+        throw new LogicException('Reset phải báo lỗi gửi email.');
+    } catch (RuntimeException $error) {
+        check($error->getMessage() === 'Email reset bị lỗi.', 'Sai lỗi reset.');
+    }
+    $stored = $db->query("SELECT password, reset_requested FROM users WHERE id = $id")->fetch();
+    check($stored['password'] === $oldHash && $stored['reset_requested'] === 1, 'Reset lỗi phải giữ mật khẩu và cờ yêu cầu.');
+    $users->resetPassword($id, $send);
+    check(strlen($token) === 10, 'Mật khẩu cấp lại phải có 10 ký tự.');
+    validate_password_strength($token);
+    check($auth->login('test@example.com', $token)['id'] === $id, 'Không đăng nhập được bằng mật khẩu cấp lại.');
+    fails(fn () => $users->resetPassword($id, $send), 409);
+
+    $result = $users->search(['q' => 'test@example.com', 'status' => '1', 'reset_requested' => false], ['page' => 1, 'per_page' => 10, 'offset' => 0]);
+    check($result['pagination']['total'] === 1 && count($result['items']) === 1, 'Tìm kiếm/phân trang không đúng.');
+    $_SESSION['user'] = $identity;
+    fails(fn () => require_role($db, 'admin'), 403);
+    $users->changeStatus($id, 1);
+    fails(fn () => current_identity($db), 403);
+    $users->changeStatus($id, 2);
+    $db->exec("INSERT INTO customers (user_id, code, name, created, updated) VALUES ($id, 'KH00001', 'Khách', NOW(), NOW())");
+    fails(fn () => $users->delete($id), 409);
+    $emptyUser = $db->query("SELECT id FROM users WHERE email = 'expired@example.com'")->fetchColumn();
+    $users->delete($emptyUser);
+    check($db->query("SELECT COUNT(*) FROM users WHERE id = $emptyUser")->fetchColumn() === 0, 'Không xóa được user chưa có khách hàng.');
+
+    $_SESSION['reset_attempts'] = [];
+    for ($i = 0; $i < 5; $i++) {
+        limit_reset_requests();
+    }
+    fails(fn () => limit_reset_requests(), 429);
+    echo "PASS: đăng ký, kích hoạt, quản lý user, reset và rollback email\n";
 } finally {
     if ($created) {
         $db->exec("DROP DATABASE `$database`");

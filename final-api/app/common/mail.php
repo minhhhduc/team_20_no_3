@@ -38,3 +38,12 @@ function send_activation_email(array $user, string $token): void
         . "Bấm vào liên kết sau để kích hoạt (hiệu lực 24 giờ; quá hạn tài khoản sẽ bị xóa):\n$link\n"
         . 'Nếu bạn không đăng ký, hãy bỏ qua email này.');
 }
+
+// Gửi mật khẩu mới khi admin xử lý yêu cầu cấp lại.
+function send_reset_email(array $user, string $password): void
+{
+    send_account_email($user['email'], '[Quản lý khách hàng (CRM)] Mật khẩu mới của bạn',
+        "Xin chào {$user['name']},\nTheo yêu cầu của bạn, quản trị viên đã cấp lại mật khẩu.\n"
+        . "Mật khẩu mới: $password\nHãy đăng nhập và đổi mật khẩu ngay tại màn hình Hồ sơ.\n"
+        . 'Nếu bạn không yêu cầu, hãy liên hệ quản trị viên.');
+}

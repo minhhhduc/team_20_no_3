@@ -1,0 +1,5 @@
+<nav class="pagination" aria-label="Phân trang">
+    <button :disabled="disabled || pagination.page <= 1" @click="$emit('change', pagination.page - 1)">Trước</button>
+    <span>Trang {{ pagination.page }} / {{ pagination.total_pages }}</span>
+    <button :disabled="disabled || pagination.page >= pagination.total_pages" @click="$emit('change', pagination.page + 1)">Sau</button>
+</nav>

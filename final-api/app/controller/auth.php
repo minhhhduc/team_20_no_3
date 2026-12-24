@@ -53,3 +53,12 @@ function auth_logout(): void
     unset($_SESSION['registration']);
     json_response(true, 'Đã đăng xuất.', ['csrf_token' => $_SESSION['csrf_token']]);
 }
+
+// Ghi nhận yêu cầu cấp lại mật khẩu của người dùng.
+function auth_forgot_password(AuthModel $model): void
+{
+    require_method(['POST']);
+    limit_reset_requests();
+    $model->requestReset(email_field(read_json_body()));
+    json_response(true, 'Đã ghi nhận yêu cầu. Nếu email đã đăng ký, mật khẩu mới sẽ được gửi tới email sau khi quản trị viên xác nhận.');
+}

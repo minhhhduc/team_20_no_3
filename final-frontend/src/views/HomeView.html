@@ -1,7 +1,7 @@
 <section class="panel">
     <h2>TRANG CHỦ {{ session.identity.role === 'admin' ? '(ADMIN)' : '(USER)' }}</h2>
     <div v-if="session.identity.role === 'admin'" class="home-menu">
-        <section><h3>Quản lý user</h3><span aria-disabled="true">Tìm kiếm</span></section>
+        <section><h3>Quản lý user</h3><a href="#users">Tìm kiếm</a></section>
     </div>
     <div v-else class="home-menu">
         <section><h3>Khách hàng</h3><span aria-disabled="true">Tìm kiếm</span><span aria-disabled="true">Thêm mới</span><span aria-disabled="true">Import CSV</span></section>
