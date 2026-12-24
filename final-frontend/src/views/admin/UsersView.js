@@ -22,6 +22,9 @@ const UsersView = {
             message: '',
             isError: false,
             image: '',
+            confirmation: '',
+            pendingMethod: '',
+            pendingBody: null,
             statuses: ['Chưa kích hoạt', 'Hoạt động', 'Bị khóa'],
             applied: {
                 q: '',
@@ -98,13 +101,19 @@ const UsersView = {
             }, 'Cấp lại mật khẩu cho ' + user.email + '? Mật khẩu mới sẽ được gửi qua email.');
         },
         // Xác nhận, gửi API và tải lại danh sách sau thao tác.
-        async sendUserRequest(method, body, confirmation) {
+        sendUserRequest(method, body, confirmation) {
             if (this.acting || this.loading) {
                 return;
             }
-            if (!window.confirm(confirmation)) {
-                return;
-            }
+            this.pendingMethod = method;
+            this.pendingBody = body;
+            this.confirmation = confirmation;
+        },
+        // Xác nhận và thực hiện thao tác quản trị.
+        async confirmUserRequest() {
+            const method = this.pendingMethod;
+            const body = this.pendingBody;
+            this.confirmation = '';
             this.acting = true;
             this.message = '';
             this.isError = false;

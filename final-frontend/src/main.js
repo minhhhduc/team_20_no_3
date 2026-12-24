@@ -18,7 +18,7 @@ async function startApp() {
 
     try {
         for (const [id, path] of templates) {
-            const response = await fetch(path);
+            const response = await fetch(path, { cache: 'no-store' });
             if (!response.ok) {
                 throw new Error('Không tải được giao diện. Vui lòng tải lại trang.');
             }

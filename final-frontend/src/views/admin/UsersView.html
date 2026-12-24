@@ -43,3 +43,9 @@
     <PaginationBar :pagination="pagination" :disabled="loading || acting" @change="load"/>
 </section>
 <ImageDialog :src="image" @close="image = ''"/>
+<div v-if="confirmation" class="confirm-overlay" @click.self="confirmation = ''">
+    <div class="confirm-dialog" role="dialog" aria-modal="true" aria-label="Xác nhận thao tác">
+        <p>{{ confirmation }}</p>
+        <div class="actions"><button class="primary" @click="confirmUserRequest">Xác nhận</button><button @click="confirmation = ''">Hủy</button></div>
+    </div>
+</div>
