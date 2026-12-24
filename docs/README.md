@@ -1,6 +1,6 @@
 # Tài liệu dự án
 
-- [Chạy phần A: đăng nhập, đăng ký và kích hoạt](setup.md)
+- [Chạy checkpoint T2 phần A (#7)](setup.md)
 
 ## Cấu trúc
 
