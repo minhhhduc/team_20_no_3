@@ -1,26 +1,16 @@
-
 <section class="panel">
-    <h2>{{ forgot ? 'QUÊN MẬT KHẨU' : 'ĐĂNG NHẬP' }}</h2>
-    <FeedbackMessage :message="message" :error="failed"/>
-    <form @submit.prevent="submit">
+    <h2>ĐĂNG NHẬP</h2>
+    <FeedbackMessage :message="message" error/>
+    <form @submit.prevent="login">
         <fieldset :disabled="busy">
-            <FormField v-if="forgot" label="Email" field="email" :error="errors.email" v-slot="field">
-                <input :id="field.id" v-model="form.email" type="email" autocomplete="email" maxlength="100" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
+            <FormField label="Người dùng" field="login" :error="errors.login" v-slot="field">
+                <input :id="field.id" v-model="form.login" type="text" autocomplete="username" minlength="4" maxlength="100" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
             </FormField>
-            <template v-else>
-                <FormField label="Người dùng" field="login" :error="errors.login" v-slot="field">
-                    <input :id="field.id" v-model="form.login" type="text" autocomplete="username" minlength="4" maxlength="100" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
-                </FormField>
-                <FormField label="Mật khẩu" field="password" :error="errors.password" v-slot="field">
-                    <input :id="field.id" v-model="form.password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
-                </FormField>
-            </template>
-            <div class="actions"><button class="primary" type="submit">{{ busy ? 'Đang xử lý…' : forgot ? 'Gửi yêu cầu' : 'Đăng nhập' }}</button></div>
+            <FormField label="Mật khẩu" field="password" :error="errors.password" v-slot="field">
+                <input :id="field.id" v-model="form.password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required :aria-invalid="field.invalid" :aria-describedby="field.describedby">
+            </FormField>
+            <div class="actions"><button class="primary" type="submit">{{ busy ? 'Đang xử lý…' : 'Đăng nhập' }}</button></div>
         </fieldset>
     </form>
-    <div class="actions">
-        <a v-if="forgot" href="#login">Đến trang đăng nhập</a>
-        <a v-else href="#forgot">Quên mật khẩu</a>
-        <a href="#register">Đăng ký tài khoản</a>
-    </div>
+    <div class="actions"><a href="#forgot">Quên mật khẩu</a><a href="#register">Đăng ký tài khoản</a></div>
 </section>

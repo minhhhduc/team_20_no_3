@@ -16,7 +16,8 @@
         <ActivationView v-else-if="screen === 'activate'" :key="token" :token="token"/>
         <RegisterView v-else-if="screen === 'register'"/>
         <UsersView v-else-if="screen === 'users'"/>
+        <ForgotPasswordView v-else-if="screen === 'forgot'"/>
         <HomeView v-else-if="screen === 'home'"/>
-        <LoginView v-else :key="screen" :forgot="screen === 'forgot'"/>
+        <LoginView v-else/>
     </main>
 </div>

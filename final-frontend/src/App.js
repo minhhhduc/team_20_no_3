@@ -1,6 +1,6 @@
 const App = {
     template: '#app-template',
-    components: { AppHeader, FeedbackMessage, LoginView, HomeView, RegisterView, ActivationView, UsersView },
+    components: { AppHeader, FeedbackMessage, LoginView, ForgotPasswordView, HomeView, RegisterView, ActivationView, UsersView },
     // Khởi tạo phiên, điều hướng và trạng thái tải trang.
     data() {
         return {

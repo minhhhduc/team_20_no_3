@@ -8,6 +8,7 @@ async function startApp() {
         ['form-field-template', './final-frontend/src/components/FormField.html'],
         ['home-view-template', './final-frontend/src/views/HomeView.html'],
         ['login-view-template', './final-frontend/src/views/auth/LoginView.html'],
+        ['forgot-password-view-template', './final-frontend/src/views/auth/ForgotPasswordView.html'],
         ['register-view-template', './final-frontend/src/views/auth/RegisterView.html'],
         ['activation-view-template', './final-frontend/src/views/auth/ActivationView.html'],
         ['image-dialog-template', './final-frontend/src/components/ImageDialog.html'],

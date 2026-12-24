@@ -30,9 +30,10 @@
                     <td><span class="status-badge" :class="'status-' + user.status">{{ statuses[user.status] }}</span></td>
                     <td>{{ user.created.slice(0, 16) }}</td>
                     <td class="row-actions">
-                        <button v-if="user.reset_requested === 1" :disabled="loading || acting" @click="perform(user, 'reset_password')">Reset mật khẩu</button>
-                        <button v-if="user.status === 1 || user.status === 2" :disabled="loading || acting" @click="perform(user, 'status')">{{ user.status === 1 ? 'Khóa' : 'Mở khóa' }}</button>
-                        <button :disabled="loading || acting" @click="perform(user, 'delete')">Xóa</button>
+                        <button v-if="user.reset_requested === 1" :disabled="loading || acting" @click="resetPassword(user)">Reset mật khẩu</button>
+                        <button v-if="user.status === 1" :disabled="loading || acting" @click="lockUser(user)">Khóa</button>
+                        <button v-if="user.status === 2" :disabled="loading || acting" @click="unlockUser(user)">Mở khóa</button>
+                        <button :disabled="loading || acting" @click="deleteUser(user)">Xóa</button>
                     </td>
                 </tr>
                 <tr v-if="!loading && !items.length"><td colspan="7">Không tìm thấy user.</td></tr>

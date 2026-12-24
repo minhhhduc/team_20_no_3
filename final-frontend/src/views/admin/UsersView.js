@@ -69,31 +69,47 @@ const UsersView = {
             };
             await this.load(1);
         },
-        // Xác nhận và thực hiện thao tác quản trị user.
-        async perform(user, operation) {
+        // Gửi yêu cầu khóa tài khoản đang hoạt động.
+        lockUser(user) {
+            return this.sendUserRequest('POST', {
+                id: user.id,
+                operation: 'status',
+                expected_status: 1,
+            }, 'Bạn có chắc chắn muốn khóa tài khoản ' + user.email + '?');
+        },
+        // Gửi yêu cầu mở khóa tài khoản.
+        unlockUser(user) {
+            return this.sendUserRequest('POST', {
+                id: user.id,
+                operation: 'status',
+                expected_status: 2,
+            }, 'Mở khóa tài khoản ' + user.email + '?');
+        },
+        // Gửi yêu cầu xóa tài khoản.
+        deleteUser(user) {
+            return this.sendUserRequest('DELETE', { id: user.id },
+                'Bạn có chắc chắn muốn xóa tài khoản ' + user.email + '?');
+        },
+        // Gửi yêu cầu cấp lại mật khẩu qua email.
+        resetPassword(user) {
+            return this.sendUserRequest('POST', {
+                id: user.id,
+                operation: 'reset_password',
+            }, 'Cấp lại mật khẩu cho ' + user.email + '? Mật khẩu mới sẽ được gửi qua email.');
+        },
+        // Xác nhận, gửi API và tải lại danh sách sau thao tác.
+        async sendUserRequest(method, body, confirmation) {
             if (this.acting || this.loading) {
                 return;
             }
-            const prompts = {
-                status: user.status === 1 ? 'Bạn có chắc chắn muốn khóa tài khoản ' + user.email + '?' : 'Mở khóa tài khoản ' + user.email + '?',
-                delete: 'Bạn có chắc chắn muốn xóa tài khoản ' + user.email + '?',
-                reset_password: 'Cấp lại mật khẩu cho ' + user.email + '? Mật khẩu mới sẽ được gửi qua email.',
-            };
-            if (!window.confirm(prompts[operation])) {
+            if (!window.confirm(confirmation)) {
                 return;
             }
             this.acting = true;
             this.message = '';
             this.isError = false;
             try {
-                const body = { id: user.id };
-                if (operation !== 'delete') {
-                    body.operation = operation;
-                }
-                if (operation === 'status') {
-                    body.expected_status = user.status;
-                }
-                const result = await request('users', { method: operation === 'delete' ? 'DELETE' : 'POST', body });
+                const result = await request('users', { method, body });
                 this.message = result.message;
                 await this.load(this.pagination.page);
             } catch (error) {
