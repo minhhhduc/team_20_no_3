@@ -5,6 +5,7 @@ require_once __DIR__ . '/../app/common/db.php';
 require_once __DIR__ . '/../app/common/auth.php';
 require_once __DIR__ . '/../app/controller/auth.php';
 require_once __DIR__ . '/../app/controller/registration.php';
+require_once __DIR__ . '/../app/controller/users.php';
 
 $origins = [];
 if (isset($_SERVER['HTTP_HOST'])) {
@@ -46,6 +47,12 @@ switch ($action) {
         break;
     case 'activate':
         registration_activate(new RegistrationModel($db));
+        break;
+    case 'forgot_password':
+        auth_forgot_password(new AuthModel($db));
+        break;
+    case 'users':
+        users_request(new UserModel($db), $db);
         break;
     default:
         throw new ApiException(404, 'Không tìm thấy chức năng.');

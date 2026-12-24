@@ -11,7 +11,7 @@ const LoginView = {
     },
     methods: {
         // Xác thực tài khoản rồi chuyển tới trang chủ.
-        async submit() {
+        async login() {
             if (this.busy) {
                 return;
             }

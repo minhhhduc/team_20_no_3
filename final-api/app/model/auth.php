@@ -81,4 +81,12 @@ class AuthModel
         $statement = $this->db->prepare('UPDATE users SET last_login = NOW() WHERE id = :id AND status = 1');
         $statement->execute(['id' => $id]);
     }
+
+    // Ghi nhận yêu cầu cấp lại mật khẩu cho user hoạt động.
+    public function requestReset(string $email): void
+    {
+        $statement = $this->db->prepare('UPDATE users SET reset_requested = 1, reset_requested_at = NOW(), updated = NOW()
+            WHERE email = :email AND status = 1');
+        $statement->execute(['email' => $email]);
+    }
 }

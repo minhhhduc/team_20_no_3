@@ -53,3 +53,32 @@ function validate_password_strength(string $password): void
         ]);
     }
 }
+
+// Tạo mật khẩu ngẫu nhiên 10 ký tự đủ bốn nhóm.
+function random_password(): string
+{
+    $groups = ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz', '0123456789', '!@#$%^&*()-_=+?'];
+    $characters = [];
+    foreach ($groups as $group) {
+        $characters[] = $group[random_int(0, strlen($group) - 1)];
+    }
+    $alphabet = implode('', $groups);
+    while (count($characters) < 10) {
+        $characters[] = $alphabet[random_int(0, strlen($alphabet) - 1)];
+    }
+    for ($i = count($characters) - 1; $i > 0; $i--) {
+        $j = random_int(0, $i);
+        [$characters[$i], $characters[$j]] = [$characters[$j], $characters[$i]];
+    }
+    return implode('', $characters);
+}
+
+// Kiểm tra và lấy giá trị số nguyên dương.
+function positive_integer(mixed $value, string $field): int
+{
+    if ((!is_int($value) && !is_string($value))
+        || filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
+        throw new ApiException(422, 'Invalid input.', [$field => 'Must be a positive integer.']);
+    }
+    return (int) $value;
+}

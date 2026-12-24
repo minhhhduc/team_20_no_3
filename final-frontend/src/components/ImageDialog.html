@@ -1,0 +1,7 @@
+<dialog ref="dialog" class="image-dialog" aria-label="Xem ảnh đại diện" @close="close" @click="closeOutside">
+    <div class="dialog-content">
+        <button class="dialog-x" aria-label="Đóng" @click="close">×</button>
+        <img v-if="src" :src="src" alt="Ảnh đại diện cỡ lớn">
+        <div class="actions"><button @click="close">Đóng</button></div>
+    </div>
+</dialog>

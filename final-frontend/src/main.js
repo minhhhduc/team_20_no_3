@@ -8,13 +8,17 @@ async function startApp() {
         ['form-field-template', './final-frontend/src/components/FormField.html'],
         ['home-view-template', './final-frontend/src/views/HomeView.html'],
         ['login-view-template', './final-frontend/src/views/auth/LoginView.html'],
+        ['forgot-password-view-template', './final-frontend/src/views/auth/ForgotPasswordView.html'],
         ['register-view-template', './final-frontend/src/views/auth/RegisterView.html'],
         ['activation-view-template', './final-frontend/src/views/auth/ActivationView.html'],
+        ['image-dialog-template', './final-frontend/src/components/ImageDialog.html'],
+        ['pagination-bar-template', './final-frontend/src/components/PaginationBar.html'],
+        ['users-view-template', './final-frontend/src/views/admin/UsersView.html'],
     ];
 
     try {
         for (const [id, path] of templates) {
-            const response = await fetch(path);
+            const response = await fetch(path, { cache: 'no-store' });
             if (!response.ok) {
                 throw new Error('Không tải được giao diện. Vui lòng tải lại trang.');
             }

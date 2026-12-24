@@ -30,3 +30,15 @@ function db(): PDO
     $connection->exec("SET time_zone = '+07:00'");
     return $connection;
 }
+
+// Khóa dòng người dùng để xử lý trong giao dịch.
+function lock_user(PDO $db, int $id): array
+{
+    $statement = $db->prepare('SELECT * FROM users WHERE id = :id FOR UPDATE');
+    $statement->execute(['id' => $id]);
+    $user = $statement->fetch();
+    if (!$user) {
+        throw new ApiException(404, 'Không tìm thấy tài khoản.');
+    }
+    return $user;
+}

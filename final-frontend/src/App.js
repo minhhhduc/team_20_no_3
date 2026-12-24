@@ -1,6 +1,6 @@
 const App = {
     template: '#app-template',
-    components: { AppHeader, FeedbackMessage, LoginView, HomeView, RegisterView, ActivationView },
+    components: { AppHeader, FeedbackMessage, LoginView, ForgotPasswordView, HomeView, RegisterView, ActivationView, UsersView },
     // Khởi tạo phiên, điều hướng và trạng thái tải trang.
     data() {
         return {
@@ -25,7 +25,13 @@ const App = {
                 return 'activate';
             }
             if (this.session.identity) {
+                if (this.route === 'users' && this.session.identity.role === 'admin') {
+                    return 'users';
+                }
                 return 'home';
+            }
+            if (this.route === 'forgot') {
+                return 'forgot';
             }
             return this.route === 'register' ? 'register' : 'login';
         },

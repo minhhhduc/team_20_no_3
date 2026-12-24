@@ -1,0 +1,51 @@
+<section class="panel">
+    <h2>QUẢN LÝ USER &gt; TÌM KIẾM</h2>
+    <FeedbackMessage :message="message" :error="isError"/>
+    <form class="filters" @submit.prevent="search">
+        <div class="form-row"><label for="users-status">Trạng thái</label><div class="control">
+            <select id="users-status" v-model="filters.status" :disabled="loading || acting">
+                <option value="">Tất cả</option><option value="0">Chưa kích hoạt</option><option value="1">Hoạt động</option><option value="2">Bị khóa</option>
+            </select></div></div>
+        <div class="form-row"><label for="users-query">Từ khóa</label><div class="control">
+            <input id="users-query" v-model="filters.q" type="text" maxlength="100" :disabled="loading || acting"></div></div>
+        <div class="form-row"><label for="users-reset">Yêu cầu reset</label><div class="control">
+            <input id="users-reset" v-model="filters.reset" type="checkbox" :disabled="loading || acting"></div></div>
+        <div class="actions"><button class="primary" :disabled="loading || acting">Tìm kiếm</button></div>
+    </form>
+    <div class="count-row">
+        <p class="count">Số user tìm thấy: {{ pagination.total }}</p>
+        <label for="users-per-page">Số dòng mỗi trang
+            <select id="users-per-page" v-model.number="filters.per_page" @change="search" :disabled="loading || acting"><option :value="10">10</option><option :value="20">20</option></select>
+        </label>
+    </div>
+    <p v-if="loading" role="status">Đang tải danh sách…</p>
+    <div class="table-wrap" :aria-busy="loading || acting">
+        <table class="user-table">
+            <thead><tr><th scope="col">STT</th><th scope="col">Avatar</th><th scope="col">Email</th><th scope="col">Tên hiển thị</th><th scope="col">Trạng thái</th><th scope="col">Ngày đăng ký</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody>
+                <tr v-for="(user, index) in items" :key="user.id">
+                    <td>{{ (pagination.page - 1) * pagination.per_page + index + 1 }}</td>
+                    <td><button v-if="user.avatar" type="button" class="avatar-button" :aria-label="'Xem ảnh của ' + user.name" @click="image = avatarUrl(user.avatar)"><AvatarImage :name="user.avatar" :alt="user.name"/></button><AvatarImage v-else :alt="user.name"/></td>
+                    <td>{{ user.email }}</td><td>{{ user.name }}</td>
+                    <td><span class="status-badge" :class="'status-' + user.status">{{ statuses[user.status] }}</span></td>
+                    <td>{{ user.created.slice(0, 16) }}</td>
+                    <td class="row-actions">
+                        <button v-if="user.reset_requested === 1" :disabled="loading || acting" @click="resetPassword(user)">Reset mật khẩu</button>
+                        <button v-if="user.status === 1" :disabled="loading || acting" @click="lockUser(user)">Khóa</button>
+                        <button v-if="user.status === 2" :disabled="loading || acting" @click="unlockUser(user)">Mở khóa</button>
+                        <button :disabled="loading || acting" @click="deleteUser(user)">Xóa</button>
+                    </td>
+                </tr>
+                <tr v-if="!loading && !items.length"><td colspan="7">Không tìm thấy user.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <PaginationBar :pagination="pagination" :disabled="loading || acting" @change="load"/>
+</section>
+<ImageDialog :src="image" @close="image = ''"/>
+<div v-if="confirmation" class="confirm-overlay" @click.self="confirmation = ''">
+    <div class="confirm-dialog" role="dialog" aria-modal="true" aria-label="Xác nhận thao tác">
+        <p>{{ confirmation }}</p>
+        <div class="actions"><button class="primary" @click="confirmUserRequest">Xác nhận</button><button @click="confirmation = ''">Hủy</button></div>
+    </div>
+</div>
