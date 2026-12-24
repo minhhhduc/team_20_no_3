@@ -31,12 +31,7 @@ const App = {
         },
         // Chọn tiêu đề cho màn hình hiện tại.
         title() {
-            return {
-                home: 'TRANG CHỦ',
-                login: 'ĐĂNG NHẬP',
-                register: 'ĐĂNG KÝ TÀI KHOẢN',
-                activate: 'KÍCH HOẠT EMAIL',
-            }[this.screen];
+            return this.session.identity ? 'TRANG CHỦ' : 'ĐĂNG NHẬP';
         },
     },
     methods: {
