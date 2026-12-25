@@ -1,4 +1,4 @@
-# CRM — Checkpoint T2, phần A (#7)
+# CRM — Cài đặt và chạy
 
 Mốc T2 gồm đăng nhập/đăng xuất bằng tài khoản mẫu, phân quyền phía PHP và khung trang chủ admin/user. Frontend Vue 3 online dùng Options API, HTML tách khỏi JavaScript; backend PHP API dùng PDO prepared statements.
 
@@ -34,3 +34,21 @@ C:\xampp\php\php.exe tests\t2.php
 Test tạo database riêng rồi xóa trong `finally`, không sửa database `crm` đang dùng. Kiểm tra tài khoản mẫu, mật khẩu sai, trạng thái user, phân quyền, phiên và CSRF.
 
 Đã kiểm tra trên PHP 8.1.25 của XAMPP hiện tại; chưa xác minh môi trường theo các phiên bản ghi trong đề gốc hoặc demo giao diện bằng trình duyệt.
+
+## Danh sách khách hàng (#11)
+
+Đăng nhập bằng tài khoản user rồi mở **Khách hàng** (`#customers`).
+
+`GET ?action=customers` chỉ dành cho user; chủ sở hữu lấy từ phiên. Tham số đều tùy chọn:
+
+| Tham số | Giá trị |
+|---|---|
+| `q` | Tối đa 100 ký tự |
+| `type` | Rỗng, `1` (tiềm năng), `2` (khách hàng) |
+| `created_from`, `created_to` | `YYYY-MM-DD` |
+| `needs_care` | `0` hoặc `1` |
+| `page`, `per_page` | Trang từ 1; `10` hoặc `20` dòng |
+
+Trả về `items`, `pagination` và `summary` (số đơn, doanh thu của mọi khách khớp bộ lọc). Tham số sai trả 422.
+
+Kiểm tra: `C:\xampp\php\php.exe tests\customers.php` (tạo database riêng rồi xóa).

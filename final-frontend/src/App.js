@@ -1,21 +1,42 @@
 const App = {
     template: '#app-template',
-    components: { AppHeader, FeedbackMessage, LoginView, HomeView },
-    // Khởi tạo phiên và trạng thái tải trang.
+    components: { AppHeader, FeedbackMessage, LoginView, HomeView, CustomerSearchView },
+    // Khởi tạo phiên, điều hướng và trạng thái tải trang.
     data() {
         return {
             session,
+            hash: location.hash.slice(1) || 'home',
             error: '',
             loading: true,
         };
     },
     computed: {
-        // Chọn tiêu đề theo trạng thái đăng nhập.
+        // Đọc tên màn hình từ hash URL.
+        route() {
+            return this.hash.split('?')[0];
+        },
+        // Chọn màn hình theo phiên và đường dẫn.
+        screen() {
+            if (this.session.identity) {
+                if (this.route === 'customers' && this.session.identity.role === 'user') {
+                    return 'customers';
+                }
+                return 'home';
+            }
+            return 'login';
+        },
+        // Chọn tiêu đề cho màn hình hiện tại.
         title() {
-            return this.session.identity ? 'TRANG CHỦ' : 'ĐĂNG NHẬP';
+            const titles = { customers: 'KHÁCH HÀNG', home: 'TRANG CHỦ', login: 'ĐĂNG NHẬP' };
+            return titles[this.screen];
         },
     },
     methods: {
+        // Cập nhật điều hướng khi hash URL thay đổi.
+        readRoute() {
+            this.hash = location.hash.slice(1) || 'home';
+            this.error = '';
+        },
         // Tải phiên đăng nhập từ máy chủ.
         async initialize() {
             this.loading = true;
@@ -29,8 +50,13 @@ const App = {
             }
         },
     },
-    // Đọc phiên đăng nhập khi mở ứng dụng.
+    // Đọc phiên và lắng nghe thay đổi đường dẫn.
     mounted() {
+        window.addEventListener('hashchange', this.readRoute);
         this.initialize();
+    },
+    // Hủy lắng nghe khi đóng ứng dụng.
+    beforeUnmount() {
+        window.removeEventListener('hashchange', this.readRoute);
     },
 };

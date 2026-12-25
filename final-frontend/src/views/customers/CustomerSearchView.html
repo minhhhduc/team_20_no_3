@@ -1,0 +1,54 @@
+<section class="panel">
+    <h2>KHÁCH HÀNG &gt; TÌM KIẾM</h2>
+    <FeedbackMessage :message="message" error/>
+    <form class="filters" @submit.prevent="search">
+        <div class="form-row"><label for="customers-query">Từ khóa</label><div class="control">
+            <input id="customers-query" v-model="filters.q" type="text" maxlength="100" placeholder="Mã, tên, email, SĐT" :disabled="loading"></div></div>
+        <div class="form-row"><label for="customers-type">Phân loại</label><div class="control">
+            <select id="customers-type" v-model="filters.type" :disabled="loading">
+                <option value="">Tất cả</option><option value="1">Tiềm năng</option><option value="2">Khách hàng</option>
+            </select></div></div>
+        <div class="form-row"><label for="customers-from">Tạo từ ngày</label><div class="control">
+            <input id="customers-from" v-model="filters.created_from" type="date" :max="filters.created_to || undefined" :disabled="loading"></div></div>
+        <div class="form-row"><label for="customers-to">Đến ngày</label><div class="control">
+            <input id="customers-to" v-model="filters.created_to" type="date" :min="filters.created_from || undefined" :disabled="loading"></div></div>
+        <div class="form-row"><label for="customers-care">Cần chăm sóc</label><div class="control">
+            <input id="customers-care" v-model="filters.needs_care" type="checkbox" :disabled="loading"></div></div>
+        <div class="actions">
+            <button class="primary" type="submit" :disabled="loading">Tìm kiếm</button>
+            <button type="button" :disabled="loading" @click="reset">Xóa lọc</button>
+        </div>
+    </form>
+    <div class="count-row">
+        <p class="count">Số khách: {{ pagination.total }} · Số đơn: {{ summary.order_count }} · Doanh thu: {{ formatMoney(summary.revenue) }}</p>
+        <label for="customers-per-page">Số dòng mỗi trang
+            <select id="customers-per-page" v-model.number="filters.per_page" @change="search" :disabled="loading"><option :value="10">10</option><option :value="20">20</option></select>
+        </label>
+    </div>
+    <p v-if="loading" role="status">Đang tải danh sách…</p>
+    <div class="table-wrap" :aria-busy="loading">
+        <table class="data-table">
+            <thead><tr>
+                <th scope="col">STT</th><th scope="col">Mã</th><th scope="col">Tên khách hàng</th><th scope="col">Phân loại</th>
+                <th scope="col">Email</th><th scope="col">Số điện thoại</th><th scope="col">Hẹn liên hệ</th><th scope="col">Ngày tạo</th>
+                <th scope="col" class="number">Số đơn</th><th scope="col" class="number">Doanh thu</th>
+            </tr></thead>
+            <tbody>
+                <tr v-for="(customer, index) in items" :key="customer.id">
+                    <td>{{ (pagination.page - 1) * pagination.per_page + index + 1 }}</td>
+                    <td>{{ customer.code }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ types[customer.customer_type] }}</td>
+                    <td>{{ customer.email || '—' }}</td>
+                    <td>{{ customer.phone || '—' }}</td>
+                    <td>{{ formatDate(customer.next_contact_at) }}</td>
+                    <td>{{ formatDate(customer.created) }}</td>
+                    <td class="number">{{ customer.order_count }}</td>
+                    <td class="number">{{ formatMoney(customer.revenue) }}</td>
+                </tr>
+                <tr v-if="!loading && !items.length"><td colspan="10">Không tìm thấy khách hàng.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <PaginationBar :pagination="pagination" :disabled="loading" @change="load"/>
+</section>
