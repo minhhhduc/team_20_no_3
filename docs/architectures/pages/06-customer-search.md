@@ -12,6 +12,18 @@ Tìm kiếm khách hàng của người dùng hiện tại theo từ khóa, lo�
 
 API áp dụng `user_id = :uid` trước khi nối bảng và tính tổng trên tất cả các dòng phù hợp, không chỉ trang hiện tại.
 
+## Quy tắc lọc và thống kê
+
+Các quy tắc dưới đây do nhóm tạm thống nhất, cần đối chiếu lại với đề gốc:
+
+- Từ khóa tìm trong mã, tên, email và số điện thoại.
+- Khoảng ngày tạo tính cả ngày đầu và ngày cuối.
+- Cần chăm sóc: có `next_contact_at` là hôm nay hoặc đã quá hạn.
+- Doanh thu là tổng `total_amount` của đơn chưa hủy (`payment_status <> 4`).
+- Phân trang 10 hoặc 20 dòng, khách mới tạo xếp trước.
+
+Thao tác xóa, sửa, chi tiết và xuất CSV làm ở #13, #14 và #21.
+
 ## Tiêu chí nghiệm thu
 
 - Khách hàng của người dùng khác không bao giờ xuất hiện trong kết quả tìm kiếm hoặc số liệu tổng hợp.

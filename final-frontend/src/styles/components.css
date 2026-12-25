@@ -8,5 +8,22 @@
 .dropdown button:hover { background: var(--sky-light); }
 .home-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; max-width: 900px; margin: 14px auto; }
 .home-menu h3 { margin: 0 0 6px; padding: 8px 10px; background: var(--sky-light); color: var(--sky-dark); font-size: 13px; }
-.home-menu span { display: block; padding: 6px 10px; }
+.home-menu span, .home-menu a { display: block; padding: 6px 10px; }
 [aria-disabled="true"] { opacity: .6; }
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th { background: var(--sky); color: white; padding: 9px 12px; text-align: left; white-space: nowrap; font-weight: 600; }
+.data-table td { border-bottom: 1px solid var(--sky-light); padding: 8px 12px; vertical-align: middle; }
+.data-table tbody tr:hover { background: var(--sky-pale); }
+.data-table .number { text-align: right; white-space: nowrap; }
+.count { font-weight: 600; margin: 18px 0 10px; }
+.count-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.count-row select { width: auto; margin-left: 6px; }
+.filters .form-row { margin: 0; display: block; }
+.filters .form-row > label { display: block; margin-bottom: 6px; }
+.filters .actions { margin-top: 0; }
+.filters { display: flex; align-items: end; gap: 14px; flex-wrap: wrap; margin-bottom: 15px; }
+.filters select { width: auto; }
+.filters input[type="text"] { width: 230px; }
+.filters input[type="date"] { width: 160px; }
+.pagination { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 18px; }

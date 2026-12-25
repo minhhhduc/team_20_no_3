@@ -8,6 +8,8 @@ async function startApp() {
         ['form-field-template', './final-frontend/src/components/FormField.html'],
         ['home-view-template', './final-frontend/src/views/HomeView.html'],
         ['login-view-template', './final-frontend/src/views/auth/LoginView.html'],
+        ['pagination-bar-template', './final-frontend/src/components/PaginationBar.html'],
+        ['customer-search-view-template', './final-frontend/src/views/customers/CustomerSearchView.html'],
     ];
 
     try {

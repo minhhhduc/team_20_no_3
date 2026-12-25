@@ -8,4 +8,7 @@
     .panel { padding: 18px 16px; }
     .form-row { grid-template-columns: 1fr; gap: 5px; }
     input:not([type="checkbox"]):not([type="file"]) { width: 100%; }
+    .filters, .filters .form-row { display: block; width: 100%; }
+    .filters .form-row { margin-bottom: 10px; }
+    .filters input[type="text"], .filters input[type="date"], .filters select { width: 100%; }
 }

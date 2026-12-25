@@ -4,6 +4,7 @@ require_once __DIR__ . '/../app/common/api.php';
 require_once __DIR__ . '/../app/common/db.php';
 require_once __DIR__ . '/../app/common/auth.php';
 require_once __DIR__ . '/../app/controller/auth.php';
+require_once __DIR__ . '/../app/controller/customers.php';
 
 $origins = [];
 if (isset($_SERVER['HTTP_HOST'])) {
@@ -30,6 +31,9 @@ switch ($action) {
         break;
     case 'logout':
         auth_logout();
+        break;
+    case 'customers':
+        customers_search(new CustomerModel($db), $db);
         break;
     default:
         throw new ApiException(404, 'Không tìm thấy chức năng.');
